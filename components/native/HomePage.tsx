@@ -96,6 +96,7 @@ export default function HomePage({ route, content, config }: { route: Route; con
     if (s.id === "tempo-reference") {
       return (
         <Section key={s.id} id={s.id} title={s.title} lead={s.body} band>
+          <div className="ss-scroll">
           <table>
             <caption>{table?.caption}</caption>
             <thead>
@@ -115,6 +116,7 @@ export default function HomePage({ route, content, config }: { route: Route; con
               ))}
             </tbody>
           </table>
+          </div>
           {source ? (
             <p className="ss-source">
               {checked ? (
@@ -138,8 +140,8 @@ export default function HomePage({ route, content, config }: { route: Route; con
 
   return (
     <>
-      <SiteHeader config={config} path={path} />
-      <main id="main" className="wrap">
+      <SiteHeader config={config} currentPath={path} />
+      <main id="main">
         <HeroTool title={content.h1 ?? content.title} intro={inline(content.heroText)}>
           <TapBpmCalculator strings={t} />
         </HeroTool>

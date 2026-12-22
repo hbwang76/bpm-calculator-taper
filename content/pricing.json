@@ -8,14 +8,6 @@
       "label": "Use the free tool",
       "href": "/",
       "primary": true
-    },
-    {
-      "label": "Get the Ad-Free Pass",
-      "href": "/",
-      "primary": false,
-      "action": "checkout",
-      "product": "ad-free-pass",
-      "provider": "stripe"
     }
   ],
   "sections": [

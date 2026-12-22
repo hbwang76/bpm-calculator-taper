@@ -1,14 +1,17 @@
+"use client";
+
 // The site's shared chrome: one header row and one footer, rendered by every
 // page. The words come from lib/ui-strings.ts; the links come from
 // lib/site-config.json — SiteHeader renders config.nav with aria-current and
 // the brand from config.brandLogo, SiteFooter renders config.footerGroups and
-// config.footerNote. The account area (the site's sign-in control, the
-// platform starter) sits at the header's right end and in the phone menu: it
-// shows its disabled "coming soon" state until the owner adds the Google
-// sign-in keys, and turns itself on once they are on the Worker. Payments are
-// not connected (publicSalesAllowed=false), so the chrome sells nothing: no
-// checkout control.
-import { AccountArea } from "../AccountArea";
+// config.footerNote. The current page's link is marked from the optional
+// currentPath prop when a page passes it, otherwise from the router
+// (usePathname). This is a free-first launch: the tool is free, no sign-up,
+// and payments are not connected (publicSalesAllowed=false), so the chrome
+// sells nothing and shows no account control — no sign-in, no checkout.
+// Header and footer are .ss-lines grids, so their rows sit on the same
+// feature line the kit's sections draw: the whole page shares one edge.
+import { usePathname } from "next/navigation";
 import { SiteEvents } from "../SiteEvents";
 import { uiStringsFor } from "../../lib/ui-strings";
 import type { SiteConfig } from "../../lib/site-config";
@@ -19,10 +22,16 @@ const hamburger = (
   </svg>
 );
 
-const current = (link: { href: string }, path: string) => (link.href === path ? "page" : undefined);
+// "/pricing/" and "/pricing" name the same page in a trailing-slash build.
+const normalize = (p: string) => (p.length > 1 && p.endsWith("/") ? p.slice(0, -1) : p);
 
-export function SiteHeader({ config, path = "/" }: { config: SiteConfig; path?: string }) {
+const current = (link: { href: string }, path: string) =>
+  normalize(link.href) === normalize(path) ? "page" : undefined;
+
+export function SiteHeader({ config, currentPath }: { config: SiteConfig; currentPath?: string }) {
   const t = uiStringsFor(config.language);
+  const routerPath = usePathname();
+  const path = currentPath ?? routerPath ?? "/";
   const brand = (config.title || "BPM Calculator Tap").split(" – ")[0];
   const links = config.nav ?? [];
   return (
@@ -30,35 +39,33 @@ export function SiteHeader({ config, path = "/" }: { config: SiteConfig; path?: 
       <a className="ss-skip" href="#main">
         {t.skipToContent}
       </a>
-      <header className="ss-header">
-        <div className="wrap ss-header-row">
-          <a className="brand" href="/">
-            {config.brandLogo ? (
-              <img className="brand-mark" src={config.brandLogo} alt="" width={28} height={28} />
-            ) : null}
-            <span>{brand}</span>
+      <header className="ss-header ss-lines">
+        <div className="ss-container ss-header-row">
+          <a className="ss-brand brand" href="/">
+            <span className="ss-brand-mark" aria-hidden="true">
+              {config.brandLogo ? <img src={config.brandLogo} alt="" width={32} height={32} /> : null}
+            </span>
+            <span className="ss-brand-name">{brand}</span>
           </a>
-          <nav className="ss-nav" aria-label={t.menu}>
+          <nav className="ss-header-nav" aria-label={t.menu}>
             {links.map((link) => (
               <a key={link.href} href={link.href} aria-current={current(link, path)}>
                 {link.label}
               </a>
             ))}
           </nav>
-          <AccountArea />
-          <details className="ss-mobile-nav">
-            <summary className="ss-menu-btn" aria-label={t.menuOpen}>
-              {hamburger}
-            </summary>
-            <nav className="ss-mobile-drawer" aria-label={t.menu}>
-              {links.map((link) => (
-                <a key={link.href} href={link.href} aria-current={current(link, path)}>
-                  {link.label}
-                </a>
-              ))}
-              <AccountArea layout="list" />
-            </nav>
-          </details>
+          <div className="ss-header-actions">
+            <details className="ss-header-menu">
+              <summary aria-label={t.menuOpen}>{hamburger}</summary>
+              <nav className="ss-header-drawer" aria-label={t.menu}>
+                {links.map((link) => (
+                  <a key={link.href} href={link.href} aria-current={current(link, path)}>
+                    {link.label}
+                  </a>
+                ))}
+              </nav>
+            </details>
+          </div>
         </div>
         <SiteEvents />
       </header>
@@ -68,11 +75,11 @@ export function SiteHeader({ config, path = "/" }: { config: SiteConfig; path?: 
 
 export function SiteFooter({ config }: { config: SiteConfig }) {
   return (
-    <footer className="ss-footer">
-      <div className="wrap">
-        <div className="cols">
+    <footer className="ss-footer ss-lines">
+      <div className="ss-container">
+        <div className="ss-footer-columns">
           {(config.footerGroups ?? []).map((group) => (
-            <div className="col" key={group.title}>
+            <section className="ss-footer-group" key={group.title}>
               <h3>{group.title}</h3>
               <ul>
                 {group.links.map((link) => (
@@ -81,10 +88,10 @@ export function SiteFooter({ config }: { config: SiteConfig }) {
                   </li>
                 ))}
               </ul>
-            </div>
+            </section>
           ))}
         </div>
-        {config.footerNote ? <p className="note">{config.footerNote}</p> : null}
+        {config.footerNote ? <p className="ss-footer-note">{config.footerNote}</p> : null}
       </div>
     </footer>
   );

@@ -17,8 +17,8 @@ export default function LegalPage({ content, config, route }: Props) {
   const updated = typeof schema?.dateModified === "string" ? schema.dateModified : null;
   return (
     <>
-      <SiteHeader config={config} path={route.path} />
-      <main id="main" className="wrap">
+      <SiteHeader config={config} currentPath={route.path} />
+      <main id="main">
         <section className="ss-page-hero">
           <h1>{content.h1 ?? content.title}</h1>
           {updated ? (

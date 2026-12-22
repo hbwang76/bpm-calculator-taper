@@ -122,6 +122,17 @@ export default function TapBpmCalculator({
     return compute(intervals, t);
   }, [pasted, intervals, t]);
 
+  // The DOM state in the kit's vocabulary: a result showing is success, bad
+  // input is error, a live reading still settling is working. The visual
+  // phase (which readout figure is shown) is keyed separately on data-phase.
+  const domState = reading.error
+    ? "error"
+    : reading.state === "answered"
+      ? "success"
+      : reading.state === "tapping"
+        ? "working"
+        : "idle";
+
   const tap = useCallback(() => {
     const now = performance.now();
     if (lastTsRef.current !== null) {
@@ -220,7 +231,8 @@ export default function TapBpmCalculator({
       data-tool-output
       data-capability="tap-bpm-calculator"
       data-operation="tap-bpm"
-      data-state={reading.state}
+      data-state={domState}
+      data-phase={reading.state}
       data-error={reading.error ? "bad-input" : undefined}
     >
       <div className="ss-tool-body">
@@ -229,6 +241,7 @@ export default function TapBpmCalculator({
             ref={padRef}
             className="tap-pad"
             type="button"
+            data-jtbd-action="tap"
             onPointerDown={(event) => {
               event.preventDefault();
               tap();
@@ -274,6 +287,7 @@ export default function TapBpmCalculator({
             <summary>{t.toolMoreSummary}</summary>
             <textarea
               id="interval-ms"
+              data-tool-input="interval-ms"
               rows={4}
               value={pasted}
               onChange={(event) => setPasted(event.target.value)}

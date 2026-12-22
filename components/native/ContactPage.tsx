@@ -17,8 +17,8 @@ export default function ContactPage({ content, config, route }: Props) {
   const t = uiStringsFor(config.language);
   return (
     <>
-      <SiteHeader config={config} path={route.path} />
-      <main id="main" className="wrap">
+      <SiteHeader config={config} currentPath={route.path} />
+      <main id="main">
         <section className="ss-page-hero">
           <h1>{content.h1 ?? content.title}</h1>
           {content.heroText ? <p>{inline(content.heroText)}</p> : null}

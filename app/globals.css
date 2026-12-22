@@ -76,12 +76,6 @@ a {
   color: var(--text);
 }
 
-.wrap {
-  max-width: 1160px;
-  margin: 0 auto;
-  padding: 0 24px;
-}
-
 /* Skip link — first thing in the document, visible on focus */
 .ss-skip {
   position: absolute;
@@ -103,7 +97,9 @@ a {
   top: 12px;
 }
 
-/* Header: one colour-step band, no rule */
+/* Header: one colour-step band, no rule. The header is a .ss-lines grid, so
+   its row sits on the same feature line as every section — one content edge
+   for the whole page. */
 .ss-header {
   background: var(--surface);
 }
@@ -111,31 +107,20 @@ a {
   display: flex;
   align-items: center;
   gap: 32px;
-  padding: 12px 0;
+  padding-block: 12px;
 }
 .brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
   font-family: var(--font-heading);
   font-weight: 700;
   font-size: 24px;
   letter-spacing: 0.01em;
-  text-decoration: none;
   color: var(--text);
+  text-decoration: none;
 }
-.brand svg {
-  width: 32px;
-  height: 32px;
-  flex: none;
+.ss-header-nav {
+  margin-inline-start: auto;
 }
-.ss-nav {
-  display: flex;
-  gap: 8px;
-  margin-left: auto;
-  align-items: center;
-}
-.ss-nav a {
+.ss-header-nav a {
   color: var(--text);
   text-decoration: none;
   font-weight: 600;
@@ -145,15 +130,71 @@ a {
   padding: 0 12px;
   border-radius: var(--radius-small);
 }
-.ss-nav a:hover {
+.ss-header-nav a:hover {
   color: var(--tick);
 }
-.ss-nav a[aria-current="page"] {
+.ss-header-nav a[aria-current="page"] {
   color: var(--tick);
 }
-/* Phone: one short row collapses into a details menu */
-.ss-menu-btn {
-  display: none;
+/* The kit collapses the nav by the row's own width (the feature line is
+   min(1200px, 80ch, ...), under 60rem); with three short links the one-row
+   header is the better desktop answer, so the collapse follows the viewport. */
+@media (min-width: 760px) {
+  .ss-header-row > .ss-header-nav {
+    display: flex !important;
+    gap: 8px;
+    align-items: center;
+  }
+  .ss-header-row .ss-header-menu {
+    display: none !important;
+  }
+}
+@media (max-width: 759.9px) {
+  .ss-header-row > .ss-header-nav {
+    display: none;
+  }
+  .ss-header-row .ss-header-menu {
+    display: block;
+  }
+}
+.ss-header-menu > summary {
+  background: transparent;
+  color: var(--text);
+  border: 2px solid var(--line);
+  border-radius: var(--radius-small);
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.ss-header-drawer {
+  z-index: 30;
+  padding: 8px;
+  min-width: 12rem;
+  background: var(--surface-deep);
+  border: 2px solid var(--line-soft);
+  border-radius: var(--radius-small);
+  box-shadow: 0 12px 32px rgb(0 0 0 / 0.35);
+}
+.ss-header-drawer a {
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 12px;
+  border-radius: var(--radius-small);
+}
+.ss-header-drawer a:hover {
+  color: var(--tick);
+}
+.ss-header-drawer a[aria-current="page"] {
+  color: var(--tick);
+  background: var(--surface-alt);
 }
 
 /* Hero + tool */
@@ -509,7 +550,8 @@ caption {
   color: var(--tick);
 }
 
-/* Footer: colour-step band, groups + smallprint */
+/* Footer: colour-step band, groups + smallprint. The footer is a .ss-lines
+   grid too: its container sits on the page's one content edge. */
 .ss-footer {
   background: var(--surface);
   padding: 40px 0 32px;
@@ -517,26 +559,31 @@ caption {
   color: var(--text-dim);
   margin-top: 32px;
 }
-.ss-footer .cols {
-  display: flex;
-  gap: 64px;
-  flex-wrap: wrap;
-  margin-bottom: 20px;
-}
-.ss-footer strong {
+.ss-footer h3 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 16px;
+  letter-spacing: 0.02em;
   color: var(--text);
-  font-weight: 600;
+}
+.ss-footer ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
 .ss-footer a {
   color: var(--text);
-  display: inline-block;
-  padding: 3px 0;
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 0;
+  min-height: 24px;
+  text-decoration: none;
 }
 .ss-footer a:hover {
   color: var(--tick);
 }
 .ss-footer .ss-footer-note {
-  max-width: 760px;
+  max-width: 60ch;
   margin: 0;
   line-height: 1.6;
 }
@@ -555,7 +602,7 @@ select:focus-visible {
 /* Pricing / plans */
 .ss-plans {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
   gap: 20px;
 }
 .ss-plan {
@@ -623,47 +670,23 @@ select:focus-visible {
     align-items: flex-start;
   }
 }
-@media (max-width: 700px) {
-  .ss-nav {
-    display: none;
-  }
-  .ss-header-row {
-    gap: 12px;
-  }
-  .ss-menu-btn {
-    display: inline-flex;
-    align-items: center;
-    margin-left: auto;
-    background: transparent;
-    color: var(--text);
-    border: 2px solid var(--line);
-    border-radius: var(--radius-small);
-    min-height: 44px;
-    padding: 0 16px;
-    font-family: var(--font-body);
-    font-weight: 600;
-    font-size: 15px;
-    cursor: pointer;
-  }
-  .ss-mobile-nav {
-    background: var(--surface-deep);
-    padding: 8px 24px 16px;
-  }
-  .ss-mobile-nav a {
-    display: flex;
-    align-items: center;
-    min-height: 48px;
-    color: var(--text);
-    text-decoration: none;
-    font-weight: 600;
-    border-bottom: 2px solid var(--line-soft);
-  }
-  .ss-mobile-nav a:last-child {
-    border-bottom: none;
-  }
-  .ss-mobile-nav a[aria-current="page"] {
-    color: var(--tick);
-  }
+/* Figures: the tape motif drawn in code from the tool's own taps; the
+   closing section's one action back to the tool. */
+.tape-figure {
+  margin: 8px 0 0;
+}
+.tape-figure svg {
+  display: block;
+  inline-size: 100%;
+  height: auto;
+}
+.tape-figure figcaption {
+  margin-top: 8px;
+  font-size: 14px;
+  color: var(--text-dim);
+}
+.ss-closing-action {
+  margin-top: 12px;
 }
 
 @media (prefers-reduced-motion: reduce) {

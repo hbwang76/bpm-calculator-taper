@@ -29,8 +29,8 @@ export default function PricingPage({ content, config, route }: Props) {
   const hasFaqSection = sections.some((s) => s.id === "faq");
   return (
     <>
-      <SiteHeader config={config} path={route.path} />
-      <main id="main" className="wrap">
+      <SiteHeader config={config} currentPath={route.path} />
+      <main id="main">
         <section className="ss-page-hero">
           <h1>{content.h1 ?? content.title}</h1>
           {content.heroText ? <p>{inline(content.heroText)}</p> : null}
