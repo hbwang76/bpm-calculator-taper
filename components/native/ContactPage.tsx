@@ -48,9 +48,11 @@ export default function ContactPage({ content, config, route }: Props) {
         </section>
         <div className="ss-contact-flow">
           {beforeForm.map(renderSection)}
-          <section className="ss-contact-block" aria-label={t.contactFormTitle}>
-            <h2>{t.contactFormTitle}</h2>
-            <ContactForm strings={t} />
+          <section className="ss-contact-block ss-section ss-lines" aria-label={t.contactFormTitle}>
+            <div className="ss-container">
+              <h2>{t.contactFormTitle}</h2>
+              <ContactForm strings={t} />
+            </div>
           </section>
           {afterForm.map(renderSection)}
         </div>

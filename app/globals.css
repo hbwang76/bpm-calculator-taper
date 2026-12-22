@@ -667,6 +667,9 @@ select:focus-visible {
   display: flex;
   flex-direction: column;
   gap: 14px;
+  padding: 24px;
+  background: var(--surface);
+  border-radius: var(--radius);
 }
 .ss-contact label {
   font-weight: 600;
@@ -745,6 +748,20 @@ select:focus-visible {
 }
 /* Long-document helpers (legal pages, about): prose item lists, numbered
    steps, and the one call to action a page hero carries. */
+/* Contact topics: the same quiet list treatment the legal pages use. */
+.ss-contact-topics {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+  margin: 0;
+}
+.ss-contact-topics > li > h3 {
+  margin: 0 0 4px;
+}
+.ss-contact-topics > li > p {
+  margin: 0;
+}
 .ss-doc-items {
   list-style: none;
   padding: 0;
@@ -770,6 +787,11 @@ select:focus-visible {
 }
 .ss-hero-cta {
   margin: 16px 0 0;
+}
+/* Page heroes (inner pages): the h1 sits on the container edge and its lede
+   keeps the site's reading measure instead of running the full container. */
+.ss-page-hero p {
+  max-width: var(--measure);
 }
 .tape-figure svg {
   display: block;

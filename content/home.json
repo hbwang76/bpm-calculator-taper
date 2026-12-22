@@ -26,7 +26,11 @@
         },
         {
           "title": "Lost the beat?",
-          "body": "Start over. A fresh run of clean taps beats a long run with one stumble in the middle."
+          "body": "Start over with the reset button. A fresh run of clean taps beats a long run with one stumble in the middle."
+        },
+        {
+          "title": "Replay a run from its gaps",
+          "body": "More options hides a paste box for the gaps between taps, in milliseconds, space-separated. Paste a run you noted down and the page computes the same reading from it — live figure, tap count, confidence interval and tempo term included."
         }
       ],
       "steps": [

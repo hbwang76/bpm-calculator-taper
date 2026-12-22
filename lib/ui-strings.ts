@@ -74,6 +74,7 @@ const primary = {
   tapeFigureCaption:
     "Every tap prints a tick. As your intervals even out, the marks settle and the reading stops moving.",
   checkedLabel: "Checked",
+  closingAction: "Tap the pad above",
   sourceLabel: "Source:",
   // About page figure
   aboutFigureAlt:
