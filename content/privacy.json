@@ -1,34 +1,35 @@
 {
   "title": "Privacy Policy – BPM Calculator Taper",
-  "description": "How BPM Calculator Taper handles your taps: tempo taps are computed in your browser and are never uploaded. History, cookies and contact explained plainly.",
+  "description": "How BPM Calculator Taper handles data: your taps stay in your browser, nothing is uploaded, no accounts exist, and the contact form is the only place you can send information.",
   "h1": "Privacy Policy",
-  "heroText": "",
-  "ctas": [],
+  "heroText": "Short version: your taps never leave your browser. This page sets out what the site collects, what it does not, and the one place where you can send information to it.",
+  "ctas": [
+    {
+      "label": "Back to the tool",
+      "href": "/",
+      "primary": true
+    }
+  ],
   "sections": [
     {
       "id": "what-we-collect",
-      "title": "What this site collects",
-      "body": "Almost nothing. Tap tempo readings are computed in your browser from the intervals between your taps, so the tool works as a bpm counter without any server seeing your input. Nothing you tap is stored on our servers, because nothing you tap ever leaves your device."
+      "title": "What the site collects",
+      "body": "Almost nothing. The tap tempo calculation happens on your device: the timing of each tap is used to compute beats per minute and then discarded when you leave the page. No tap data, tempo results or usage records are sent anywhere or stored on a server."
     },
     {
-      "id": "history",
-      "title": "Saved history",
-      "body": "If you buy the ad-free pass, your tap history is kept so you can compare readings over time. That history is retained for 12 months and then deleted. Without the pass, no history is kept at all."
+      "id": "contact-form",
+      "title": "The contact form",
+      "body": "If you write to the owner through the contact page, the message you send (and the reply address you include) is kept so it can be answered. Say as much or as little as you like; a report about a wrong tempo result works best when it includes what you tapped and what you expected."
     },
     {
-      "id": "ads",
-      "title": "Advertising",
-      "body": "The free version of the site carries advertising. Ad networks may set their own cookies and use device identifiers to show or measure ads; the ad-free pass removes these ads from all pages."
+      "id": "no-accounts",
+      "title": "No accounts, no tracking profiles",
+      "body": "The site has no sign-up, so it holds no account database and never asks for an email to use the tool. It does not build advertising profiles and does not sell data, because it has none to sell."
     },
     {
-      "id": "contact-logs",
-      "title": "Messages and logs",
-      "body": "If you write to us through the [contact page](/contact/), we keep your message so we can reply to it. The site keeps ordinary server logs for security and troubleshooting."
-    },
-    {
-      "id": "your-rights",
-      "title": "Your choices",
-      "body": "You can clear your browser storage to remove anything the tool saved locally, and you can ask us to delete anything connected with your account. [Read the cookie policy](/cookies/) for details on what sits in your browser."
+      "id": "changes",
+      "title": "Changes to this policy",
+      "body": "If the site ever adds something that collects data, this page will be updated first, and the change will be described here in plain words."
     },
     {
       "id": "your-files",
@@ -39,6 +40,6 @@
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "dateModified": "2026-12-22"
+    "name": "Privacy Policy – BPM Calculator Taper"
   }
 }

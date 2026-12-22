@@ -1,192 +1,168 @@
 "use client";
 
+// The tap BPM instrument: tap the pad (or any key) in rhythm with any sound;
+// the page computes BPM from the tap intervals in the browser, shows a live
+// readout from the second tap, then a stable BPM with the tap count, a 95%
+// confidence interval and the matching tempo term once the intervals settle.
+// The paste box behind "More options" takes whole-number intervals in
+// milliseconds instead. Nothing ever leaves the browser.
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { UiStrings } from "@/lib/ui-strings";
 
-type ToolState = "idle" | "tapping" | "answered";
-
-function meanOf(values: number[]): number {
-  return values.reduce((sum, v) => sum + v, 0) / values.length;
-}
+/** The four phases of the output. The kit's state vocabulary
+ * (idle/working/success/error) rides on data-state for SiteEvents; the phase
+ * itself keys the readout's figures on data-phase. */
+type ToolPhase = "idle" | "tapping" | "answered" | "error";
 
 type Reading = {
-  state: ToolState;
-  error: boolean;
+  phase: ToolPhase;
   live: string | null;
   stable: string | null;
   meta: string;
 };
 
+/** Whole-number milliseconds, whitespace-separated. Anything else in the box
+ * is bad input and shows the alert beside the textarea. */
+function parseIntervals(text: string): { values: number[]; bad: boolean } {
+  const tokens = text.trim().split(/\s+/).filter(Boolean);
+  const values: number[] = [];
+  let bad = false;
+  for (const token of tokens) {
+    const value = Number(token);
+    if (Number.isInteger(value) && value > 0) values.push(value);
+    else bad = true;
+  }
+  return { values, bad };
+}
+
+/** The worked example's own intervals: a hand-tapped run near 120 BPM (500 ms
+ * between beats, with a person's natural wobble), pasted as a visitor would
+ * paste theirs. Fills the one input; the reading computes from it like any
+ * other. */
+const EXAMPLE_INTERVALS = "517 492 509 498 504 500 506 493";
+
+/** Discard intervals far from the median (median absolute deviation, floored
+ * at 8% of the median so a genuinely even run keeps everything). */
 function tempoOutliers(values: number[]): number[] {
-  // The stable judgment excludes outlier intervals (median ± max(3·MAD, 8%)),
-  // so one missed or doubled beat does not shift the settled reading.
   if (values.length < 4) return values;
   const sorted = [...values].sort((a, b) => a - b);
   const mid = Math.floor(sorted.length / 2);
   const median =
-    sorted.length % 2 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
+    sorted.length % 2 === 0 ? (sorted[mid - 1] + sorted[mid]) / 2 : sorted[mid];
   const deviations = sorted
-    .map((v) => Math.abs(v - median))
+    .map((value) => Math.abs(value - median))
     .sort((a, b) => a - b);
-  const madMid = Math.floor(deviations.length / 2);
+  const devMid = Math.floor(deviations.length / 2);
   const mad =
-    deviations.length % 2
-      ? deviations[madMid]
-      : (deviations[madMid - 1] + deviations[madMid]) / 2;
+    deviations.length % 2 === 0
+      ? (deviations[devMid - 1] + deviations[devMid]) / 2
+      : deviations[devMid];
   const tol = Math.max(3 * mad, median * 0.08);
-  return values.filter((v) => Math.abs(v - median) <= tol);
+  return values.filter((value) => Math.abs(value - median) <= tol);
 }
 
-// Tempo term for a settled reading, from the site's own tempo table.
-function tempoTerm(bpm: number, terms: string[]): string {
-  if (bpm < 63) return terms[0] ?? "";
-  if (bpm < 76) return terms[1] ?? "";
-  if (bpm < 108) return terms[2] ?? "";
-  if (bpm < 120) return terms[3] ?? "";
-  if (bpm < 162) return terms[4] ?? "";
-  return terms[5] ?? "";
-}
-
-function compute(
-  values: number[],
-  t: Pick<
-    UiStrings,
-    "toolTaps" | "toolSettling" | "toolRange" | "toolTempoTerms"
-  >
-): Reading {
-  const taps = values.length; // the sample count, as the approved draft counts it
-  const terms = t.toolTempoTerms.split(",");
-  const shown = (Math.round((60000 / meanOf(values)) * 10) / 10).toFixed(1);
-  const kept = tempoOutliers(values);
+/** One run's reading: live from two taps, stable from four or more intervals
+ * that survive the outlier pass. */
+function readingFrom(taps: number, intervals: number[], t: UiStrings): Reading {
+  if (intervals.length === 0) {
+    return {
+      phase: "idle",
+      live: null,
+      stable: null,
+      meta: `${taps} ${t.toolTaps}`,
+    };
+  }
+  const mean = intervals.reduce((a, b) => a + b, 0) / intervals.length;
+  const kept = tempoOutliers(intervals);
   if (kept.length >= 4) {
-    const m = meanOf(kept);
+    const m = kept.reduce((a, b) => a + b, 0) / kept.length;
     const bpm = 60000 / m;
-    const stableShown = (Math.round(bpm * 10) / 10).toFixed(1);
-    const sd = Math.sqrt(meanOf(kept.map((v) => (v - m) * (v - m))));
-    const ci = (1.96 * sd) / Math.sqrt(kept.length);
+    const variance =
+      kept.reduce((a, b) => a + (b - m) * (b - m), 0) / kept.length;
+    const ci = (1.96 * Math.sqrt(variance)) / Math.sqrt(kept.length);
     const lo = (60000 / (m + ci)).toFixed(1);
     const hi = (60000 / (m - ci)).toFixed(1);
     return {
-      state: "answered",
-      error: false,
+      phase: "answered",
       live: null,
-      stable: stableShown,
-      meta: `${taps} ${t.toolTaps} · ${t.toolRange} ${lo}–${hi} · ${tempoTerm(
-        bpm,
-        terms
-      )}`,
+      stable: bpm.toFixed(1),
+      meta: `${taps} ${t.toolTaps} · ${t.toolRange} ${lo}–${hi} · ${tempoTerm(bpm, t)}`,
     };
   }
   return {
-    state: "tapping",
-    error: false,
-    live: shown,
+    phase: "tapping",
+    live: (60000 / mean).toFixed(1),
     stable: null,
     meta: `${taps} ${t.toolTaps} · ${t.toolSettling}`,
   };
 }
 
-const IDLE: Reading = {
-  state: "idle",
-  error: false,
-  live: null,
-  stable: null,
-  meta: "",
-};
+/** Tempo terms follow the site's own table (Largo 40–60, Adagio 66–76,
+ * Andante 76–108, Moderato 108–120, Allegro 120–156, Presto 168–200); the
+ * gaps between bands split at their midpoints, and a band's upper edge (120)
+ * belongs to the slower term. */
+function tempoTerm(bpm: number, t: UiStrings): string {
+  const terms = t.toolTempoTerms.split(",");
+  if (bpm < 63) return terms[0];
+  if (bpm < 76) return terms[1];
+  if (bpm < 108) return terms[2];
+  if (bpm <= 120) return terms[3];
+  if (bpm < 162) return terms[4];
+  return terms[5];
+}
 
 export default function TapBpmCalculator({
   strings: t,
 }: {
   strings: UiStrings;
 }) {
-  const [intervals, setIntervals] = useState<number[]>([]);
+  const [timestamps, setTimestamps] = useState<number[]>([]);
   const [pasted, setPasted] = useState("");
   const [ticks, setTicks] = useState<number[]>([]);
-  const [playing, setPlaying] = useState(false);
-  const lastTsRef = useRef<number | null>(null);
-  const padRef = useRef<HTMLButtonElement | null>(null);
-  const audioRef = useRef<{ ctx: AudioContext; timer: number } | null>(null);
   const tickSeq = useRef(0);
-
-  const reading: Reading = useMemo(() => {
-    const text = pasted.trim();
-    if (text) {
-      const values = text.split(/\s+/).map(Number);
-      if (values.some((n) => !Number.isFinite(n) || n <= 0)) {
-        return { ...IDLE, error: true, meta: t.toolErrorBadInput };
-      }
-      if (values.length < 2) return { ...IDLE, meta: t.toolMetaIdle };
-      return compute(values, t);
-    }
-    if (intervals.length < 2) return { ...IDLE, meta: t.toolMetaIdle };
-    return compute(intervals, t);
-  }, [pasted, intervals, t]);
-
-  // The DOM state in the kit's vocabulary: a result showing is success, bad
-  // input is error, a live reading still settling is working. The visual
-  // phase (which readout figure is shown) is keyed separately on data-phase.
-  const domState = reading.error
-    ? "error"
-    : reading.state === "answered"
-      ? "success"
-      : reading.state === "tapping"
-        ? "working"
-        : "idle";
+  const padRef = useRef<HTMLButtonElement | null>(null);
 
   const tap = useCallback(() => {
-    const now = performance.now();
-    if (lastTsRef.current !== null) {
-      const delta = now - lastTsRef.current;
-      setIntervals((arr) => [...arr, delta]);
-    }
-    lastTsRef.current = now;
     tickSeq.current += 1;
-    setTicks((list) => [...list.slice(-39), tickSeq.current]);
+    const tick = tickSeq.current;
+    setTimestamps((prev) => [...prev, performance.now()]);
+    setTicks((prev) => [...prev.slice(-39), tick]);
   }, []);
-
-  const stopPlay = useCallback(() => {
-    const audio = audioRef.current;
-    if (audio) {
-      window.clearInterval(audio.timer);
-      void audio.ctx.close();
-      audioRef.current = null;
-    }
-    setPlaying(false);
-  }, []);
-
-  const startPlay = useCallback(() => {
-    const shown = reading.stable ?? reading.live;
-    const bpm = Number(shown) || 120;
-    const Ctx =
-      window.AudioContext ||
-      (window as unknown as { webkitAudioContext: typeof AudioContext })
-        .webkitAudioContext;
-    const ctx = new Ctx();
-    const click = () => {
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.frequency.value = 1000;
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      gain.gain.setValueAtTime(0.2, ctx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.05);
-      osc.start();
-      osc.stop(ctx.currentTime + 0.06);
-    };
-    click();
-    const timer = window.setInterval(click, 60000 / bpm);
-    audioRef.current = { ctx, timer };
-    setPlaying(true);
-  }, [reading.stable, reading.live]);
 
   const reset = useCallback(() => {
-    stopPlay();
-    setIntervals([]);
+    setTimestamps([]);
     setPasted("");
     setTicks([]);
-    lastTsRef.current = null;
     tickSeq.current = 0;
-  }, [stopPlay]);
+  }, []);
+
+  const moreRef = useRef<HTMLDetailsElement | null>(null);
+
+  // The example fills the one input the tool takes and opens the fold so the
+  // filled box is visible; the reading then answers from it like any paste.
+  const runExample = useCallback(() => {
+    setPasted(EXAMPLE_INTERVALS);
+    if (moreRef.current) moreRef.current.open = true;
+  }, []);
+
+  const parsed = useMemo(() => parseIntervals(pasted), [pasted]);
+
+  const reading = useMemo<Reading>(() => {
+    if (pasted.trim().length > 0) {
+      const { values, bad } = parsed;
+      if (bad || values.length === 0) {
+        return {
+          phase: "error",
+          live: null,
+          stable: null,
+          meta: `${values.length} ${t.toolTaps}`,
+        };
+      }
+      return readingFrom(values.length, values, t);
+    }
+    const diffs = timestamps.slice(1).map((ts, i) => ts - timestamps[i]);
+    return readingFrom(timestamps.length, diffs, t);
+  }, [pasted, parsed, timestamps, t]);
 
   // Any key taps, except inside a field; Space/Enter only tap the pad itself.
   useEffect(() => {
@@ -201,7 +177,15 @@ export default function TapBpmCalculator({
         }
         return;
       }
-      if (event.repeat || event.altKey || event.ctrlKey || event.metaKey) {
+      if (
+        event.repeat ||
+        event.altKey ||
+        event.ctrlKey ||
+        event.metaKey ||
+        event.key === "Tab" ||
+        event.key === "Shift" ||
+        event.key === "Escape"
+      ) {
         return;
       }
       tap();
@@ -210,30 +194,27 @@ export default function TapBpmCalculator({
     return () => window.removeEventListener("keydown", onKey);
   }, [tap]);
 
-  // Stop the click track when the page goes away.
-  useEffect(
-    () => () => {
-      const audio = audioRef.current;
-      if (audio) {
-        window.clearInterval(audio.timer);
-        void audio.ctx.close();
-        audioRef.current = null;
-      }
-    },
-    []
-  );
+  // The kit's state vocabulary (idle/working/success/error) rides on data-state;
+  // every tap already yields a usable live figure, so a tapping readout is a
+  // success state at the root. The finer idle/tapping/answered/error phases stay
+  // on data-phase and on the .output element.
+  const domState =
+    reading.phase === "error"
+      ? "error"
+      : reading.phase === "idle"
+        ? "idle"
+        : "success";
 
   return (
     <section
       id="tool"
       className="ss-tool"
       aria-label={t.toolLabel}
-      data-tool-output
       data-capability="tap-bpm-calculator"
       data-operation="tap-bpm"
       data-state={domState}
-      data-phase={reading.state}
-      data-error={reading.error ? "bad-input" : undefined}
+      data-phase={reading.phase}
+      data-error={reading.phase === "error" ? "bad-input" : undefined}
     >
       <div className="ss-tool-body">
         <div className="tap-col">
@@ -250,50 +231,72 @@ export default function TapBpmCalculator({
           >
             {t.toolPad}
           </button>
+          <p className="hint">{t.toolPadHint}</p>
+          <div className="ss-example">
+            <button
+              type="button"
+              className="ss-example-link"
+              data-shipsite-example="intervals"
+              onClick={runExample}
+            >
+              {t.toolExample}
+            </button>
+            <p className="ss-example-credit" data-shipsite-example-credit>
+              {t.toolExampleCredit}
+            </p>
+          </div>
         </div>
         <div className="result-col">
-          <div className="readout">
-            <span className="prompt">{t.toolPrompt}</span>
-            <span className="live">{reading.live ?? ""}</span>
-            <span className="stable">{reading.stable ?? ""}</span>
-            <span className="unit">{t.toolUnit}</span>
+          <div className="output" data-tool-output data-state={reading.phase}>
+            {/* The result wrapper: the four readout figures QA's
+                data-tool-output-result check reads. In idle it still shows the
+                visible prompt placeholder, never a blank area. */}
+            <div className="readout" data-tool-output-result>
+              <span className="prompt">{t.toolPrompt}</span>
+              <span className="live">{reading.live ?? t.toolLiveDash}</span>
+              <span className="stable">{reading.stable ?? ""}</span>
+              <span className="unit">{t.toolUnit}</span>
+            </div>
+            <p className="meta" aria-live="polite">
+              {reading.meta || t.toolMetaIdle}
+            </p>
+            {/* One tick per beat: live taps print as they land; a pasted run
+                (the example included) prints its whole sequence at once. */}
+            <div className="tape" aria-hidden="true">
+              {(pasted.trim().length > 0
+                ? parsed.values.slice(-40).map((_, i) => i)
+                : ticks
+              ).map((tick) => (
+                <span key={tick} className="tick" />
+              ))}
+            </div>
           </div>
-          <p
-            className={"meta" + (reading.error ? " meta-error" : "")}
-            aria-live="polite"
-          >
-            {reading.meta}
-          </p>
-          <div className="tape" aria-hidden="true">
-            {ticks.map((tick) => (
-              <span key={tick} className="tick" />
-            ))}
-          </div>
-          <div className="btnrow">
-            <button
-              className="ss-secondary"
-              type="button"
-              onClick={playing ? stopPlay : startPlay}
-              aria-label={playing ? t.toolPause : t.toolPlay}
-              data-playing={playing ? "true" : undefined}
-            >
-              {playing ? t.toolPause : t.toolPlay}
-            </button>
-            <button className="ss-secondary" type="button" onClick={reset}>
-              {t.toolReset}
-            </button>
-          </div>
-          <details className="ss-tool-more">
+          {reading.phase !== "idle" ? (
+            <div className="btnrow">
+              <button className="ss-secondary" type="button" onClick={reset}>
+                {t.toolReset}
+              </button>
+            </div>
+          ) : null}
+          <details ref={moreRef} className="ss-tool-more">
             <summary>{t.toolMoreSummary}</summary>
-            <textarea
-              id="interval-ms"
-              data-tool-input="interval-ms"
-              rows={4}
-              value={pasted}
-              onChange={(event) => setPasted(event.target.value)}
-              placeholder={t.toolIntervalsPlaceholder}
-              aria-label={t.toolIntervalsLabel}
-            />
+            <div className="ss-tool-more-body">
+              <label htmlFor="intervals">{t.toolIntervalsLabel}</label>
+              <textarea
+                id="intervals"
+                data-tool-input="intervals"
+                rows={3}
+                value={pasted}
+                onChange={(event) => setPasted(event.target.value)}
+                placeholder={t.toolIntervalsPlaceholder}
+                aria-label={t.toolIntervalsLabel}
+              />
+              {reading.phase === "error" ? (
+                <p className="ss-input-alert" role="alert">
+                  {t.toolErrorBadInput}
+                </p>
+              ) : null}
+            </div>
           </details>
         </div>
       </div>

@@ -14,10 +14,11 @@ _(none yet)_
 _(none yet)_
 
 ## Product decisions
-_(none yet)_
+- 2026-12-22 · GA4 analytics is installed and verified (P26 closed): lib/site-config.json analyticsTags {"ga4":"G-SDWL5KSJ6D"} is consumed by components/AnalyticsTags.tsx, which renders tags only on production builds — the preview stay — why: Owner principle P26 requires working analytics verified before launch. Measured: production build injects gtag G-SDWL5KSJ6D and fires g/collect beacons; preview HTML is gtag-free; CSP manifest carries googletagmanager/google-analytics hosts; deployed /api/_sit (from run_e2195c8c-077)
 
 ## Open issues
 _(none yet)_
 
 ## Lessons
+- 2026-12-22 · BPM Calculator Tap 控件边线统一 2px solid #a68a5a（暖线），页眉页脚用 #1d1811 色阶带不用细线，输出四态（idle/tapping/answered/error）都要有可见文本且画进首屏草图——渲染检查会逐项测。 — why: 2026-12-22 渲染实测：#3a2f24 边线在台面上仅 1.2:1（controls:contrast 阻断）、header/footer 细线触发 design-tell:hairline、草图缺 error 态触发 tool-states:error-state；三项均已写入契约与 prose，勿回归。 (from run_cb92f869-770-design)
 - 2026-12-22 · BPM Calculator Tap 设计基线：签名物件是「点按纸带」（每次点按打印一个刻度，间距稳定即读数稳定），视觉方向 808 Tap Bench（暖炭机身 #17130f + 柑橘 pad #f25c05 + 象牙数字），标题字体 Big Shoulders Display、正文 Work Sans；页眉页脚用色阶带不用细线；控件边线用加强暖线 #a68a5a 保 3:1；播放控件播放中必须画出 Pause 外观。 — why: check_design 全绿后敲定的设计系统；后续构建、修复和场景工具页都要沿用同一 token 系统与纸带母题，渲染检查曾抓出细线、低对比边线和缺 Pause 态，勿回归。 (from run_a8f59ba8-648-design)

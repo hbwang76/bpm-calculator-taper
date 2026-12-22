@@ -1,32 +1,112 @@
-// /pricing/ — a conventional, scannable pricing page: the two plans side by
-// side, the one table that separates them, the questions below. The Ad-Free
-// Pass is $1 a year, paid once, never auto-renewed. Payments are not connected
-// (the pricing contract has publicSalesAllowed=false), so the pass card states
-// that where a buy control would sit — no checkout is shown until payments
-// exist, and no page links to the raw /api/pay endpoints. Sections render in
-// content/pricing.json's array order.
+// /pricing/ — the page answers one question: does this site cost anything?
+// The approved drawing opens the answer with a large $0, then shows what the
+// tool gives away, why a browser-run calculation can stay free, what to do if
+// something looks wrong, and the short version. It is not a tier page: no
+// plan cards and no toggle, because the site sells nothing — the pricing
+// contract has no paid tier (publicSalesAllowed=false), so there is no
+// checkout, no plan cards and no price besides $0. The table's checked date
+// is stated once beside the table. The page ends with the way back to the
+// tool. Every word the code writes comes from lib/ui-strings.ts.
 import type { PageContent } from "../../lib/content";
 import type { Route, SiteConfig } from "../../lib/site-config";
-import { Faq, inline, PlanCard, Plans, Section } from "../Layout";
+import { Faq, Section, inline } from "../Layout";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { uiStringsFor } from "../../lib/ui-strings";
 
-type PlanItem = { id?: string; title?: string; body?: string };
-type TableRow = { cells?: string[] };
+type Item = { id?: string; title?: string; body?: string };
+type TableShape = {
+  caption?: string;
+  columns?: string[];
+  lastCheckedAt?: string;
+  rows?: Array<{ cells?: string[] }>;
+};
 type SectionShape = {
-  id?: string;
+  id: string;
   title?: string;
   body?: string;
-  items?: PlanItem[];
-  table?: { caption?: string; columns?: string[]; rows?: TableRow[]; lastCheckedAt?: string };
+  items?: Item[];
+  table?: TableShape;
 };
+type FaqShape = { question: string; answer: string };
 type Props = { content: PageContent; config: SiteConfig; route: Route };
+
+// The prose already names two pages in words; link those exact words so a
+// visitor can follow them without the copy changing.
+const linked = (text: string) =>
+  inline(
+    text
+      .replace("the refund policy", "[the refund policy](/refund/)")
+      .replace("the contact page", "[the contact page](/contact/)")
+  );
 
 export default function PricingPage({ content, config, route }: Props) {
   const t = uiStringsFor(config.language);
-  const primaryCta = content.ctas?.find((cta) => cta.primary) ?? content.ctas?.[0];
-  const sections = content.sections as unknown as SectionShape[];
-  const hasFaqSection = sections.some((s) => s.id === "faq");
+  const sections = (content.sections ?? []) as unknown as SectionShape[];
+  const faq = (content as unknown as { faq?: FaqShape[] }).faq ?? [];
+  const ctas =
+    (content as unknown as { ctas?: Array<{ label?: string; href?: string }> }).ctas ?? [];
+  const primaryCta = ctas[0];
+
+  const renderSection = (s: SectionShape, i: number) => {
+    const isWhatYouGet = s.id === "what-you-get";
+    return (
+      <Section key={s.id ?? i} id={s.id} title={s.title}>
+        {isWhatYouGet ? (
+          <p className="ss-price-big">
+            <span className="ss-price-figure">{t.priceFree}</span>
+            <span className="ss-price-period">{t.periodFree}</span>
+          </p>
+        ) : null}
+        {s.body ? <p>{linked(s.body)}</p> : null}
+        {s.table ? (
+          <>
+            <div className="ss-scroll">
+              <table>
+                {s.table.caption ? <caption>{s.table.caption}</caption> : null}
+                {s.table.columns?.length ? (
+                  <thead>
+                    <tr>
+                      {s.table.columns.map((column) => (
+                        <th key={column} scope="col">
+                          {column}
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+                ) : null}
+                <tbody>
+                  {(s.table.rows ?? []).map((row, r) => (
+                    <tr key={r}>
+                      {(row.cells ?? []).map((cell, c) => (
+                        <td key={c}>{cell}</td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            {s.table.lastCheckedAt ? (
+              <p className="ss-source">
+                {t.tableChecked}{" "}
+                <time dateTime={s.table.lastCheckedAt}>{s.table.lastCheckedAt}</time>
+              </p>
+            ) : null}
+          </>
+        ) : null}
+        {s.items?.length ? (
+          <div className="cards">
+            {s.items.map((item) => (
+              <div className="card" key={item.id ?? item.title}>
+                <h3>{item.title}</h3>
+                <p>{inline(item.body ?? "")}</p>
+              </div>
+            ))}
+          </div>
+        ) : null}
+      </Section>
+    );
+  };
+
   return (
     <>
       <SiteHeader config={config} currentPath={route.path} />
@@ -34,98 +114,33 @@ export default function PricingPage({ content, config, route }: Props) {
         <section className="ss-page-hero">
           <h1>{content.h1 ?? content.title}</h1>
           {content.heroText ? <p>{inline(content.heroText)}</p> : null}
+          {primaryCta?.label && primaryCta.href ? (
+            <p className="ss-hero-cta">
+              <a className="ss-primary" href={primaryCta.href}>
+                {primaryCta.label}
+              </a>
+            </p>
+          ) : null}
         </section>
-        {sections.map((section, i) => {
-          if (section.id === "plans" && Array.isArray(section.items) && section.items.length >= 2) {
-            const [free, pass] = section.items;
-            return (
-              <Section key={section.id ?? i} id={section.id} title={section.title} lead={section.body}>
-                <Plans>
-                  <PlanCard
-                    name={free.title}
-                    price={t.priceFree}
-                    period={t.periodFree}
-                    action={
-                      primaryCta ? (
-                        <a className="ss-secondary" href={primaryCta.href ?? "/"}>
-                          {primaryCta.label}
-                        </a>
-                      ) : undefined
-                    }
-                  >
-                    <p>{inline(free.body ?? "")}</p>
-                  </PlanCard>
-                  <PlanCard name={pass.title} price={t.pricePass} period={t.periodPass} terms={t.termsPass} featured action={<p className="ss-plan-note">{t.passPending}</p>}>
-                    <p>{inline(pass.body ?? "")}</p>
-                  </PlanCard>
-                </Plans>
-              </Section>
-            );
-          }
-          if (section.table) {
-            const table = section.table;
-            return (
-              <Section key={section.id ?? i} id={section.id} title={section.title} lead={section.body}>
-                <div className="ss-scroll">
-                  <table>
-                    {table.caption ? <caption>{table.caption}</caption> : null}
-                    <thead>
-                      <tr>
-                        {(table.columns ?? []).map((c) => (
-                          <th key={c} scope="col">
-                            {c}
-                          </th>
-                        ))}
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {(table.rows ?? []).map((row, r) => (
-                        <tr key={r}>
-                          {(row.cells ?? []).map((cell, c) =>
-                            c === 0 ? (
-                              <th key={c} scope="row">
-                                {cell}
-                              </th>
-                            ) : (
-                              <td key={c}>{cell}</td>
-                            )
-                          )}
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-                {table.lastCheckedAt ? (
-                  <p className="ss-source">
-                    {t.tableChecked} <time dateTime={table.lastCheckedAt}>{table.lastCheckedAt}</time>
-                  </p>
-                ) : null}
-              </Section>
-            );
-          }
-          if (section.id === "faq") {
-            return Array.isArray(content.faq) && content.faq.length > 0 ? (
-              <Section key={section.id ?? i} id={section.id} title={section.title ?? t.faqTitle}>
-                <Faq items={content.faq} />
-              </Section>
-            ) : null;
-          }
-          return (
-            <Section key={section.id ?? i} id={section.id} title={section.title} lead={section.body}>
-              {Array.isArray(section.items) && section.items.length > 0
-                ? section.items.map((item, k) => <p key={item.id ?? k}>{inline(item.body ?? "")}</p>)
-                : null}
-            </Section>
-          );
-        })}
-        {!hasFaqSection && Array.isArray(content.faq) && content.faq.length > 0 ? (
+        {sections.map(renderSection)}
+        {faq.length ? (
           <Section id="faq" title={t.faqTitle}>
-            <Faq items={content.faq} />
+            <Faq
+              items={faq.map((entry, i) => ({
+                key: String(i),
+                question: entry.question,
+                answer: linked(entry.answer),
+              }))}
+            />
           </Section>
         ) : null}
-        <p className="ss-quiet-back">
-          <a href="/">{primaryCta?.label ?? t.backToTool}</a>
-        </p>
+        <Section id="start-tapping" band className="ss-closing">
+          <div className="ss-closing-action">
+            <a className="ss-primary" href="/">
+              {t.closingTapping}
+            </a>
+          </div>
+        </Section>
       </main>
       <SiteFooter config={config} />
     </>

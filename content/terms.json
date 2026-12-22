@@ -1,39 +1,46 @@
 {
   "title": "Terms of Use – BPM Calculator Taper",
-  "description": "The rules for using BPM Calculator Taper: free tempo measurement as-is, fair use, your responsibilities, and the limits of our liability.",
+  "description": "The terms for using BPM Calculator Taper: free to use as-is, no warranty, no affiliation with other BPM tools such as SongBPM.",
   "h1": "Terms of Use",
-  "heroText": "",
-  "ctas": [],
+  "heroText": "By using BPM Calculator Taper you accept these terms. They are short because the site does little: it computes a tempo from your taps and shows it to you.",
+  "ctas": [
+    {
+      "label": "Open the tap tempo tool",
+      "href": "/",
+      "primary": true
+    }
+  ],
   "sections": [
     {
-      "id": "the-service",
-      "title": "The service",
-      "body": "BPM Calculator Taper is a free browser tool for measuring tempo. You tap in rhythm with any sound and the page computes the beats per minute from your tap intervals, showing a stable reading with a sample count and confidence interval once the intervals settle. It is offered as-is, free of charge."
+      "id": "what-you-may-do",
+      "title": "What you may do",
+      "body": "Use the tool as much as you like, for any lawful purpose: checking a song's tempo, setting a click track for practice, pacing a workout, or timing a rhythm game. You may link to the site and mention it in your own writing.",
+      "items": [
+        {
+          "title": "Fair use of the name",
+          "body": "\"BPM Calculator Taper\" is this site's name. Other product names mentioned on it, such as SongBPM, belong to their owners and are used only to describe them; this site is independent and has no affiliation with them."
+        }
+      ]
     },
     {
-      "id": "fair-use",
-      "title": "Fair use",
-      "body": "Use the tool for its intended purpose: checking the tempo of music, timing a metronome or click track, working out a time signature, beat matching for a dj set, checking running cadence, or syncing a tap tempo pedal. Do not attempt to disrupt, overload or reverse engineer the site."
-    },
-    {
-      "id": "your-responsibility",
-      "title": "Your responsibility",
-      "body": "Tap readings depend on the accuracy of your tapping. A reading is a measurement aid, not a certified result; you are responsible for how you use it. You confirm you own or have the rights to any material you tap along to."
+      "id": "no-warranty",
+      "title": "No warranty",
+      "body": "The tool is provided as is. A tempo reading depends on how steadily you tap, so treat results as estimates: a stable BPM with a narrow confidence interval is trustworthy, a reading from two hurried taps is not. The site does not promise the tool will be uninterrupted or fit every purpose."
     },
     {
       "id": "liability",
-      "title": "Liability",
-      "body": "The site is provided without warranties. To the extent the law allows, we are not liable for losses arising from your use of the tool or from readings that turn out to be inaccurate."
+      "title": "Limitation of liability",
+      "body": "To the extent the law allows, the owner is not liable for losses arising from your use of the site or reliance on its results. Nothing here excludes liability that cannot be excluded by law."
     },
     {
-      "id": "changes",
-      "title": "Changes and contact",
-      "body": "We may update these terms as the site changes; the version on this page always applies. Questions go through the message form on the [contact page](/contact/). See also our [privacy policy](/privacy/) and [refund policy](/refund/)."
+      "id": "not-medical",
+      "title": "Not a medical device",
+      "body": "Tapping to a pulse can estimate a heart rate in beats per minute, but this is a convenience, not a diagnostic tool. For anything medical, use proper equipment and advice."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "dateModified": "2026-12-22"
+    "name": "Terms of Use – BPM Calculator Taper"
   }
 }

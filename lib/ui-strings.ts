@@ -22,10 +22,11 @@ const primary = {
   menuClose: "Close menu",
   // Tap tool
   toolLabel: "Tap tempo calculator",
-  toolPad: "Tap",
+  toolPad: "Tap here",
   toolPadAria: "Tap pad — each press is one beat",
+  toolPadHint: "or press any key in rhythm",
   toolPrompt: "Tap the pad or press any key",
-  toolMetaIdle: "Tap the pad",
+  toolMetaIdle: "0 taps",
   toolTaps: "taps",
   toolSettling: "settling",
   toolRange: "95% range",
@@ -33,17 +34,18 @@ const primary = {
   // Comma-separated on purpose: the tool splits these into the tempo-term
   // bands, which follow the site's own table (content/home.json): Largo
   // 40–60, Adagio 66–76, Andante 76–108, Moderato 108–120, Allegro 120–156,
-  // Presto 168–200; the table's gaps split at their midpoints.
+  // Presto 168–200; the table's gaps split at their midpoints, and a band's
+  // upper edge (120) belongs to the slower term.
   toolTempoTerms: "Largo,Adagio,Andante,Moderato,Allegro,Presto",
   toolLiveDash: "—",
-  toolPlay: "Play click with taps",
-  toolPause: "Pause",
   toolReset: "Reset",
-  toolMoreSummary: "Paste tap intervals instead",
-  toolIntervalsLabel:
-    "Tap intervals in milliseconds, one per line (or just tap the pad)",
-  toolIntervalsPlaceholder: "498 501 499",
+  toolMoreSummary: "More options",
+  toolIntervalsLabel: "Tap intervals in milliseconds",
+  toolIntervalsPlaceholder: "500 500 500",
   toolErrorBadInput: "Enter tap intervals as whole numbers of milliseconds",
+  toolExample: "Try a tapped example",
+  toolExampleCredit:
+    "Example data: eight tap intervals near 120 BPM, with a person's natural wobble. Your own taps or paste replace it.",
   // Contact form
   contactFormTitle: "Send a message",
   contactNameLabel: "Name (optional)",
@@ -57,30 +59,32 @@ const primary = {
   contactInvalidEmail: "Enter a valid email address.",
   contactMissingFields: "Fill in your email and a short message.",
   contactError: "Something went wrong sending the message. Please try again.",
-  // Pricing page
+  // Pricing page: everything on the site is free, so the page opens with the
+  // $0 figure and answers questions about the free tool.
   priceFree: "$0",
   periodFree: "forever",
-  pricePass: "$1",
-  periodPass: "per year",
-  termsPass: "Paid once, no auto-renewal",
-  passPending: "Checkout opens when payments are connected.",
-  tableChecked: "Plan facts checked",
-  faqTitle: "Questions about the plans",
-  faqTitleAbout: "Questions about the tap tool",
-  aboutLink: "About the site: who makes it and how it works",
+  tableChecked: "Facts checked",
+  faqTitle: "Questions about the free tool",
+  // Closing bands that return the visitor to the tool
+  closingTapping: "Start tapping",
+  closingTapNow: "Tap a BPM now",
   // Legal pages and quiet returns
   updatedOn: "Updated",
   backToTool: "Back to the tap tempo tool",
-  // Account area (header right end)
-  acctSignIn: "Sign in",
-  acctComingSoon: "Sign-in coming soon",
-  acctSignOut: "Sign out",
-  acctUpgrade: "Upgrade",
-  acctManage: "Manage subscription",
-  acctAccount: "Account",
-  acctPlanPrefix: "Plan: ",
-  planFreeName: "Free",
-  planPassName: "Ad-Free Pass",
+  aboutLink: "About this tool",
+  // Home figure and tempo-table source line
+  tapeFigureAlt:
+    "A horizontal strip of tick marks: on the left they are uneven and leaning, in the middle they begin to align, on the right they sit evenly spaced like a punched practice tape",
+  tapeFigureCaption:
+    "Every tap prints a tick. As your intervals even out, the marks settle and the reading stops moving.",
+  checkedLabel: "Checked",
+  closingAction: "Tap the pad above",
+  sourceLabel: "Source:",
+  // About page figure
+  aboutFigureAlt:
+    "A strip of tick marks that starts uneven on the left, where taps land, and settles into evenly spaced marks on the right",
+  aboutFigureCaption:
+    "Uneven tap gaps average out into one even interval; that mean interval is what becomes the BPM.",
   // Footer note is config.footerNote (approved copy), not a string.
 } satisfies Record<string, string>;
 

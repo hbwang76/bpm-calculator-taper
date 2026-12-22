@@ -1,7 +1,7 @@
 // The home page: the tap tool is the first screen (the approved comp's
 // markup), then the sections in content/home.json's order, the FAQ, and the
 // closing section that returns to the tool.
-import { Cards, Faq, HeroTool, Section, inline } from "../Layout";
+import { Cards, Closing, Faq, HeroTool, Points, Section, inline } from "../Layout";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import TapBpmCalculator from "./TapBpmCalculator";
 import { uiStringsFor } from "../../lib/ui-strings";
@@ -16,7 +16,7 @@ type TableShape = {
   sourceUrl?: string;
   rows?: Array<{ cells?: string[]; sourceUrl?: string }>;
 };
-type SectionShape = { id: string; title?: string; body?: string; items?: ItemShape[]; table?: TableShape };
+type SectionShape = { id: string; title?: string; body?: string; items?: ItemShape[]; steps?: ItemShape[]; table?: TableShape };
 type FaqShape = { question: string; answer: string };
 
 // The how-it-works figure, drawn in code from the tape motif: the tick marks
@@ -63,9 +63,7 @@ export default function HomePage({ route, content, config }: { route: Route; con
   const path = route?.path ?? "/";
   const sections = (content.sections ?? []) as unknown as SectionShape[];
   const faq = (content.faq ?? []) as unknown as FaqShape[];
-  const ctas = (content.ctas ?? []) as unknown as Array<{ label?: string; href?: string }>;
-  const primaryCta = ctas[0]?.label ?? t.toolPad;
-  const closing = sections.find((s) => s.id === "get-started");
+  const closing = sections.find((s) => s.id === "start");
   const table = sections.find((s) => s.id === "tempo-reference")?.table;
   const source = table?.rows?.find((row) => row.sourceUrl)?.sourceUrl ?? table?.sourceUrl;
   const checked = table?.lastCheckedAt;
@@ -81,12 +79,16 @@ export default function HomePage({ route, content, config }: { route: Route; con
     if (s.id === "how-it-works") {
       return (
         <Section key={s.id} id={s.id} title={s.title} lead={s.body} band>
+          <Points
+            ordered
+            items={(s.steps ?? []).map((step, i) => ({ key: step.id ?? String(i), title: step.title, text: inline(step.body ?? "") }))}
+          />
           <Cards>{(s.items ?? []).map(card)}</Cards>
           <TapeFigure />
         </Section>
       );
     }
-    if (s.id === "use-cases") {
+    if (s.id === "who-taps") {
       return (
         <Section key={s.id} id={s.id} title={s.title} lead={s.body}>
           <Cards>{(s.items ?? []).map(card)}</Cards>
@@ -120,9 +122,9 @@ export default function HomePage({ route, content, config }: { route: Route; con
           {source ? (
             <p className="ss-source">
               {checked ? (
-                <>Checked <time dateTime={checked}>{checked}</time> · </>
+                <>{t.checkedLabel} <time dateTime={checked}>{checked}</time> · </>
               ) : null}
-              Source:{" "}
+              {t.sourceLabel}{" "}
               <a href={source} rel="noopener">
                 {new URL(source).host}
               </a>
@@ -145,22 +147,19 @@ export default function HomePage({ route, content, config }: { route: Route; con
         <HeroTool title={content.h1 ?? content.title} intro={inline(content.heroText)}>
           <TapBpmCalculator strings={t} />
         </HeroTool>
-        {sections.filter((s) => s.id !== "get-started").map(render)}
+        {sections.filter((s) => s.id !== closing?.id).map(render)}
         {faq.length ? (
-          <Section id="faq" title="Frequently asked questions">
+          <Section id="faq" title={t.faqTitle}>
             <Faq items={faq.map((entry, i) => ({ key: String(i), question: entry.question, answer: entry.answer }))} />
           </Section>
         ) : null}
         {closing ? (
-          <Section id={closing.id} title={closing.title} band className="ss-closing">
-            <p>{inline(closing.body ?? "")}</p>
-            {(closing.items ?? []).map((item, i) => (
-              <p key={item.id ?? i}>{inline(item.body ?? "")}</p>
-            ))}
-            <div className="ss-closing-action">
-              <a className="ss-primary" href="#tool">{primaryCta}</a>
-            </div>
-          </Section>
+          <Closing
+            id={closing.id}
+            title={closing.title}
+            line={closing.body ?? ""}
+            action={<a className="ss-primary" href="#tool">{t.closingAction}</a>}
+          />
         ) : null}
       </main>
       <SiteFooter config={config} />

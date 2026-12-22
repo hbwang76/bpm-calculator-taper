@@ -1,48 +1,57 @@
-// /about/ — the trust page: who makes the site, how the tap method works,
-// where the taps go. It renders content/about.json's approved copy as it
-// stands, in the pricing page's family: same header and footer, same hero,
-// Sections, Cards and Faq, and the same quiet return to the tool. Phrases the
-// copy itself names ("our contact page", "the tap tool") become links to
-// those pages; the words are untouched.
+// /about/ — a route the owner's plan change added. Its job: tell the visitor
+// who runs this tool and how a tap becomes a stable reading, and say plainly
+// what the site does not do. The method section carries the site's tape motif
+// (uneven taps settling into even marks — the same figure the tool prints)
+// because that is the arithmetic the page explains. It ends on the tool's own
+// verb: one action back to the pad. Every word the code writes comes from
+// lib/ui-strings.ts; the sections render in content/about.json's order.
 import type { PageContent } from "../../lib/content";
 import type { Route, SiteConfig } from "../../lib/site-config";
-import { Cards, Faq, Section, inline } from "../Layout";
+import { Section, inline } from "../Layout";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { uiStringsFor } from "../../lib/ui-strings";
 
 type Item = { id?: string; title?: string; body?: string };
-type SectionShape = { id?: string; title?: string; body?: string; items?: Item[] };
+type SectionShape = { id: string; title?: string; body?: string; items?: Item[] };
 type Props = { content: PageContent; config: SiteConfig; route: Route };
 
-// Links inside the frozen copy: the phrase stays, the page it names goes live.
-const sectionLinks: Record<string, Array<[string, string]>> = {
-  "who-makes-it": [["our contact page", "[our contact page](/contact/)"]],
-  "where-to-go": [
-    ["the tap tool", "[the tap tool](/)"],
-    ["our contact page", "[our contact page](/contact/)"],
-  ],
-};
+// The tape motif in its compact form: the marks start uneven on the left,
+// where the taps land, and settle into even spacing on the right, where the
+// reading is stable. Drawn from the same tokens as the home figure.
+const UNEVEN = [44, 118, 168, 244, 284, 352];
+const EVEN = [430, 478, 526, 574, 622];
 
-function withLinks(sectionId: string | undefined, body: string): string {
-  const pairs = sectionId ? sectionLinks[sectionId] : undefined;
-  if (!pairs) return body;
-  let out = body;
-  for (const [phrase, markdown] of pairs) out = out.replace(phrase, markdown);
-  return out;
+function AboutTape({ alt, caption }: { alt: string; caption: string }) {
+  const tick = (x: number, i: number, even: boolean) => (
+    <line
+      key={`${even ? "e" : "u"}${i}`}
+      x1={x}
+      y1={even ? 26 : 30}
+      x2={x}
+      y2={even ? 54 : 50}
+      stroke="#f25c05"
+      strokeWidth={even ? 5 : 4}
+      strokeLinecap="round"
+    />
+  );
+  return (
+    <figure className="tape-figure tape-figure-compact">
+      <svg viewBox="0 0 640 80" role="img" aria-label={alt}>
+        <rect x="0" y="14" width="640" height="52" rx="9" fill="#17130f" />
+        {UNEVEN.map((x, i) => tick(x, i, false))}
+        {EVEN.map((x, i) => tick(x, i, true))}
+      </svg>
+      <figcaption>{caption}</figcaption>
+    </figure>
+  );
 }
-
-const tipCard = (item: Item, index: number) => (
-  <article className="card" key={item.id ?? index}>
-    <h3>{item.title}</h3>
-    <p>{inline(item.body ?? "")}</p>
-  </article>
-);
 
 export default function AboutPage({ content, config, route }: Props) {
   const t = uiStringsFor(config.language);
-  const primaryCta = content.ctas?.find((cta) => cta.primary) ?? content.ctas?.[0];
-  const sections = content.sections as unknown as SectionShape[];
-  const hasFaqSection = sections.some((s) => s.id === "faq");
+  const sections = (content.sections ?? []) as unknown as SectionShape[];
+  const method = sections.find((s) => s.id === "how-a-result-is-made");
+  const others = sections.filter((s) => s.id !== "how-a-result-is-made");
+
   return (
     <>
       <SiteHeader config={config} currentPath={route.path} />
@@ -51,26 +60,34 @@ export default function AboutPage({ content, config, route }: Props) {
           <h1>{content.h1 ?? content.title}</h1>
           {content.heroText ? <p>{inline(content.heroText)}</p> : null}
         </section>
-        {sections.map((section, i) => (
-          <Section
-            key={section.id ?? i}
-            id={section.id}
-            title={section.title}
-            lead={section.id === "who-makes-it" || section.id === "where-to-go" ? inline(withLinks(section.id, section.body ?? "")) : section.body}
-          >
-            {section.id === "accuracy-tips" && Array.isArray(section.items) && section.items.length > 0 ? (
-              <Cards>{section.items.map(tipCard)}</Cards>
+        {method ? (
+          <Section id={method.id} title={method.title}>
+            {method.body ? <p>{inline(method.body)}</p> : null}
+            <AboutTape alt={t.aboutFigureAlt} caption={t.aboutFigureCaption} />
+            {method.items?.length ? (
+              <ul className="ss-doc-items">
+                {method.items.map((item) => (
+                  <li key={item.id ?? item.title}>
+                    <h3>{item.title}</h3>
+                    <p>{inline(item.body ?? "")}</p>
+                  </li>
+                ))}
+              </ul>
             ) : null}
           </Section>
-        ))}
-        {!hasFaqSection && Array.isArray(content.faq) && content.faq.length > 0 ? (
-          <Section id="faq" title={t.faqTitleAbout}>
-            <Faq items={content.faq} />
-          </Section>
         ) : null}
-        <p className="ss-quiet-back">
-          <a href="/">{primaryCta?.label ?? t.backToTool}</a>
-        </p>
+        {others.map((s, i) => (
+          <Section key={s.id ?? i} id={s.id} title={s.title}>
+            {s.body ? <p>{inline(s.body)}</p> : null}
+          </Section>
+        ))}
+        <Section id="closing" band className="ss-closing">
+          <div className="ss-closing-action">
+            <a className="ss-primary" href="/">
+              {t.closingTapNow}
+            </a>
+          </div>
+        </Section>
       </main>
       <SiteFooter config={config} />
     </>

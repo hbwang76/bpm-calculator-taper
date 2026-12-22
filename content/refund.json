@@ -1,25 +1,55 @@
 {
-  "title": "Refund Policy — BPM Calculator Taper",
-  "description": "Refund Policy for BPM Calculator Taper: data practices, commitments, and how to reach the operator.",
+  "title": "Refund Policy – Nothing to Pay, Nothing to Refund",
+  "description": "BPM Calculator Taper takes no payment, so there is nothing to refund. What to do if you are ever charged in this tool's name.",
   "h1": "Refund Policy",
-  "heroText": "This page states the refund policy for BPM Calculator Taper. Practices change only after this page is updated.",
-  "ctas": [],
+  "heroText": "A refund policy usually explains how to get your money back. This one explains why you will not need it: BPM Calculator Taper has no checkout, no subscriptions and no payment form, so no payment can be taken from you here.",
+  "ctas": [
+    {
+      "label": "Use the free tool",
+      "href": "/",
+      "primary": true
+    }
+  ],
   "sections": [
     {
-      "id": "refund",
-      "title": "Refund",
-      "body": "Payments are taken by a hosted payment provider; this site never sees or stores your card details. Prices and any tax that applies are shown at checkout. A subscription is billed in advance for the period you choose and renews until you cancel. You can cancel at any time from your account: no further charge is made, and what you paid for stays available until the end of the period already paid. Refunds: within 14 days of a charge, if you have not used the paid allowance that charge covers, ask through the site's contact options for a full refund. A period or allowance already used is not refunded, except where the law requires it. If a fault of ours keeps a paid feature from working, ask for a refund in proportion. Nothing here limits the rights you have under the consumer law of where you live."
+      "id": "no-payment-channel",
+      "title": "No payment channel exists",
+      "body": "The site sells nothing. There is no pricing tier to buy, no card field anywhere, and no link on this site leads to a payment provider. If a charge appears on your bank or card statement, it did not originate from BPM Calculator Taper."
     },
     {
-      "id": "non-affiliation",
-      "title": "Non-Affiliation",
-      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
+      "id": "charged-in-error",
+      "title": "If you are charged in this site's name",
+      "body": "A charge naming this site would be a mistake or an impersonation. Do this:",
+      "steps": [
+        {
+          "title": "Check what you actually bought",
+          "body": "Compare the charge against your recent purchases. Most unexpected charges come from another subscription you forgot, and your bank's merchant name will show who really took it."
+        },
+        {
+          "title": "Contact your bank",
+          "body": "For a charge you did not authorise, your bank or card issuer handles disputes. That is the fastest route to your money back."
+        },
+        {
+          "title": "Tell us",
+          "body": "If the charge really claims to come from this site, write through the contact form with the date, amount and merchant name. The owner will look into it, though the site itself has no record to refund against."
+        }
+      ]
+    },
+    {
+      "id": "scope",
+      "title": "What this policy covers",
+      "body": "It covers payments made to BPM Calculator Taper, which are none. It does not cover third-party services, app stores or other websites you may reach from search results, each of which keeps its own refund terms."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do you ever sell a paid plan?",
+      "answer": "Not today. The pricing page states exactly what is free and lists anything that changes. If a paid tier ever launches, its own refund terms would be published on this page before it could be bought."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Refund Policy",
-    "dateModified": "2026-12-22"
+    "name": "Refund Policy – Nothing to Pay, Nothing to Refund"
   }
 }
