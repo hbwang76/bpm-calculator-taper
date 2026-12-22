@@ -35,6 +35,12 @@ function parseIntervals(text: string): { values: number[]; bad: boolean } {
   return { values, bad };
 }
 
+/** The worked example's own intervals: a hand-tapped run near 120 BPM (500 ms
+ * between beats, with a person's natural wobble), pasted as a visitor would
+ * paste theirs. Fills the one input; the reading computes from it like any
+ * other. */
+const EXAMPLE_INTERVALS = "517 492 509 498 504 500 506 493";
+
 /** Discard intervals far from the median (median absolute deviation, floored
  * at 8% of the median so a genuinely even run keeps everything). */
 function tempoOutliers(values: number[]): number[] {
@@ -130,6 +136,15 @@ export default function TapBpmCalculator({
     tickSeq.current = 0;
   }, []);
 
+  const moreRef = useRef<HTMLDetailsElement | null>(null);
+
+  // The example fills the one input the tool takes and opens the fold so the
+  // filled box is visible; the reading then answers from it like any paste.
+  const runExample = useCallback(() => {
+    setPasted(EXAMPLE_INTERVALS);
+    if (moreRef.current) moreRef.current.open = true;
+  }, []);
+
   const parsed = useMemo(() => parseIntervals(pasted), [pasted]);
 
   const reading = useMemo<Reading>(() => {
@@ -217,6 +232,19 @@ export default function TapBpmCalculator({
             {t.toolPad}
           </button>
           <p className="hint">{t.toolPadHint}</p>
+          <div className="ss-example">
+            <button
+              type="button"
+              className="ss-example-link"
+              data-shipsite-example="intervals"
+              onClick={runExample}
+            >
+              {t.toolExample}
+            </button>
+            <p className="ss-example-credit" data-shipsite-example-credit>
+              {t.toolExampleCredit}
+            </p>
+          </div>
         </div>
         <div className="result-col">
           <div className="output" data-tool-output data-state={reading.phase}>
@@ -229,8 +257,13 @@ export default function TapBpmCalculator({
             <p className="meta" aria-live="polite">
               {reading.meta}
             </p>
+            {/* One tick per beat: live taps print as they land; a pasted run
+                (the example included) prints its whole sequence at once. */}
             <div className="tape" aria-hidden="true">
-              {ticks.map((tick) => (
+              {(pasted.trim().length > 0
+                ? parsed.values.slice(-40).map((_, i) => i)
+                : ticks
+              ).map((tick) => (
                 <span key={tick} className="tick" />
               ))}
             </div>
@@ -242,7 +275,7 @@ export default function TapBpmCalculator({
               </button>
             </div>
           ) : null}
-          <details className="ss-tool-more">
+          <details ref={moreRef} className="ss-tool-more">
             <summary>{t.toolMoreSummary}</summary>
             <div className="ss-tool-more-body">
               <label htmlFor="intervals">{t.toolIntervalsLabel}</label>

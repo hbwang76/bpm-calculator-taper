@@ -52,6 +52,8 @@ const sel = {
   more: "details.ss-tool-more summary",
   intervals: "textarea#intervals",
   alert: ".ss-input-alert[role=alert]",
+  example: "button[data-shipsite-example]",
+  exampleCredit: "p[data-shipsite-example-credit]",
 };
 
 const state = (page) => page.getAttribute(sel.tool, "data-state");
@@ -111,7 +113,7 @@ async function tapPadClicks(page, n, holdMs = 470) {
 }
 
 async function containment(page, label, vh) {
-  for (const s of [sel.pad, sel.output, sel.reset, sel.more]) {
+  for (const s of [sel.pad, sel.output, sel.reset, sel.more, sel.example, sel.exampleCredit]) {
     if ((await count(page, s)) === 0) continue; // not rendered in this state (Reset hides while idle)
     const box = await page.locator(s).first().boundingBox();
     const ok = box && box.y >= 0 && box.y + box.height <= vh + 2;
@@ -175,6 +177,18 @@ async function coreFlow(page, label) {
   await reset(page, label);
 
   await pasteCheck(page, label);
+
+  // the worked example: one control that fills the tool's every input
+  await page.click(sel.example);
+  await page.waitForTimeout(250);
+  const filled = await page.inputValue(sel.intervals);
+  rec(`${label}: example fills the intervals box`, /\d{3}/.test(filled), filled.slice(0, 44));
+  const credit = await txt(page, sel.exampleCredit);
+  const creditVis = await page.locator(sel.exampleCredit).isVisible();
+  rec(`${label}: example credit shown`, creditVis && credit.length > 0, credit.slice(0, 90));
+  const ex = await expectAnswered(page, `${label}: example run`);
+  rec(`${label}: example reads ~120 BPM`, Math.abs(ex.num - 120) <= 2, `stable=${ex.num}`);
+  await reset(page, label);
 }
 
 async function phoneRun(browser) {
@@ -203,10 +217,20 @@ async function phoneRun(browser) {
   await tapKeys(page, 10);
   await expectAnswered(page, "phone: keyboard run");
 
-  await page.tap(sel.pad);
-  await page.waitForTimeout(150);
-  const livePad = await txt(page, sel.live);
-  rec("phone: touch tap on pad works", /\d/.test(livePad), `live=${livePad}`);
+  // a real touch run: reset, then eight touchscreen taps in rhythm on the pad
+  await page.click(sel.reset);
+  await page.waitForTimeout(300);
+  await page.locator(sel.pad).scrollIntoViewIfNeeded();
+  const touchBox = await page.locator(sel.pad).boundingBox();
+  for (let i = 0; i < 8; i++) {
+    await page.touchscreen.tap(
+      touchBox.x + touchBox.width / 2,
+      touchBox.y + touchBox.height / 2
+    );
+    if (i < 7) await page.waitForTimeout(500);
+  }
+  await expectAnswered(page, "phone: touch run");
+
   await page.click(sel.reset);
   await expectIdle(page, "phone: after reset");
 

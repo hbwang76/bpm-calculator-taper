@@ -43,6 +43,9 @@ const primary = {
   toolIntervalsLabel: "Tap intervals in milliseconds",
   toolIntervalsPlaceholder: "500 500 500",
   toolErrorBadInput: "Enter tap intervals as whole numbers of milliseconds",
+  toolExample: "Try a tapped example",
+  toolExampleCredit:
+    "Example data: eight tap intervals near 120 BPM, with a person's natural wobble. Your own taps or paste replace it.",
   // Contact form
   contactFormTitle: "Send a message",
   contactNameLabel: "Name (optional)",

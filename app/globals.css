@@ -280,6 +280,46 @@ a {
   color: var(--tick);
   margin: 0;
 }
+
+/* The worked example: a quiet way to see a real run before tapping. A quiet
+   text link (never a second button on the first screen) over its one-line
+   credit, both under the pad they answer from. */
+.ss-example {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 2px;
+}
+.ss-example-link {
+  align-self: flex-start;
+  background: none;
+  border: none;
+  padding: 6px 0;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.ss-example-link:hover {
+  color: var(--tick);
+}
+.ss-example-link:active {
+  color: var(--accent);
+}
+.ss-example-link:focus-visible {
+  outline: 2px solid var(--tick);
+  outline-offset: 2px;
+}
+.ss-example-credit {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--text-dim);
+  max-width: 46ch;
+}
 .readout {
   font-family: var(--font-heading);
   font-weight: 700;
