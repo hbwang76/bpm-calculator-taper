@@ -66,6 +66,8 @@ const primary = {
   passPending: "Checkout opens when payments are connected.",
   tableChecked: "Plan facts checked",
   faqTitle: "Questions about the plans",
+  faqTitleAbout: "Questions about the tap tool",
+  aboutLink: "About the site: who makes it and how it works",
   // Legal pages and quiet returns
   updatedOn: "Updated",
   backToTool: "Back to the tap tempo tool",

@@ -210,6 +210,17 @@
       "copyContractRef": "copy:549a3d328c3ee72251aae14649fe7d900be7700630c7aad799cdecf5ebbad30e",
       "verdict": "not_applicable",
       "lastModified": "2026-12-22"
+    },
+    {
+      "path": "/about/",
+      "contentKey": "about",
+      "role": "about",
+      "title": "About BPM Calculator Tap – Who Made It & How It Works",
+      "description": "Who is behind this tap tempo BPM calculator, how the tap interval measurement method works, tips for a stable reading, and why nothing you tap ever leaves your browser.",
+      "index": true,
+      "navLabel": "About",
+      "lastModified": "2026-12-22",
+      "canonical": "/about/"
     }
   ],
   "nav": [
@@ -220,6 +231,10 @@
     {
       "label": "Pricing",
       "href": "/pricing/"
+    },
+    {
+      "label": "About",
+      "href": "/about/"
     },
     {
       "label": "Contact",
@@ -790,6 +805,10 @@
         {
           "label": "Pricing",
           "href": "/pricing/"
+        },
+        {
+          "label": "About",
+          "href": "/about/"
         },
         {
           "label": "Contact",
