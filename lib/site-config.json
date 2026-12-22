@@ -5,6 +5,7 @@
   "domain": "bpm-calculator-taper.shipsite-preview.dev",
   "language": "en",
   "locales": [],
+  "analyticsTags": {"ga4": "G-SDWL5KSJ6D"},
   "routes": [
   {
     "path": "/",
