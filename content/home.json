@@ -1,0 +1,294 @@
+{
+  "title": "BPM Calculator Taper – Tap to Find the BPM of Any Sound",
+  "description": "Tap any key in rhythm and get the BPM of any sound: a song, a live recording, a metronome or your pulse. Free, no sign-up, runs in your browser.",
+  "h1": "BPM Calculator Taper: Tap to Find the BPM of Any Sound",
+  "heroText": "Tap any key or button in rhythm with the sound in front of you and this BPM calculator tap counts the beats per minute for you. A live readout appears from the second tap, and once your tap intervals settle you get a stable BPM together with the number of taps behind it and a confidence interval, so you know how much to trust the number. It works with anything that has a steady beat: a song, a DJ set, a metronome, a click track or your own pulse. Nothing to install, no sign-up, and every calculation runs in your browser.",
+  "ctas": [
+    {
+      "label": "Start tapping",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See the Ad-Free Pass",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How the tap tempo works",
+      "body": "The page turns rhythm into a number. Each press is one beat, and the math does the rest.",
+      "steps": [
+        {
+          "title": "Tap in rhythm",
+          "body": "Press any key or tap the screen in time with the beat you hear. One press stands for one beat of the music."
+        },
+        {
+          "title": "Get a live readout",
+          "body": "From the second tap the page starts computing beats per minute from your tap intervals, and the number updates with every press."
+        },
+        {
+          "title": "Let it settle",
+          "body": "Keep tapping for about ten to fifteen beats. The readout steadies as the page works with more samples."
+        },
+        {
+          "title": "Read the result",
+          "body": "You see a stable BPM, the number of taps it came from, and a confidence interval that shows the range your taps actually point at."
+        }
+      ]
+    },
+    {
+      "id": "use-cases",
+      "title": "What you can measure",
+      "body": "Anything with a steady beat has a tempo, and tempo is just beats per minute. These are the jobs visitors bring here.",
+      "items": [
+        {
+          "title": "Find a song's BPM",
+          "body": "A track that is not in any database — a live recording, a bootleg, your own demo — still has a tempo. Tap it and you have a number you can match against another track."
+        },
+        {
+          "title": "Line up a DJ set",
+          "body": "Before you beatmatch two records in a set, tap both tempos. Knowing each BPM tells you how far the pitch fader has to travel."
+        },
+        {
+          "title": "Practice with a metronome",
+          "body": "Tap along with a phrase you are learning, then set your metronome or click track to the BPM you measured and drill it clean."
+        },
+        {
+          "title": "Take your resting pulse",
+          "body": "Tap in rhythm with your heartbeat for a heart rate reading in BPM. It is a quick self-check, not a medical measurement."
+        },
+        {
+          "title": "Check dance and workout tempos",
+          "body": "Choreographers and instructors tap out the BPM of a track to plan how many bars a routine needs and how fast to count it in."
+        }
+      ]
+    },
+    {
+      "id": "tempo-reference",
+      "title": "Classical tempo terms in BPM",
+      "body": "Italian tempo words predate the metronome, and conductors still use them. The ranges below are the common ones; individual pieces can fall outside them.",
+      "table": {
+        "caption": "Common ranges for classical tempo terms",
+        "columns": [
+          "Term",
+          "Typical BPM"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Largo",
+              "40–60"
+            ],
+            "status": "working",
+            "recordKey": "tempo-largo",
+            "evidenceRefs": [
+              "ev_008",
+              "ev_009"
+            ],
+            "observedAt": "2026-12-22",
+            "sourceUrl": "https://en.wikipedia.org/wiki/Tempo"
+          },
+          {
+            "cells": [
+              "Adagio",
+              "66–76"
+            ],
+            "status": "working",
+            "recordKey": "tempo-adagio",
+            "evidenceRefs": [
+              "ev_008",
+              "ev_009"
+            ],
+            "observedAt": "2026-12-22",
+            "sourceUrl": "https://en.wikipedia.org/wiki/Tempo"
+          },
+          {
+            "cells": [
+              "Andante",
+              "76–108"
+            ],
+            "status": "working",
+            "recordKey": "tempo-andante",
+            "evidenceRefs": [
+              "ev_008",
+              "ev_009"
+            ],
+            "observedAt": "2026-12-22",
+            "sourceUrl": "https://en.wikipedia.org/wiki/Tempo"
+          },
+          {
+            "cells": [
+              "Moderato",
+              "108–120"
+            ],
+            "status": "working",
+            "recordKey": "tempo-moderato",
+            "evidenceRefs": [
+              "ev_008",
+              "ev_009"
+            ],
+            "observedAt": "2026-12-22",
+            "sourceUrl": "https://en.wikipedia.org/wiki/Tempo"
+          },
+          {
+            "cells": [
+              "Allegro",
+              "120–156"
+            ],
+            "status": "working",
+            "recordKey": "tempo-allegro",
+            "evidenceRefs": [
+              "ev_008",
+              "ev_009"
+            ],
+            "observedAt": "2026-12-22",
+            "sourceUrl": "https://en.wikipedia.org/wiki/Tempo"
+          },
+          {
+            "cells": [
+              "Presto",
+              "168–200"
+            ],
+            "status": "working",
+            "recordKey": "tempo-presto",
+            "evidenceRefs": [
+              "ev_008",
+              "ev_009"
+            ],
+            "observedAt": "2026-12-22",
+            "sourceUrl": "https://en.wikipedia.org/wiki/Tempo"
+          }
+        ],
+        "lastCheckedAt": "2026-12-22"
+      }
+    },
+    {
+      "id": "privacy-note",
+      "title": "Your taps stay on your device",
+      "body": "The page times your tap intervals in your own browser. Nothing you tap, and no reading, is sent to a server or stored anywhere but your session. How we handle the data the site does keep is on our [privacy policy](/privacy/)."
+    },
+    {
+      "id": "get-started",
+      "title": "Find the BPM now",
+      "body": "The tool is on this page, waiting at the top. Play your sound, tap along, and the number appears.",
+      "items": [
+        {
+          "title": "Free to use",
+          "body": "Every reading, with its sample count and confidence interval, is free and needs no account. If the ads get in the way, the [Ad-Free Pass](/pricing/) removes them for a dollar a year."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "How many taps do I need for an accurate BPM?",
+      "answer": "Two taps give a live readout, but it is rough. Ten to fifteen taps produce a stable number. The page shows the sample count, so you can see how much evidence sits behind each reading."
+    },
+    {
+      "question": "What sounds can I measure?",
+      "answer": "Anything with a steady beat: a recorded song, a DJ set, a metronome, a drum loop, a click track or your own heartbeat. If you can tap along with it, you can measure its BPM."
+    },
+    {
+      "question": "Do you upload my taps or my music?",
+      "answer": "No. The timing and the BPM calculation run in your browser. No audio, tap data or reading leaves your device."
+    },
+    {
+      "question": "Can this tool check my heart rate?",
+      "answer": "Yes. Tap in rhythm with the pulse at your wrist and read the BPM. It is a convenient self-check for a resting pulse, not a medical device, and it is no substitute for one."
+    },
+    {
+      "question": "Why does the result show a confidence interval instead of one number?",
+      "answer": "Human tapping is never perfectly even, so a single figure implies a precision your taps do not have. The interval shows the range the taps support. A tight range means a steady beat; a wide one means you should keep tapping."
+    },
+    {
+      "question": "Can I measure a whole song automatically?",
+      "answer": "This tool measures by ear: you tap, it counts. It does not analyse audio files or look songs up in a database. That is why it works on sounds no database knows, such as live recordings and your own practice takes."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "BPM Calculator Taper",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web",
+        "description": "Tap-tempo BPM calculator: tap in rhythm with any sound and get a live beats-per-minute readout with sample count and confidence interval, free, in the browser.",
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Free",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Ad-Free Pass",
+            "price": "1",
+            "priceCurrency": "USD"
+          }
+        ],
+        "publisher": {
+          "@type": "Organization",
+          "name": "BPM Calculator Taper"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How many taps do I need for an accurate BPM?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Two taps give a live readout, but it is rough. Ten to fifteen taps produce a stable number. The page shows the sample count, so you can see how much evidence sits behind each reading."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What sounds can I measure?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Anything with a steady beat: a recorded song, a DJ set, a metronome, a drum loop, a click track or your own heartbeat. If you can tap along with it, you can measure its BPM."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do you upload my taps or my music?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The timing and the BPM calculation run in your browser. No audio, tap data or reading leaves your device."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can this tool check my heart rate?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Tap in rhythm with the pulse at your wrist and read the BPM. It is a convenient self-check for a resting pulse, not a medical device, and it is no substitute for one."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does the result show a confidence interval instead of one number?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Human tapping is never perfectly even, so a single figure implies a precision your taps do not have. The interval shows the range the taps support. A tight range means a steady beat; a wide one means you should keep tapping."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I measure a whole song automatically?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "This tool measures by ear: you tap, it counts. It does not analyse audio files or look songs up in a database. That is why it works on sounds no database knows, such as live recordings and your own practice takes."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

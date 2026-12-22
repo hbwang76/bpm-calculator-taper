@@ -1,0 +1,102 @@
+{
+  "title": "Pricing – BPM Calculator Taper",
+  "description": "The tap tempo tool is free. The Ad-Free Pass costs $1 for a year, paid once, no auto-renewal: no ads anywhere, CSV history export and a stats card.",
+  "h1": "Pricing",
+  "heroText": "Most visitors never pay anything: the tap tempo tool is free, with no sign-up and no limit on readings. The Ad-Free Pass is for the regulars who want the site completely free of ads and want to keep their tap history. One payment, one dollar, one year.",
+  "ctas": [
+    {
+      "label": "Use the free tool",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Two plans, one tap tempo tool",
+      "body": "Both plans run the same calculator in your browser. They differ in what surrounds it.",
+      "items": [
+        {
+          "title": "Free",
+          "body": "The full tap tempo BPM calculator on every page: live readout with sample count and confidence interval, any sound, no sign-up, no cap. Display ads appear outside the tool area."
+        },
+        {
+          "title": "Ad-Free Pass — $1 a year",
+          "body": "Paid once, not auto-renewed. Ads removed on all pages, your tap history saved for 12 months and exportable as CSV, and a stats card with variance and a stability curve on every reading."
+        }
+      ]
+    },
+    {
+      "id": "compare",
+      "title": "Free vs the Ad-Free Pass",
+      "body": "Everything that separates the two plans is in this table.",
+      "table": {
+        "caption": "Free vs Ad-Free Pass",
+        "columns": [
+          "What changes",
+          "Free",
+          "Ad-Free Pass"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Price",
+              "$0",
+              "$1, once a year"
+            ]
+          },
+          {
+            "cells": [
+              "Ads",
+              "Ads shown",
+              "All ads removed"
+            ]
+          },
+          {
+            "cells": [
+              "Tap history",
+              "Not kept",
+              "Kept 12 months"
+            ]
+          },
+          {
+            "cells": [
+              "History export",
+              "—",
+              "CSV download"
+            ]
+          }
+        ],
+        "lastCheckedAt": "2026-12-22"
+      }
+    },
+    {
+      "id": "trust",
+      "title": "Paying",
+      "body": "Checkout runs on Stripe and takes card, Apple Pay, Google Pay and Link. The $1 is charged once; nothing renews."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is $1 all I ever pay?",
+      "answer": "Yes. The Ad-Free Pass is a one-time $1 payment for one year. There is no subscription and nothing auto-renews; you are never charged again unless you buy the pass again yourself."
+    },
+    {
+      "question": "What happens when the year ends?",
+      "answer": "The pass expires and the site returns to the free experience, with ads and without history export. Your saved tap history stays available for 12 months from when you bought the pass."
+    },
+    {
+      "question": "How do I get a refund?",
+      "answer": "If something went wrong with your purchase, write to us through the form on our contact page. Eligibility, the process and the timing are set out on our refund policy page."
+    },
+    {
+      "question": "Can I use the tool without paying at all?",
+      "answer": "Yes, without limits. Every reading is free and no account is needed. The pass changes the ads, the saved history and the stats card, never the readings themselves."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Pricing – BPM Calculator Taper"
+  }
+}

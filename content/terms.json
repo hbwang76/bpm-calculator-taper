@@ -1,0 +1,38 @@
+{
+  "title": "Terms of Use – BPM Calculator Taper",
+  "description": "The rules for using BPM Calculator Taper: free tempo measurement as-is, fair use, your responsibilities, and the limits of our liability.",
+  "h1": "Terms of Use",
+  "heroText": "",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "the-service",
+      "title": "The service",
+      "body": "BPM Calculator Taper is a free browser tool for measuring tempo. You tap in rhythm with any sound and the page computes the beats per minute from your tap intervals, showing a stable reading with a sample count and confidence interval once the intervals settle. It is offered as-is, free of charge."
+    },
+    {
+      "id": "fair-use",
+      "title": "Fair use",
+      "body": "Use the tool for its intended purpose: checking the tempo of music, timing a metronome or click track, working out a time signature, beat matching for a dj set, checking running cadence, or syncing a tap tempo pedal. Do not attempt to disrupt, overload or reverse engineer the site."
+    },
+    {
+      "id": "your-responsibility",
+      "title": "Your responsibility",
+      "body": "Tap readings depend on the accuracy of your tapping. A reading is a measurement aid, not a certified result; you are responsible for how you use it. You confirm you own or have the rights to any material you tap along to."
+    },
+    {
+      "id": "liability",
+      "title": "Liability",
+      "body": "The site is provided without warranties. To the extent the law allows, we are not liable for losses arising from your use of the tool or from readings that turn out to be inaccurate."
+    },
+    {
+      "id": "changes",
+      "title": "Changes and contact",
+      "body": "We may update these terms as the site changes; the version on this page always applies. Questions go through the message form on the [contact page](/contact/). See also our [privacy policy](/privacy/) and [refund policy](/refund/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage"
+  }
+}

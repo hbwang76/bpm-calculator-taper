@@ -1,0 +1,23 @@
+# Site memory
+
+<!-- site-memory/1 -->
+
+What this site's agents (the engineer, its repairs, the designer and the maker) decided and learned, so a mistake fixed once stays fixed.
+Every build, repair and design run reads it first. It is your file: edit, add or delete any line, and add sections of your own.
+One line per entry: `- date · what — why: reason (from where)`.
+An owner decision that relays your words reads `- date · intent — owner's words: "…" — examples, not rules: … — why: …`: your words kept verbatim, the intent in one sentence, and what you named only as an example.
+
+## Owner decisions
+_(none yet)_
+
+## Never do
+_(none yet)_
+
+## Product decisions
+_(none yet)_
+
+## Open issues
+_(none yet)_
+
+## Lessons
+- 2026-12-22 · BPM Calculator Tap 设计基线：签名物件是「点按纸带」（每次点按打印一个刻度，间距稳定即读数稳定），视觉方向 808 Tap Bench（暖炭机身 #17130f + 柑橘 pad #f25c05 + 象牙数字），标题字体 Big Shoulders Display、正文 Work Sans；页眉页脚用色阶带不用细线；控件边线用加强暖线 #a68a5a 保 3:1；播放控件播放中必须画出 Pause 外观。 — why: check_design 全绿后敲定的设计系统；后续构建、修复和场景工具页都要沿用同一 token 系统与纸带母题，渲染检查曾抓出细线、低对比边线和缺 Pause 态，勿回归。 (from run_a8f59ba8-648-design)
