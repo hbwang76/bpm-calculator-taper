@@ -1,12 +1,11 @@
 // /pricing/ — the page answers one question: does this site cost anything?
-// The approved drawing opens the answer with a large $0, then shows what the
-// tool gives away, why a browser-run calculation can stay free, what to do if
-// something looks wrong, and the short version. It is not a tier page: no
-// plan cards and no toggle, because the site sells nothing — the pricing
-// contract has no paid tier (publicSalesAllowed=false), so there is no
-// checkout, no plan cards and no price besides $0. The table's checked date
-// is stated once beside the table. The page ends with the way back to the
-// tool. Every word the code writes comes from lib/ui-strings.ts.
+// The page opens with a large $0, then shows what the tool gives away, the
+// plans the pricing contract names (Free $0, Ad-Free Pass $1/year marked
+// Coming soon — free-first launch, so no buy button and no checkout control
+// on either card), why a browser-run calculation can stay free, what to do if
+// something looks wrong, and the short version. The table's checked date is
+// stated once beside the table. The page ends with the way back to the tool.
+// Every word the code writes comes from lib/ui-strings.ts.
 import type { PageContent } from "../../lib/content";
 import type { Route, SiteConfig } from "../../lib/site-config";
 import { Faq, Section, inline } from "../Layout";
@@ -20,11 +19,20 @@ type TableShape = {
   lastCheckedAt?: string;
   rows?: Array<{ cells?: string[] }>;
 };
+type TierShape = {
+  name?: string;
+  price?: string;
+  period?: string;
+  status?: string;
+  comingSoon?: boolean;
+  includes?: string[];
+};
 type SectionShape = {
   id: string;
   title?: string;
   body?: string;
   items?: Item[];
+  tiers?: TierShape[];
   table?: TableShape;
 };
 type FaqShape = { question: string; answer: string };
@@ -58,6 +66,30 @@ export default function PricingPage({ content, config, route }: Props) {
           </p>
         ) : null}
         {s.body ? <p>{linked(s.body)}</p> : null}
+        {s.tiers?.length ? (
+          <div className="ss-plans">
+            {s.tiers.map((tier) => (
+              <div
+                className={tier.comingSoon ? "ss-plan ss-plan-soon" : "ss-plan"}
+                key={tier.name}
+              >
+                <h3>{tier.name}</h3>
+                <p className="ss-price-big">
+                  <span className="ss-price-figure">{tier.price}</span>{" "}
+                  <span className="ss-price-period">{tier.period}</span>
+                </p>
+                {tier.status ? <p className="ss-plan-status">{tier.status}</p> : null}
+                {tier.includes?.length ? (
+                  <ul>
+                    {tier.includes.map((line) => (
+                      <li key={line}>{line}</li>
+                    ))}
+                  </ul>
+                ) : null}
+              </div>
+            ))}
+          </div>
+        ) : null}
         {s.table ? (
           <>
             <div className="ss-scroll">

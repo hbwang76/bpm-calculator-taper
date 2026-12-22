@@ -745,6 +745,56 @@ select:focus-visible {
   font-size: 18px;
   color: var(--text-dim);
 }
+/* Plan cards (pricing contract tiers). Free-first launch: a Coming soon
+   card shows the contract's price and what it will include, with no button
+   and no checkout control — the plan is described, not sold. */
+.ss-plans {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  margin: 20px 0 0;
+  max-width: var(--measure-wide, 760px);
+}
+.ss-plan {
+  background: var(--surface);
+  border-radius: var(--radius);
+  border: 2px solid var(--tick);
+  padding: 20px;
+}
+.ss-plan h3 {
+  margin: 0 0 8px;
+}
+.ss-plan .ss-price-big {
+  margin: 0 0 12px;
+  gap: 10px;
+}
+.ss-plan .ss-price-figure {
+  font-size: 48px;
+}
+.ss-plan-status {
+  display: inline-block;
+  margin: 0 0 12px;
+  padding: 4px 12px;
+  border: 2px solid var(--tick);
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: rgba(242, 92, 5, 0.08);
+}
+.ss-plan ul {
+  margin: 0;
+  padding-left: 20px;
+  color: var(--text-dim);
+}
+.ss-plan ul li {
+  margin: 0 0 6px;
+}
+.ss-plan-soon .ss-price-figure {
+  color: var(--text-dim);
+}
 /* The contact flow: sections stack in their DOM order on the desktop; on a
    phone the form block moves to the front so the action comes first. */
 .ss-contact-flow {
@@ -767,7 +817,8 @@ select:focus-visible {
     min-height: 72px;
   }
   .steps,
-  .cards {
+  .cards,
+  .ss-plans {
     grid-template-columns: 1fr;
   }
   h1 {

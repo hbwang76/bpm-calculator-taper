@@ -2,7 +2,7 @@
   "title": "Pricing – Everything on BPM Calculator Taper Is Free",
   "description": "No plans, no accounts, no charges. Every tap tempo calculation on BPM Calculator Taper is free, and the page explains why it can stay that way.",
   "h1": "Pricing: Everything on BPM Calculator Taper Is Free",
-  "heroText": "You came to check whether this beats per minute calculator costs anything. It does not. There is no paid plan, no trial that expires, and nothing behind a sign-up. Tap in rhythm, read your tempo, and close the tab when you are done.",
+  "heroText": "You came to check whether this beats per minute calculator costs anything. Today it does not: every feature is free, with no sign-up and no charge. One paid plan, the Ad-Free Pass at $1 a year, is planned and marked Coming soon below. Tap in rhythm, read your tempo, and close the tab when you are done.",
   "ctas": [
     {
       "label": "Tap out a tempo now",
@@ -71,10 +71,51 @@
             "status": "working",
             "recordKey": "pricing-no-payment",
             "observedAt": "2026-12-22"
+          },
+          {
+            "cells": [
+              "Ad-Free Pass: no ads, CSV export of tap history, advanced stats",
+              "Coming soon ($1 per year)"
+            ],
+            "status": "working",
+            "recordKey": "pricing-ad-free-pass",
+            "observedAt": "2026-12-22"
           }
         ],
         "lastCheckedAt": "2026-12-22"
       }
+    },
+    {
+      "id": "plans",
+      "title": "The plans",
+      "body": "The pricing contract behind this site has two tiers, and both are named here with their price and billing period. The free tier is what you use today. The paid one is not on sale yet, so it carries no buy button.",
+      "tiers": [
+        {
+          "name": "Free",
+          "price": "$0",
+          "period": "forever",
+          "status": "Available now",
+          "comingSoon": false,
+          "includes": [
+            "Every tap tempo feature on the site",
+            "Live readout, stable BPM with a confidence interval and sample count",
+            "The matching tempo marking, computed offline in your browser"
+          ]
+        },
+        {
+          "name": "Ad-Free Pass",
+          "price": "$1",
+          "period": "per year",
+          "status": "Coming soon",
+          "comingSoon": true,
+          "includes": [
+            "Everything in Free",
+            "No ads anywhere on the site",
+            "Save and export your tap history as CSV",
+            "An advanced stats card: variance and a stability curve"
+          ]
+        }
+      ]
     },
     {
       "id": "why-free",
@@ -109,7 +150,7 @@
   "faq": [
     {
       "question": "Will the tool ever stop being free?",
-      "answer": "The plan is that it stays free, because the calculation runs in your browser and costs little to serve. No paid tier exists today, and this page is where any change would be announced first."
+      "answer": "Tapping stays free, because the calculation runs in your browser and costs little to serve. The pricing contract adds one paid plan, the Ad-Free Pass at $1 a year, which is planned but not on sale yet; when it arrives, this page says so first."
     },
     {
       "question": "Do I need an account or sign-up?",

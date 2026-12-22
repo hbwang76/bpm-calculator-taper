@@ -909,6 +909,7 @@
     "https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@400;700&display=swap"
   ],
   "ogImage": null,
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
@@ -917,7 +918,6 @@
       "payment_platform"
     ]
   },
-  "attribution": false,
   "analyticsTags": {
     "ga4": "G-SDWL5KSJ6D"
   },
