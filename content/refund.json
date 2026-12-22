@@ -50,6 +50,7 @@
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Refund Policy – Nothing to Pay, Nothing to Refund"
+    "name": "Refund Policy – Nothing to Pay, Nothing to Refund",
+    "dateModified": "2026-12-22"
   }
 }
