@@ -1,0 +1,47 @@
+{
+  "title": "About BPM Calculator Taper – How the Tool Works",
+  "description": "Who runs BPM Calculator Taper, how a tap becomes a stable BPM reading, and what the tool deliberately does not do.",
+  "h1": "About BPM Calculator Taper",
+  "heroText": "BPM Calculator Taper is a free tap tempo tool for anyone who needs a tempo right now: musicians, DJs, dancers, fitness instructors and people checking their pulse.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "how-a-result-is-made",
+      "title": "How a result is made",
+      "body": "The tool takes one input: your taps. Each tap is a timestamp, the page converts the gaps between taps into beats per minute, and it shows a live figure from the second tap. When the intervals settle it returns a stable BPM with the tap count, a 95% confidence interval and the matching tempo term.",
+      "items": [
+        {
+          "title": "Where it runs",
+          "body": "Entirely in your browser. Nothing is uploaded, nothing is stored after you leave, and no account is needed."
+        },
+        {
+          "title": "What it needs from you",
+          "body": "A device with a keyboard or a touch screen, and a beat you can actually hear or feel. It cannot read your pulse or an audio file on its own — you supply the rhythm by tapping."
+        }
+      ]
+    },
+    {
+      "id": "what-it-does-not-do",
+      "title": "What it does not do",
+      "body": "By choice, this site does one job. It does not analyze uploaded audio files, and it does not look songs up by name. For a named song's BPM, SongBPM maintains a song-by-song database [SongBPM](https://songbpm.com/) (as of 22 December 2026), and beatsperminuteonline.com runs a tapping counter of its own [Beats Per Minute Online](https://www.beatsperminuteonline.com/). Here, nothing asks for a file, a login or a payment."
+    },
+    {
+      "id": "who-runs-it",
+      "title": "Who runs it",
+      "body": "An independent site run by its owner, with no company behind it and no affiliation with the tools named above. The tool exists because counting a tempo with a stopwatch and a metronome is slow, and most tapping pages bury the result under ads. If a reading looks wrong or a feature is missing, the contact form is the fastest way to reach the owner [contact the owner](/contact/). The whole site is free — see [what is free](/pricing/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "About BPM Calculator Taper – How the Tool Works",
+    "author": {
+      "@type": "Organization",
+      "name": "BPM Calculator Taper"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "BPM Calculator Taper"
+    }
+  }
+}

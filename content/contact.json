@@ -1,37 +1,38 @@
 {
-  "title": "What you can write about",
-  "description": "Write to BPM Calculator Taper: a reading that looks wrong, a missing feature, a purchase or privacy question. The form reaches the site's owner directly.",
-  "h1": "Contact",
-  "heroText": "This site is run by its owner, and the message form below reaches that owner directly. Whatever brought you here — a reading that looks wrong, a feature you expected, a question about the paid pass or about your data — one message is enough.",
+  "title": "Contact BPM Calculator Taper",
+  "description": "Write to the owner of BPM Calculator Taper about a wrong reading, a missing feature or a privacy question. Every message is read personally.",
+  "h1": "Contact BPM Calculator Taper",
+  "heroText": "The contact form on this page goes straight to the site's owner, who reads every message personally. Nothing you type here is published.",
   "ctas": [],
   "sections": [
     {
       "id": "what-to-write",
-      "title": "What you can write about",
-      "body": "Every message is read. These are the four most common reasons people write.",
+      "title": "What to write about",
+      "body": "One message per topic helps the owner act on it faster.",
       "items": [
         {
           "title": "A reading that looks wrong",
-          "body": "Tell us the sound you tapped along to and the reading you expected. Tap readings depend on steady tapping, but if the number looks off we want to know."
+          "body": "Include what you tapped along to, roughly how many taps you made, and the BPM you expected. That is enough to check whether the tool or the tapping was off."
         },
         {
-          "title": "A paid plan or billing question",
-          "body": "Anything about the $1 Ad-Free Pass: the payment, the year it covers, or a refund. The refund policy page has the rules; the form is how you start."
+          "title": "A missing feature",
+          "body": "Say what you were trying to do and what the tool did instead. Feature requests shape what gets built next."
         },
         {
-          "title": "A feature you expected",
-          "body": "If the tool is missing something you need, say what the job was. Ideas that fit what the tool does get built; ones that do not get an honest answer."
-        },
-        {
-          "title": "A privacy request",
-          "body": "Ask what is stored or have it deleted. There is nothing to delete: taps are not stored anywhere."
+          "title": "A privacy or data question",
+          "body": "The privacy policy covers what the site handles [privacy policy](/privacy/), but you can ask here if it does not answer yours."
         }
       ]
     },
     {
-      "id": "what-we-cannot-help-with",
-      "title": "What this site cannot help with",
-      "body": "The tool is a tap tempo counter, and the site keeps to that. We cannot analyse audio files you upload, identify songs, or give medical advice: the pulse reading is a self-check, not a diagnosis. Rights questions about music you tap along to belong with the rights holders."
+      "id": "what-to-expect",
+      "title": "What to expect",
+      "body": "Messages are read by the owner of the site personally, and each one gets a reply where the question needs one. There is no ticket system and no support queue — just one person who runs the tool and reads what visitors send."
+    },
+    {
+      "id": "cannot-help",
+      "title": "What the site cannot help with",
+      "body": "The site has no song database, so it cannot tell you the BPM of a song by name. It is not a medical device, so questions about heart conditions belong with a doctor. And there is nothing to pay anywhere on the site, so there are no billing or subscription questions to answer [pricing](/pricing/)."
     }
   ],
   "schema": {

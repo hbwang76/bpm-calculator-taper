@@ -1,15 +1,9 @@
 {
   "available": [
-    "/images/entities/tempo-largo.svg",
-    "/images/entities/tempo-adagio.svg",
-    "/images/entities/tempo-andante.svg",
-    "/images/entities/tempo-moderato.svg",
-    "/images/entities/tempo-allegro.svg",
-    "/images/entities/tempo-presto.svg",
-    "/images/entities/price.svg",
-    "/images/entities/ads.svg",
-    "/images/entities/tap-history.svg",
-    "/images/entities/history-export.svg"
+    "/images/entities/pricing-tap-tempo.svg",
+    "/images/entities/pricing-stable-bpm.svg",
+    "/images/entities/pricing-no-accounts.svg",
+    "/images/entities/pricing-no-payment.svg"
   ],
   "missing": []
 }

@@ -1,7 +1,7 @@
 {
-  "name": "BPM Calculator Tap",
-  "short_name": "BPM Calculator Tap",
-  "description": "Free online BPM calculator: tap any key to the beat and get a stable BPM with sample count and confidence interval. No sign-up, works on any device.",
+  "name": "BPM Calculator Taper",
+  "short_name": "BPM Calculator Taper",
+  "description": "Tap any key in rhythm with a song or your pulse and get a BPM with a 95% confidence range and tempo term in seconds. Free, no sign-up, runs in your browser.",
   "start_url": "/",
   "display": "browser",
   "background_color": "#17130f",

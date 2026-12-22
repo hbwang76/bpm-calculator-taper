@@ -1,0 +1,76 @@
+{
+ "collection": "tempo-terms",
+ "observedAt": "2026-12-22T14:46:49.482Z",
+ "recordCount": 7,
+ "records": [
+  {
+   "name": "BPM",
+   "fields": {
+    "full-name": "Beats Per Minute",
+    "measurement-method": "tapping any key to the rhythm or beat",
+    "calculation-speed": "tap for a few seconds to quickly calculate BPM without waiting the whole minute",
+    "primary-use": "measure tempo of music",
+    "id3-tag-use": "measure tempo for mp3 file id3 tags in programs such as iTunes, Spotify, Pandora",
+    "users": "musicians, DJs, dancers, fitness enthusiasts",
+    "alternative-units": "Beats Per Second (BPS) or Beats Per Hour (BPH)",
+    "also-works-for": "Revolutions Per Minute (RPM) and RPS",
+    "medical-use": "quickly calculate Heartbeats Per Minute, heart rate, or Resting Pulse"
+   },
+   "sourceUrl": "https://www.beatsperminuteonline.com/"
+  },
+  {
+   "name": "Heart rate",
+   "fields": {
+    "also-known-as": "Heartbeats Per Minute",
+    "measurement-method": "tapping along with your pulse",
+    "related-term": "Resting Pulse",
+    "medical-use": "effective in medical situations to quickly calculate heart rate",
+    "health-uses": "tracking fitness, managing anxiety, or monitoring health conditions",
+    "users": "parents, pet owners, and healthcare professionals",
+    "applies-to": "people and animals, including breathing rates",
+    "dedicated-tool": "sister site Tap Heart Rate for heart rate measurement"
+   },
+   "sourceUrl": "https://www.beatsperminuteonline.com/"
+  },
+  {
+   "name": "Resting pulse",
+   "fields": {
+    "measurement-context": "medical situations",
+    "measurement-method": "quickly calculated with the BPM tapper",
+    "related-term": "heart rate"
+   },
+   "sourceUrl": "https://www.beatsperminuteonline.com/"
+  },
+  {
+   "name": "BPS",
+   "fields": {
+    "full-name": "Beats Per Second",
+    "configuration": "optional configuration of the BPM tapping counter"
+   },
+   "sourceUrl": "https://www.beatsperminuteonline.com/"
+  },
+  {
+   "name": "BPH",
+   "fields": {
+    "full-name": "Beats Per Hour",
+    "configuration": "optional configuration of the BPM tapping counter"
+   },
+   "sourceUrl": "https://www.beatsperminuteonline.com/"
+  },
+  {
+   "name": "RPM",
+   "fields": {
+    "full-name": "Revolutions Per Minute",
+    "compatibility": "the BPM tapping tool works equally well for RPM"
+   },
+   "sourceUrl": "https://www.beatsperminuteonline.com/"
+  },
+  {
+   "name": "RPS",
+   "fields": {
+    "compatibility": "the BPM tapping tool works equally well for RPS"
+   },
+   "sourceUrl": "https://www.beatsperminuteonline.com/"
+  }
+ ]
+}
