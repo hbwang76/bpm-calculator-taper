@@ -1,0 +1,831 @@
+{
+  "title": "BPM Calculator Taper – Tap to Find the BPM of Any Sound",
+  "description": "Free online BPM calculator: tap any key to the beat and get a stable BPM with sample count and confidence interval. No sign-up, works on any device.",
+  "brandName": "BPM Calculator Taper",
+  "domain": "bpm-calculator-taper.shipsite-preview.dev",
+  "language": "en",
+  "locales": [],
+  "routes": [
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "BPM Calculator Taper – Tap to Find the BPM of Any Sound",
+      "description": "Tap any key in rhythm and get the BPM of any sound: a song, a live recording, a metronome or your pulse. Free, no sign-up, runs in your browser.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "Home",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "b3afe0426ca914df6fd3ea1afe6c77ae2fe2c0ef30512987a8ef12a0e1855e03",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:4649a959da63ac1b45d79320d98733d10d39703f9c1b8ed4f5ea2e504e2ef2b6",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-22"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "Pricing – BPM Calculator Taper",
+      "description": "The tap tempo tool is free. The Ad-Free Pass costs $1 for a year, paid once, no auto-renewal: no ads anywhere, CSV history export and a stats card.",
+      "index": true,
+      "canonical": "/pricing/",
+      "navLabel": "Pricing",
+      "role": "pricing",
+      "routeArchetype": "pricing",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "4d650503261cd4231bc397ea4ac28eeeb5b02546a28116c4815b8f729da20371",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:eb2caa3ad9a1069a163ac323f381953389d825454b49d2c3961a408dbf3b04db",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-22"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "What you can write about",
+      "description": "Write to BPM Calculator Taper: a reading that looks wrong, a missing feature, a purchase or privacy question. The form reaches the site's owner directly.",
+      "index": true,
+      "canonical": "/contact/",
+      "navLabel": "Contact",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "47699a1f74e8e6ea451e69e79396d0683d4f09df76ac37f9dc14b84c3c1b8d0a",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:f2d36b57a607072c14a7746ab3726d4020bd6a167a22d2314deb472eb99069d7",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-22"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "Privacy Policy – BPM Calculator Taper",
+      "description": "How BPM Calculator Taper handles your taps: tempo taps are computed in your browser and are never uploaded. History, cookies and contact explained plainly.",
+      "index": true,
+      "canonical": "/privacy/",
+      "navLabel": "Privacy Policy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:c56d82c0ef01684c0010d22189622889087ddbda570ae12eeff1c65161233d09",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-22"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "Terms of Use – BPM Calculator Taper",
+      "description": "The rules for using BPM Calculator Taper: free tempo measurement as-is, fair use, your responsibilities, and the limits of our liability.",
+      "index": true,
+      "canonical": "/terms/",
+      "navLabel": "Terms of Use",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:913005adc3f9495d98c749848360f582f6f242a727b6797e209e214d924c1a14",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-22"
+    },
+    {
+      "path": "/cookies/",
+      "contentKey": "cookies",
+      "title": "Cookie Policy – BPM Calculator Taper",
+      "description": "Which cookies BPM Calculator Taper uses: a session cookie for sign-in, ad cookies on the free version, and local storage for your tempo history.",
+      "index": false,
+      "canonical": "/cookies/",
+      "navLabel": "Cookie Policy – BPM Calculator Taper",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:5a8ca2dab9d2e864963b419d75a42f8fd9535d82c041a05ca6de1ffc9f67e9ec",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-22"
+    },
+    {
+      "path": "/refund/",
+      "contentKey": "refund",
+      "title": "Refund Policy – BPM Calculator Taper",
+      "description": "Refunds and cancellation for the $1 yearly ad-free pass: how to cancel, when refunds apply, and what happens to your history when they do.",
+      "index": false,
+      "canonical": "/refund/",
+      "navLabel": "Refund Policy – BPM Calculator Taper",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:549a3d328c3ee72251aae14649fe7d900be7700630c7aad799cdecf5ebbad30e",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-22"
+    }
+  ],
+  "nav": [
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "Pricing",
+      "href": "/pricing/"
+    },
+    {
+      "label": "Contact",
+      "href": "/contact/"
+    }
+  ],
+  "navGroups": [],
+  "navMore": [],
+  "design": {
+    "background": "#17130f",
+    "surface": "#241c14",
+    "text": "#f4efe7",
+    "accent": "#f25c05",
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "layoutArchetype": "An instrument first, a document after: every page leads with",
+    "navigationModel": "Three header links (Home, Pricing, Contact) grouped left bes",
+    "heroComposition": "One compact H1 that reads as the tool's name, then the tap b",
+    "radiusFamily": "Instrument corners: 12px on the pad, 16px on panels, 10px on",
+    "buttonGeometry": "Flat fills, no gradients or shadows; 48px minimum height; th",
+    "surfaceTreatment": "Panels are one tone step of warm charcoal above the ground,",
+    "backgroundTexture": "None — the warm charcoal ground is flat; the only texture is",
+    "dataDisplay": "Readings as huge ivory digits with small amber annotations;",
+    "iconLanguage": "No icon set; the tape tick is the recurring graphic mark, ec",
+    "sectionSequence": [
+      "title-tool",
+      "intro-under-the-tool",
+      "how-it-works-steps-with-the-tape-figure",
+      "tempo-reference-table-aside",
+      "use-cases-cards",
+      "privacy-note",
+      "closing-back-to-the-pad",
+      "footer"
+    ],
+    "density": "comfortable",
+    "motion": "responsive",
+    "motionMotifs": [
+      "tick drops onto the tape strip when a tap lands (180ms ease-",
+      "pad depresses 2px and deepens on press",
+      "readout counts to its settled value with tabular numerals, n"
+    ],
+    "typeScale": 1.35,
+    "headingWeight": 700,
+    "headingCase": "none",
+    "contentMeasure": 72,
+    "maxWidth": 1160,
+    "colors": {
+      "background": "#17130f",
+      "surface": "#241c14",
+      "text": "#f4efe7",
+      "accent": "#f25c05",
+      "secondary": "#e8b84b",
+      "gradient": {
+        "angle": 180,
+        "from": "#311c0e",
+        "to": "#59290c"
+      },
+      "font": "'Work Sans', sans-serif",
+      "headingFont": "'Big Shoulders Display', sans-serif"
+    },
+    "variantDefaults": {
+      "hero": "one line of Big Shoulders display over the tool; no eyebrow,",
+      "tool": "one bounded instrument panel: pad, readout, tape strip and r"
+    },
+    "aestheticDirection": "808 tap bench — warm charcoal instrument with a tangerine pa",
+    "customDialect": {
+      "space": {
+        "related": 0.9,
+        "group": 1,
+        "section": 1.1
+      },
+      "headingTracking": "-0.01em",
+      "displayFloorBoost": 1.1,
+      "textureOpacity": 0,
+      "motion": {
+        "duration": 0.8,
+        "distance": 0.8,
+        "ease": "cubic-bezier(0.3,0,0.2,1)"
+      }
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "Ten taps beat a one-minute count.",
+      "lede": "Tap any key in rhythm and get a stable BPM with its sample count and confidence interval — free, in your browser."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
+  },
+  "composition": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "tool",
+          "emphasis": "lead",
+          "capability": "tap-bpm-calculator"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "prose"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "routeCompositions": {
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "one-line tool title with the intro set under the tool, never",
+            "emphasis": "lead"
+          },
+          {
+            "type": "tool",
+            "variant": "808 tap bench: one large tangerine tap pad, ivory readout, t",
+            "capability": "tap-bpm-calculator",
+            "motion": "the pad depresses 2px and deepens on press; each tick drops"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "steps",
+                    "variant": "four numbered steps with the tap-tape figure between step 3",
+                    "source": "how-it-works"
+                  },
+                  {
+                    "type": "media",
+                    "variant": "full-width tape illustration band, no frame",
+                    "source": "how-it-works"
+                  }
+                ]
+              },
+              {
+                "type": "aside",
+                "span": 5,
+                "sticky": true,
+                "children": [
+                  {
+                    "type": "dataGrid",
+                    "variant": "term/range table with the current reading's term highlighted",
+                    "source": "tempo-reference",
+                    "mobilePresentation": "cards"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "cards",
+            "variant": "five job cards, equal width, no icons in tiles",
+            "source": "use-cases"
+          },
+          {
+            "type": "prose",
+            "variant": "one short reassurance paragraph",
+            "source": "privacy-note",
+            "emphasis": "quiet"
+          },
+          {
+            "type": "actions",
+            "variant": "closing band: one action, the tool's own verb, linking back",
+            "source": "get-started"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "one-line headline, no prose before the cards",
+            "emphasis": "lead"
+          },
+          {
+            "type": "cards",
+            "variant": "two plan cards side by side at 1440, Free quieter, Ad-Free P",
+            "source": "plans"
+          },
+          {
+            "type": "table",
+            "variant": "what-changes table with the paid column tinted",
+            "source": "compare",
+            "mobilePresentation": "cards"
+          },
+          {
+            "type": "prose",
+            "source": "trust",
+            "emphasis": "quiet"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "what-to-write"
+                  },
+                  {
+                    "type": "actions",
+                    "variant": "the site's working message form with its own status line, fi"
+                  }
+                ]
+              },
+              {
+                "type": "aside",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "what-we-cannot-help-with",
+                    "emphasis": "quiet"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
+  },
+  "capabilities": [],
+  "toolSpecs": [
+    {
+      "id": "tap-bpm-calculator",
+      "title": "BPM Calculator Taper",
+      "jtbd": "Tap any key or button in rhythm with any sound; the page computes BPM from the tap intervals in the browser, shows a live readout from the second tap, then a stable BPM with sample count and confidence interval once intervals settle.",
+      "inputs": [
+        {
+          "id": "interval-ms",
+          "kind": "text",
+          "label": "Tap intervals in milliseconds, one per line (or just tap the pad)",
+          "placeholder": "498 501 499"
+        }
+      ],
+      "output": {
+        "label": "Stable BPM reading",
+        "description": "A live BPM readout from the second tap; once intervals settle, a stable BPM with tap sample count and a 95% confidence interval, plus Play click with taps and Reset beside the reading."
+      },
+      "acceptance": [
+        {
+          "id": "stable-120",
+          "given": {
+            "interval-ms": "sample text"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "120.0"
+            },
+            {
+              "kind": "contains",
+              "value": "5 taps"
+            }
+          ]
+        },
+        {
+          "id": "even-100",
+          "given": {
+            "interval-ms": "sample text"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "100.0"
+            }
+          ]
+        },
+        {
+          "id": "bad-input",
+          "given": {
+            "interval-ms": "sample text"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Enter tap intervals as whole numbers of milliseconds"
+            }
+          ]
+        },
+        {
+          "id": "idle",
+          "given": {
+            "interval-ms": "sample text"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Tap the pad"
+            }
+          ]
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "Timing and the BPM math happen on the device; nothing is stored server-side. History is kept only locally for pass holders (12 months)."
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [],
+    "toolPromises": [
+      "Tap any key or button in rhythm with any sound; the page computes BPM from the tap intervals in the browser, shows a live readout from the second tap, then a stable BPM with sample count and confidence interval once intervals settle."
+    ],
+    "requiresAuth": true,
+    "requiresBilling": false
+  },
+  "publicSalesAllowed": false,
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in",
+      "payment_platform"
+    ]
+  },
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
+  "demandSelectionHash": "738b8ff90c67acc2a042e1222c9e43e1c59e3b1a494f7fa7982e052de0c27e9c",
+  "assetPlan": [
+    {
+      "path": "/images/entities/tempo-largo.svg",
+      "subject": "Largo",
+      "purpose": "",
+      "alt": "Largo",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "tempo-largo",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/tempo-adagio.svg",
+      "subject": "Adagio",
+      "purpose": "",
+      "alt": "Adagio",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "tempo-adagio",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/tempo-andante.svg",
+      "subject": "Andante",
+      "purpose": "",
+      "alt": "Andante",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "tempo-andante",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/tempo-moderato.svg",
+      "subject": "Moderato",
+      "purpose": "",
+      "alt": "Moderato",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "tempo-moderato",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/tempo-allegro.svg",
+      "subject": "Allegro",
+      "purpose": "",
+      "alt": "Allegro",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "tempo-allegro",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/tempo-presto.svg",
+      "subject": "Presto",
+      "purpose": "",
+      "alt": "Presto",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "tempo-presto",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/price.svg",
+      "subject": "Price",
+      "purpose": "",
+      "alt": "Price",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Price",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/ads.svg",
+      "subject": "Ads",
+      "purpose": "",
+      "alt": "Ads",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Ads",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/tap-history.svg",
+      "subject": "Tap history",
+      "purpose": "",
+      "alt": "Tap history",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Tap history",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/history-export.svg",
+      "subject": "History export",
+      "purpose": "",
+      "alt": "History export",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "History export",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
+  "recipeCss": ":root{--background:#17130f;--surface:#241c14;--surface-alt:#2e241a;--text:#f4efe7;--accent:#f25c05;--accent-deep:#d94f04;--on-accent:#17130f;--line:#3a2f24;--line-strong:#a68a5a;--tick:#e8b84b;--radius:16px;--radius-small:10px;--font-heading:'Big Shoulders Display',sans-serif;--font-body:'Work Sans',sans-serif}body{background:var(--background);color:var(--text);font-family:var(--font-body);line-height:1.6}h1,h2,h3{font-family:var(--font-heading);font-weight:700;letter-spacing:-0.01em;line-height:1.1}.ss-header,.ss-footer{background:var(--surface)}.ss-primary{background:var(--accent);color:var(--on-accent);border:none;border-radius:var(--radius-small);min-height:48px;padding:0 28px;font-weight:600}.ss-primary:hover{background:var(--accent-deep)}.ss-primary:active{transform:translateY(2px)}.ss-primary[aria-disabled='true'],.ss-primary:disabled{background:var(--accent);opacity:.45;cursor:not-allowed}.ss-secondary{background:transparent;color:var(--text);border:2px solid var(--line-strong);border-radius:var(--radius-small);min-height:48px}.ss-secondary:hover{border-color:var(--text)}.ss-secondary:active{transform:translateY(2px)}.ss-secondary[data-playing='true']{background:var(--surface-alt);border-color:var(--tick);color:var(--tick);font-weight:700}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--tick);outline-offset:2px}.ss-tool{background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--radius);padding:28px}.tap-pad{display:block;width:100%;min-height:180px;background:var(--accent);color:var(--on-accent);border:none;border-radius:12px;font-family:var(--font-heading);font-size:30px;letter-spacing:0;cursor:pointer}.tap-pad:hover{background:var(--accent-deep)}.tap-pad:active{transform:translateY(2px)}.readout{font-family:var(--font-heading);font-size:84px;line-height:1;color:var(--text);font-variant-numeric:tabular-nums}.readout .unit{font-size:28px;color:var(--tick)}.tape{display:flex;align-items:flex-end;gap:6px;min-height:56px;border-bottom:2px solid var(--line-strong);padding-bottom:8px}.tape .tick{width:5px;height:44px;background:var(--tick);border-radius:2px;animation:tickin .18s ease-out}@keyframes tickin{from{transform:translateY(-8px);opacity:0}to{transform:translateY(0);opacity:1}}.meta .error-msg{color:var(--accent);font-weight:600}input,textarea,select{background:var(--surface-alt);border:2px solid var(--line-strong);border-radius:var(--radius-small);color:var(--text);min-height:44px;padding:10px 14px;font-family:var(--font-body)}input:hover,textarea:hover,select:hover{border-color:var(--text)}table{width:100%;border-collapse:collapse}th,td{padding:10px 14px;text-align:left;border-bottom:2px solid var(--line)}th{font-family:var(--font-heading);font-weight:600}details.ss-tool-more{margin-top:16px}details.ss-tool-more summary{color:var(--tick);cursor:pointer;min-height:44px;display:flex;align-items:center}@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}",
+  "qualityContractVersion": "site-factory-v2.1@2.1.0",
+  "runtimeCapabilityTruth": {
+    "executableCapabilityIds": [
+      "tap-bpm-calculator"
+    ],
+    "authE2E": false,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@400;700&display=swap"
+  ],
+  "ogImage": null,
+  "brandLogo": "/brand/logo.svg",
+  "footerGroups": [
+    {
+      "title": "Tool",
+      "links": [
+        {
+          "label": "BPM Calculator Taper",
+          "href": "/"
+        },
+        {
+          "label": "Pricing",
+          "href": "/pricing/"
+        },
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        }
+      ]
+    },
+    {
+      "title": "Policies",
+      "links": [
+        {
+          "label": "Privacy Policy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms of Use",
+          "href": "/terms/"
+        },
+        {
+          "label": "Cookie Policy",
+          "href": "/cookies/"
+        },
+        {
+          "label": "Refund Policy",
+          "href": "/refund/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "BPM Calculator Taper is an independent site run by its owner. Your taps are measured in your browser and never uploaded. The Ad-Free Pass costs $1 for one year, paid once — it never auto-renews."
+}

@@ -1,0 +1,81 @@
+name = "bpm-calculator-taper"
+main = "worker.mjs"
+compatibility_date = "2026-07-01"
+compatibility_flags = ["nodejs_compat"]
+workers_dev = true
+
+[assets]
+directory = "dist"
+binding = "ASSETS"
+run_worker_first = true
+# An address the site does not have gets the built 404.html with status 404,
+# not an empty body (Mashup Maker's blank 404, 2026-11-24).
+not_found_handling = "404-page"
+
+[observability]
+enabled = true
+
+[version_metadata]
+binding = "CF_VERSION_METADATA"
+
+[vars]
+NEXT_PUBLIC_SITE_URL = "https://prj-b5df63cd-70c-bpm-calculator.shipsite-preview.dev"
+SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_PROJECT_ID = "prj_b5df63cd-70c"
+
+[env.preview]
+name = "bpm-calculator-taper-preview"
+workers_dev = true
+
+[env.preview.assets]
+directory = "dist"
+binding = "ASSETS"
+run_worker_first = true
+not_found_handling = "404-page"
+
+[env.preview.observability]
+enabled = true
+
+[env.preview.version_metadata]
+binding = "CF_VERSION_METADATA"
+
+[env.preview.vars]
+NEXT_PUBLIC_SITE_URL = "https://prj-b5df63cd-70c-bpm-calculator.shipsite-preview.dev"
+SHIPSITE_ENVIRONMENT = "preview"
+SHIPSITE_PROJECT_ID = "prj_b5df63cd-70c"
+
+[env.production]
+name = "bpm-calculator-taper"
+workers_dev = true
+
+[env.production.assets]
+directory = "dist"
+binding = "ASSETS"
+run_worker_first = true
+not_found_handling = "404-page"
+
+[env.production.observability]
+enabled = true
+
+[env.production.version_metadata]
+binding = "CF_VERSION_METADATA"
+
+[env.production.vars]
+NEXT_PUBLIC_SITE_URL = "https://prj-b5df63cd-70c-bpm-calculator.shipsite-preview.dev"
+SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_PROJECT_ID = "prj_b5df63cd-70c"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "bpm-calculator-taper-preview"
+database_id = "4660fcb3-e901-4444-92e0-6c50acf3a53e"
+
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "bpm-calculator-taper-preview"
+database_id = "4660fcb3-e901-4444-92e0-6c50acf3a53e"
+
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "bpm-calculator-taper-db"
+database_id = "6ffbb2f7-35b0-4715-ae05-5e3da830a536"
