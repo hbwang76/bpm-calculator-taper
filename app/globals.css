@@ -82,6 +82,12 @@ li {
   text-wrap: balance;
 }
 
+/* Phones: header cells keep their words on one line (a two-word label wraps
+   at a 110px column); the table already scrolls inside its own box. */
+@media (max-width: 30rem) {
+  table th { white-space: nowrap; }
+}
+
 /* The featured plan card is separated by its accent border and tone, not a shadow */
 .ss-plan[data-featured] {
   box-shadow: none;
@@ -702,6 +708,17 @@ select:focus-visible {
 }
 .ss-closing-action {
   margin-top: 12px;
+}
+
+/* FAQ: questions separated by space, not hairlines. Rules stay with real
+   tables and form fields (design direction); the tone band stays with the
+   header and footer. */
+.ss-faq {
+  gap: var(--space-s-l);
+  border-block-start: none;
+}
+.ss-faq > .ss-faq-item {
+  border-block-end: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

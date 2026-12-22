@@ -38,6 +38,7 @@
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage"
+    "@type": "WebPage",
+    "dateModified": "2026-12-22"
   }
 }

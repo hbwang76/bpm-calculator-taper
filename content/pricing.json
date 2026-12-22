@@ -72,7 +72,7 @@
     {
       "id": "trust",
       "title": "Paying",
-      "body": "Checkout runs on Stripe and takes card, Apple Pay, Google Pay and Link. The $1 is charged once; nothing renews."
+      "body": "Checkout runs on Stripe and takes card, Apple Pay, Google Pay and Link. You pay once; nothing renews."
     }
   ],
   "faq": [

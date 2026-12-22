@@ -46,19 +46,19 @@
       "items": [
         {
           "title": "Find a song's BPM",
-          "body": "A track that is not in any database — a live recording, a bootleg, your own demo — still has a tempo. Tap it and you have a number you can match against another track."
+          "body": "A track not in any database — a live recording, a bootleg, your own demo — still has a tempo. Tap it and match it against another track."
         },
         {
           "title": "Line up a DJ set",
-          "body": "Before you beatmatch two records in a set, tap both tempos. Knowing each BPM tells you how far the pitch fader has to travel."
+          "body": "Tap both tempos before you beatmatch. Each BPM tells you how far the pitch fader has to travel."
         },
         {
           "title": "Practice with a metronome",
-          "body": "Tap along with a phrase you are learning, then set your metronome or click track to the BPM you measured and drill it clean."
+          "body": "Tap a phrase you are learning, then set your metronome to the BPM you measured and drill it clean."
         },
         {
           "title": "Take your resting pulse",
-          "body": "Tap in rhythm with your heartbeat for a heart rate reading in BPM. It is a quick self-check, not a medical measurement."
+          "body": "Tap with your heartbeat for a heart-rate reading in BPM — a quick self-check, not a medical measurement."
         }
       ]
     },
@@ -162,11 +162,6 @@
       }
     },
     {
-      "id": "privacy-note",
-      "title": "Your taps stay on your device",
-      "body": "The page times your tap intervals in your own browser. Nothing you tap, and no reading, is sent to a server or stored anywhere but your session. How we handle the data the site does keep is on our [privacy policy](/privacy/)."
-    },
-    {
       "id": "get-started",
       "title": "Find the BPM now",
       "body": "The tool is on this page, waiting at the top. Play your sound, tap along, and the number appears.",
@@ -185,7 +180,7 @@
     },
     {
       "question": "Do you upload my taps or my music?",
-      "answer": "No. The timing and the BPM calculation run in your browser. No audio, tap data or reading leaves your device."
+      "answer": "No. The timing and the BPM calculation run in your browser. No audio, tap data or reading leaves your device; how we handle the data the site does keep is on our [privacy policy](/privacy/)."
     },
     {
       "question": "Why does the result show a confidence interval instead of one number?",
@@ -240,7 +235,7 @@
             "name": "Do you upload my taps or my music?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. The timing and the BPM calculation run in your browser. No audio, tap data or reading leaves your device."
+              "text": "No. The timing and the BPM calculation run in your browser. No audio, tap data or reading leaves your device. How we handle the data the site does keep is on our privacy policy."
             }
           },
           {
