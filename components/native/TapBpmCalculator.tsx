@@ -283,8 +283,10 @@ export default function TapBpmCalculator({
               {t.toolReset}
             </button>
           </div>
-          <details className="ss-tool-more">
-            <summary>{t.toolMoreSummary}</summary>
+          <div className="paste-block">
+            <label className="paste-label" htmlFor="interval-ms">
+              {t.toolMoreSummary}
+            </label>
             <textarea
               id="interval-ms"
               data-tool-input="interval-ms"
@@ -292,9 +294,10 @@ export default function TapBpmCalculator({
               value={pasted}
               onChange={(event) => setPasted(event.target.value)}
               placeholder={t.toolIntervalsPlaceholder}
+              className="ss-textarea"
               aria-label={t.toolIntervalsLabel}
             />
-          </details>
+          </div>
         </div>
       </div>
     </section>

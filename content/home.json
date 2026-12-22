@@ -5,7 +5,7 @@
   "heroText": "Tap any key or button in rhythm with the sound in front of you and this BPM calculator tap counts the beats per minute for you. A live readout appears from the second tap, and once your tap intervals settle you get a stable BPM together with the number of taps behind it and a confidence interval, so you know how much to trust the number. It works with anything that has a steady beat: a song, a DJ set, a metronome, a click track or your own pulse. Nothing to install, no sign-up, and every calculation runs in your browser.",
   "ctas": [
     {
-      "label": "Start tapping",
+      "label": "Tap the pad",
       "href": "/",
       "primary": true
     },

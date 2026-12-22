@@ -375,15 +375,19 @@ button.ss-primary:active {
 }
 
 /* More options fold */
-details.ss-tool-more {
+.paste-block {
   margin-top: 4px;
 }
-details.ss-tool-more summary {
-  color: var(--tick);
-  cursor: pointer;
-  min-height: 44px;
+.paste-label {
   display: flex;
   align-items: center;
+  min-height: 44px;
+  color: var(--tick);
+  font-family: var(--font-body);
+  font-size: 16px;
+}
+.ss-textarea {
+  resize: vertical;
 }
 details.ss-tool-more textarea,
 .ss-input,
@@ -398,9 +402,6 @@ details.ss-tool-more textarea,
   font-family: var(--font-body);
   font-size: 16px;
   line-height: 1.5;
-}
-details.ss-tool-more textarea {
-  resize: vertical;
 }
 
 /* Tool state machine */

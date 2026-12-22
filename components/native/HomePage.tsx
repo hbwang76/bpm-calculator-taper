@@ -38,6 +38,43 @@ const EVEN: Array<{ x: number; h: number }> = [
 const TAPE_ALT =
   "A horizontal strip of tick marks: on the left they are uneven and leaning, in the middle they begin to align, on the right they sit evenly spaced like a punched practice tape";
 
+// The FAQ figure, drawn in code from what the FAQ copy already states: the
+// readout is live from the second tap and rough at first, then settles over
+// ten to fifteen taps into one steady number.
+const WOBBLE = [124, 117, 122.5, 118, 121, 119, 120.6, 119.5, 120.3, 119.9, 120.05, 120, 120];
+const Y_MIN = 114;
+const Y_MAX = 128;
+const CHART = { x0: 52, x1: 596, y0: 108, y1: 16 };
+
+function settlePoint(i: number) {
+  const n = WOBBLE.length;
+  const x = CHART.x0 + ((CHART.x1 - CHART.x0) * i) / (n - 1);
+  const y = CHART.y0 - ((CHART.y0 - CHART.y1) * (WOBBLE[i] - Y_MIN)) / (Y_MAX - Y_MIN);
+  return `${x.toFixed(1)},${y.toFixed(1)}`;
+}
+
+function SettleFigure() {
+  const n = WOBBLE.length;
+  const points = WOBBLE.map((_, i) => settlePoint(i)).join(" ");
+  return (
+    <figure className="tape-figure">
+      <svg viewBox="0 0 640 132" role="img" aria-label="A line chart of the BPM readout: it wobbles over the first taps and flattens at one steady number by the twelfth tap">
+        <line x1={CHART.x0} y1={CHART.y0} x2={CHART.x1} y2={CHART.y0} stroke="#a68a5a" strokeWidth="1.5" />
+        <polyline points={points} fill="none" stroke="#f25c05" strokeWidth="2.5" strokeLinejoin="round" />
+        {WOBBLE.map((v, i) => {
+          const [x, y] = settlePoint(i).split(",");
+          return <circle key={i} cx={x} cy={y} r={i >= n - 4 ? 5 : 3.5} fill={i >= n - 4 ? "#f25c05" : "#f0e9dc"} />;
+        })}
+        <text x={CHART.x0} y={126} fontSize="13" fill="#a68a5a">2 taps</text>
+        <text x={CHART.x1} y={126} fontSize="13" fill="#a68a5a" textAnchor="end">15 taps</text>
+        <text x={CHART.x0 + 8} y={30} fontSize="13" fill="#f0e9dc">live, rough</text>
+        <text x={CHART.x1 - 8} y={CHART.y1 + 20} fontSize="13" fill="#f25c05" textAnchor="end" fontWeight="600">stable</text>
+      </svg>
+      <figcaption>From the second tap a live readout, rough at first; ten to fifteen taps and it settles on one steady number.</figcaption>
+    </figure>
+  );
+}
+
 function TapeFigure() {
   return (
     <figure className="tape-figure">
@@ -148,6 +185,7 @@ export default function HomePage({ route, content, config }: { route: Route; con
         {sections.filter((s) => s.id !== "get-started").map(render)}
         {faq.length ? (
           <Section id="faq" title="Frequently asked questions">
+            <SettleFigure />
             <Faq items={faq.map((entry, i) => ({ key: String(i), question: entry.question, answer: entry.answer }))} />
           </Section>
         ) : null}

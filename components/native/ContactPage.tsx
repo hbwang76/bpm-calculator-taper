@@ -4,7 +4,7 @@
 // tool. Every word the code writes comes from lib/ui-strings.ts.
 import type { PageContent } from "../../lib/content";
 import type { Route, SiteConfig } from "../../lib/site-config";
-import { inline, Section } from "../Layout";
+import { Cards, inline, Section } from "../Layout";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { uiStringsFor } from "../../lib/ui-strings";
 import ContactForm from "./ContactForm";
@@ -32,14 +32,14 @@ export default function ContactPage({ content, config, route }: Props) {
           return (
             <Section key={section.id ?? i} id={section.id} title={section.title} lead={section.body}>
               {Array.isArray(section.items) && section.items.length > 0 ? (
-                <ul className="ss-contact-topics">
+                <Cards>
                   {section.items.map((item) => (
-                    <li key={item.id ?? item.title}>
+                    <article key={item.id ?? item.title} className="card">
                       <h3>{item.title}</h3>
                       <p>{inline(item.body ?? "")}</p>
-                    </li>
+                    </article>
                   ))}
-                </ul>
+                </Cards>
               ) : null}
             </Section>
           );
