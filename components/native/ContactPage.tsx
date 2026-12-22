@@ -57,6 +57,8 @@ export default function ContactPage({ content, config, route }: Props) {
           {afterForm.map(renderSection)}
         </div>
         <p className="ss-quiet-back">
+          <a href="/about/">{t.aboutLink}</a>
+          {" · "}
           <a href="/">{t.backToTool}</a>
         </p>
       </main>

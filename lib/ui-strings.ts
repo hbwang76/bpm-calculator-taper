@@ -71,6 +71,7 @@ const primary = {
   // Legal pages and quiet returns
   updatedOn: "Updated",
   backToTool: "Back to the tap tempo tool",
+  aboutLink: "About this tool",
   // Home figure and tempo-table source line
   tapeFigureAlt:
     "A horizontal strip of tick marks: on the left they are uneven and leaning, in the middle they begin to align, on the right they sit evenly spaced like a punched practice tape",

@@ -14,7 +14,7 @@ _(none yet)_
 _(none yet)_
 
 ## Product decisions
-_(none yet)_
+- 2026-12-22 · GA4 analytics is installed and verified (P26 closed): lib/site-config.json analyticsTags {"ga4":"G-SDWL5KSJ6D"} is consumed by components/AnalyticsTags.tsx, which renders tags only on production builds — the preview stay — why: Owner principle P26 requires working analytics verified before launch. Measured: production build injects gtag G-SDWL5KSJ6D and fires g/collect beacons; preview HTML is gtag-free; CSP manifest carries googletagmanager/google-analytics hosts; deployed /api/_sit (from run_e2195c8c-077)
 
 ## Open issues
 _(none yet)_

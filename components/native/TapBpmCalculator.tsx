@@ -248,14 +248,17 @@ export default function TapBpmCalculator({
         </div>
         <div className="result-col">
           <div className="output" data-tool-output data-state={reading.phase}>
-            <div className="readout">
+            {/* The result wrapper: the four readout figures QA's
+                data-tool-output-result check reads. In idle it still shows the
+                visible prompt placeholder, never a blank area. */}
+            <div className="readout" data-tool-output-result>
               <span className="prompt">{t.toolPrompt}</span>
               <span className="live">{reading.live ?? t.toolLiveDash}</span>
               <span className="stable">{reading.stable ?? ""}</span>
               <span className="unit">{t.toolUnit}</span>
             </div>
             <p className="meta" aria-live="polite">
-              {reading.meta}
+              {reading.meta || t.toolMetaIdle}
             </p>
             {/* One tick per beat: live taps print as they land; a pasted run
                 (the example included) prints its whole sequence at once. */}
