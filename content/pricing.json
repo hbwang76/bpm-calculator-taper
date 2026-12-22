@@ -32,6 +32,7 @@
       "body": "Everything that separates the two plans is in this table.",
       "table": {
         "caption": "Free vs Ad-Free Pass",
+        "lastCheckedAt": "2026-12-22",
         "columns": [
           "What changes",
           "Free",
