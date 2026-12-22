@@ -1,0 +1,674 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------------------------------------------------------------------------
+   BPM Calculator Tap — design system ("808 Tap Bench")
+   Warm charcoal instrument, tangerine pad, ivory digits, amber tape ticks.
+   One palette, one type treatment (Big Shoulders Display / Work Sans),
+   one signature element (the tap tape). Colour-step bands, never thin rules.
+--------------------------------------------------------------------------- */
+
+:root {
+  --background: #17130f;
+  --surface: #241c14;
+  --surface-alt: #2e241a;
+  --surface-deep: #1d160f;
+  --text: #f4efe7;
+  --text-dim: #c9bda9;
+  --accent: #f25c05;
+  --accent-deep: #d94f04;
+  --on-accent: #17130f;
+  --line: #a68a5a; /* control edges, tape baseline — 3:1+ on both grounds */
+  --line-soft: #3a2f24; /* inside a filled surface only, never a divider */
+  --tick: #e8b84b;
+  --radius: 16px;
+  --radius-small: 10px;
+  --font-heading: "Big Shoulders Display", "Arial Narrow", sans-serif;
+  --font-body: "Work Sans", system-ui, sans-serif;
+  --measure: 72ch;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--background);
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+  margin: 0;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: 44px;
+}
+h2 {
+  font-size: 30px;
+}
+h3 {
+  font-size: 22px;
+}
+
+p {
+  margin: 0 0 12px;
+}
+
+a {
+  color: var(--text);
+}
+
+.wrap {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Skip link — first thing in the document, visible on focus */
+.ss-skip {
+  position: absolute;
+  left: 16px;
+  top: -48px;
+  z-index: 40;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+  border-radius: var(--radius-small);
+  padding: 10px 18px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  transition: top 0.15s ease-out;
+}
+.ss-skip:focus {
+  top: 12px;
+}
+
+/* Header: one colour-step band, no rule */
+.ss-header {
+  background: var(--surface);
+}
+.ss-header-row {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  padding: 12px 0;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 24px;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  color: var(--text);
+}
+.brand svg {
+  width: 32px;
+  height: 32px;
+  flex: none;
+}
+.ss-nav {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+  align-items: center;
+}
+.ss-nav a {
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 600;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 12px;
+  border-radius: var(--radius-small);
+}
+.ss-nav a:hover {
+  color: var(--tick);
+}
+.ss-nav a[aria-current="page"] {
+  color: var(--tick);
+}
+/* Phone: one short row collapses into a details menu */
+.ss-menu-btn {
+  display: none;
+}
+
+/* Hero + tool */
+.ss-hero {
+  padding: 32px 0 8px;
+}
+.ss-hero-head h1 {
+  margin-bottom: 20px;
+}
+
+/* The instrument: one bounded panel */
+.ss-tool {
+  background: var(--surface);
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+  padding: 24px;
+}
+.ss-tool-body {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 24px;
+  align-items: stretch;
+}
+.tap-col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.tap-pad {
+  display: block;
+  width: 100%;
+  flex: 1;
+  min-height: 220px;
+  background: var(--accent);
+  color: var(--on-accent);
+  border: none;
+  border-radius: 12px;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 32px;
+  cursor: pointer;
+}
+.tap-pad:hover {
+  background: var(--accent-deep);
+}
+.tap-pad:active {
+  transform: translateY(2px);
+}
+.result-col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.readout {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 96px;
+  line-height: 1;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  min-height: 96px;
+}
+.readout .unit {
+  font-size: 30px;
+  color: var(--tick);
+  margin-left: 8px;
+}
+.readout .prompt {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 20px;
+  color: var(--tick);
+}
+.meta {
+  font-size: 16px;
+  color: var(--tick);
+  font-variant-numeric: tabular-nums;
+  min-height: 24px;
+  margin: 0;
+}
+.meta.meta-error {
+  color: var(--accent);
+}
+.tape {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  min-height: 56px;
+  border-bottom: 2px solid var(--line);
+  padding-bottom: 8px;
+  overflow: hidden;
+}
+.tape .tick {
+  flex: none;
+  width: 5px;
+  height: 44px;
+  background: var(--tick);
+  border-radius: 2px;
+  animation: tickin 0.18s ease-out;
+}
+@keyframes tickin {
+  from {
+    transform: translateY(-8px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+.btnrow {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* Secondary controls: transparent fill, strong warm edge */
+button.ss-secondary,
+a.ss-secondary {
+  background: transparent;
+  color: var(--text);
+  border: 2px solid var(--line);
+  border-radius: var(--radius-small);
+  min-height: 48px;
+  padding: 0 22px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 16px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+button.ss-secondary:hover,
+a.ss-secondary:hover {
+  border-color: var(--text);
+  color: var(--tick);
+}
+button.ss-secondary:active,
+a.ss-secondary:active {
+  transform: translateY(2px);
+}
+button.ss-secondary[aria-disabled="true"],
+button.ss-secondary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Primary control */
+a.ss-primary,
+button.ss-primary {
+  display: inline-flex;
+  align-items: center;
+  background: var(--accent);
+  color: var(--on-accent);
+  border: none;
+  border-radius: var(--radius-small);
+  min-height: 48px;
+  padding: 0 28px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 16px;
+  text-decoration: none;
+  cursor: pointer;
+}
+a.ss-primary:hover,
+button.ss-primary:hover {
+  background: var(--accent-deep);
+  color: var(--on-accent);
+}
+a.ss-primary:active,
+button.ss-primary:active {
+  transform: translateY(2px);
+}
+
+/* More options fold */
+details.ss-tool-more {
+  margin-top: 4px;
+}
+details.ss-tool-more summary {
+  color: var(--tick);
+  cursor: pointer;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+details.ss-tool-more textarea,
+.ss-input,
+.ss-textarea {
+  width: 100%;
+  background: var(--surface-alt);
+  border: 2px solid var(--line);
+  border-radius: var(--radius-small);
+  color: var(--text);
+  min-height: 44px;
+  padding: 10px 14px;
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+}
+details.ss-tool-more textarea {
+  resize: vertical;
+}
+
+/* Tool state machine */
+.ss-tool[data-state="idle"] .live,
+.ss-tool[data-state="idle"] .stable {
+  display: none;
+}
+.ss-tool[data-state="tapping"] .prompt,
+.ss-tool[data-state="tapping"] .stable {
+  display: none;
+}
+.ss-tool[data-state="answered"] .prompt,
+.ss-tool[data-state="answered"] .live {
+  display: none;
+}
+
+/* Intro under the tool */
+.ss-hero-intro {
+  max-width: 640px;
+  padding: 20px 0 8px;
+}
+
+/* Sections */
+section.band {
+  padding: 56px 0;
+}
+section.band > .wrap > h2,
+section.band > h2 {
+  margin-bottom: 20px;
+}
+.ss-lede {
+  max-width: var(--measure);
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+.step {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+.step h3 {
+  margin-bottom: 8px;
+}
+
+figure {
+  margin: 32px 0 0;
+}
+figure img {
+  width: 100%;
+  display: block;
+  border-radius: var(--radius);
+}
+figcaption {
+  font-size: 14px;
+  color: var(--text-dim);
+  margin-top: 8px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 8px;
+}
+th,
+td {
+  padding: 10px 14px;
+  text-align: left;
+  border-bottom: 2px solid var(--line-soft);
+}
+th {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 18px;
+  letter-spacing: 0.01em;
+}
+caption {
+  text-align: left;
+  color: var(--text-dim);
+  font-size: 14px;
+  padding-bottom: 4px;
+}
+.ss-table-note {
+  font-size: 14px;
+  color: var(--text-dim);
+  margin-top: 8px;
+}
+.ss-table-note a {
+  color: var(--tick);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+.card h3 {
+  margin-bottom: 8px;
+}
+
+/* Closing band */
+.closing {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 28px;
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.closing h2 {
+  margin: 0;
+}
+.closing p {
+  margin: 0;
+  color: var(--text-dim);
+  flex: 1 1 260px;
+}
+
+/* Reading pages (legal, contact, pricing prose) */
+.ss-prose {
+  max-width: var(--measure);
+}
+.ss-prose h2 {
+  margin: 40px 0 12px;
+}
+.ss-prose h2:first-child {
+  margin-top: 0;
+}
+.ss-prose ul,
+.ss-prose ol {
+  margin: 0 0 12px;
+  padding-left: 24px;
+}
+.ss-prose li {
+  margin-bottom: 6px;
+}
+.ss-prose a {
+  color: var(--tick);
+}
+
+/* Footer: colour-step band, groups + smallprint */
+.ss-footer {
+  background: var(--surface);
+  padding: 40px 0 32px;
+  font-size: 14px;
+  color: var(--text-dim);
+  margin-top: 32px;
+}
+.ss-footer .cols {
+  display: flex;
+  gap: 64px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+.ss-footer strong {
+  color: var(--text);
+  font-weight: 600;
+}
+.ss-footer a {
+  color: var(--text);
+  display: inline-block;
+  padding: 3px 0;
+}
+.ss-footer a:hover {
+  color: var(--tick);
+}
+.ss-footer .ss-footer-note {
+  max-width: 760px;
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* Focus */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+summary:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--tick);
+  outline-offset: 2px;
+}
+
+/* Pricing / plans */
+.ss-plans {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+}
+.ss-plan {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.ss-plan .ss-plan-price {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 44px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.ss-plan ul {
+  margin: 0;
+  padding-left: 24px;
+}
+.ss-plan li {
+  margin-bottom: 6px;
+}
+.ss-plan .ss-plan-flag {
+  color: var(--tick);
+  font-size: 14px;
+}
+
+/* Forms (contact) */
+.ss-form {
+  max-width: 560px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.ss-form label {
+  font-weight: 600;
+  display: block;
+  margin-bottom: 6px;
+}
+.ss-status {
+  min-height: 24px;
+  color: var(--tick);
+}
+
+/* Phone */
+@media (max-width: 900px) {
+  .ss-tool-body {
+    grid-template-columns: 1fr;
+  }
+  .readout {
+    font-size: 72px;
+    min-height: 72px;
+  }
+  .steps,
+  .cards {
+    grid-template-columns: 1fr;
+  }
+  h1 {
+    font-size: 36px;
+  }
+  .closing {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+@media (max-width: 700px) {
+  .ss-nav {
+    display: none;
+  }
+  .ss-header-row {
+    gap: 12px;
+  }
+  .ss-menu-btn {
+    display: inline-flex;
+    align-items: center;
+    margin-left: auto;
+    background: transparent;
+    color: var(--text);
+    border: 2px solid var(--line);
+    border-radius: var(--radius-small);
+    min-height: 44px;
+    padding: 0 16px;
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 15px;
+    cursor: pointer;
+  }
+  .ss-mobile-nav {
+    background: var(--surface-deep);
+    padding: 8px 24px 16px;
+  }
+  .ss-mobile-nav a {
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 600;
+    border-bottom: 2px solid var(--line-soft);
+  }
+  .ss-mobile-nav a:last-child {
+    border-bottom: none;
+  }
+  .ss-mobile-nav a[aria-current="page"] {
+    color: var(--tick);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "title": "What you can write about",
+  "description": "Write to BPM Calculator Tap: a reading that looks wrong, a missing feature, a purchase or privacy question. The form reaches the site's owner directly.",
+  "h1": "Contact",
+  "heroText": "This site is run by its owner, and the message form below reaches that owner directly. Whatever brought you here — a reading that looks wrong, a feature you expected, a question about the $1 pass or about your data — one message is enough.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-to-write",
+      "title": "What you can write about",
+      "body": "Every message is read. These are the four most common reasons people write.",
+      "items": [
+        {
+          "title": "A reading that looks wrong",
+          "body": "Tell us the sound you tapped along to and the reading you expected. Tap readings depend on steady tapping, but if the number looks off we want to know."
+        },
+        {
+          "title": "A paid plan or billing question",
+          "body": "Anything about the $1 Ad-Free Pass: the payment, the year it covers, or a refund. The refund policy page has the rules; the form is how you start."
+        },
+        {
+          "title": "A feature you expected",
+          "body": "If the tool is missing something you need, say what the job was. Ideas that fit what the tool does get built; ones that do not get an honest answer."
+        },
+        {
+          "title": "A privacy request",
+          "body": "Ask what is stored or have it deleted. There is nothing to delete: taps are not stored anywhere."
+        }
+      ]
+    },
+    {
+      "id": "what-we-cannot-help-with",
+      "title": "What this site cannot help with",
+      "body": "The tool is a tap tempo counter, and the site keeps to that. We cannot analyse audio files you upload, identify songs, or give medical advice: the pulse reading is a self-check, not a diagnosis. Rights questions about music you tap along to belong with the rights holders."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Contact BPM Calculator Tap"
+  }
+}

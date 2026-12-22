@@ -1,0 +1,247 @@
+"use client";
+
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import type { UiStrings } from "@/lib/ui-strings";
+
+type ToolState = "idle" | "tapping" | "answered";
+
+function meanOf(values: number[]): number {
+  return values.reduce((sum, v) => sum + v, 0) / values.length;
+}
+
+type Reading = {
+  state: ToolState;
+  error: boolean;
+  live: string | null;
+  stable: string | null;
+  meta: string;
+};
+
+function compute(
+  values: number[],
+  t: Pick<UiStrings, "toolTaps" | "toolSettling" | "toolRange">
+): Reading {
+  const m = meanOf(values);
+  const bpm = 60000 / m;
+  const shown = (Math.round(bpm * 10) / 10).toFixed(1);
+  if (values.length >= 10) {
+    const sd = Math.sqrt(meanOf(values.map((v) => (v - m) * (v - m))));
+    const ci = (1.96 * sd) / Math.sqrt(values.length);
+    const lo = (60000 / (m + ci)).toFixed(1);
+    const hi = (60000 / (m - ci)).toFixed(1);
+    return {
+      state: "answered",
+      error: false,
+      live: null,
+      stable: shown,
+      meta: `${values.length} ${t.toolTaps} · ${t.toolRange} ${lo}–${hi}`,
+    };
+  }
+  return {
+    state: "tapping",
+    error: false,
+    live: shown,
+    stable: null,
+    meta: `${values.length} ${t.toolTaps} · ${t.toolSettling}`,
+  };
+}
+
+const IDLE: Reading = {
+  state: "idle",
+  error: false,
+  live: null,
+  stable: null,
+  meta: "",
+};
+
+export default function TapBpmCalculator({
+  strings: t,
+}: {
+  strings: UiStrings;
+}) {
+  const [intervals, setIntervals] = useState<number[]>([]);
+  const [pasted, setPasted] = useState("");
+  const [ticks, setTicks] = useState<number[]>([]);
+  const [playing, setPlaying] = useState(false);
+  const lastTsRef = useRef<number | null>(null);
+  const padRef = useRef<HTMLButtonElement | null>(null);
+  const audioRef = useRef<{ ctx: AudioContext; timer: number } | null>(null);
+  const tickSeq = useRef(0);
+
+  const reading: Reading = useMemo(() => {
+    const text = pasted.trim();
+    if (text) {
+      const values = text.split(/\s+/).map(Number);
+      if (values.some((n) => !Number.isFinite(n) || n <= 0)) {
+        return { ...IDLE, error: true, meta: t.toolErrorBadInput };
+      }
+      if (values.length < 2) return { ...IDLE, meta: t.toolMetaIdle };
+      return compute(values, t);
+    }
+    if (intervals.length < 2) return { ...IDLE, meta: t.toolMetaIdle };
+    return compute(intervals, t);
+  }, [pasted, intervals, t]);
+
+  const tap = useCallback(() => {
+    const now = performance.now();
+    if (lastTsRef.current !== null) {
+      const delta = now - lastTsRef.current;
+      setIntervals((arr) => [...arr, delta]);
+    }
+    lastTsRef.current = now;
+    tickSeq.current += 1;
+    setTicks((list) => [...list.slice(-39), tickSeq.current]);
+  }, []);
+
+  const stopPlay = useCallback(() => {
+    const audio = audioRef.current;
+    if (audio) {
+      window.clearInterval(audio.timer);
+      void audio.ctx.close();
+      audioRef.current = null;
+    }
+    setPlaying(false);
+  }, []);
+
+  const startPlay = useCallback(() => {
+    const shown = reading.stable ?? reading.live;
+    const bpm = Number(shown) || 120;
+    const Ctx =
+      window.AudioContext ||
+      (window as unknown as { webkitAudioContext: typeof AudioContext })
+        .webkitAudioContext;
+    const ctx = new Ctx();
+    const click = () => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.frequency.value = 1000;
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      gain.gain.setValueAtTime(0.2, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.05);
+      osc.start();
+      osc.stop(ctx.currentTime + 0.06);
+    };
+    click();
+    const timer = window.setInterval(click, 60000 / bpm);
+    audioRef.current = { ctx, timer };
+    setPlaying(true);
+  }, [reading.stable, reading.live]);
+
+  const reset = useCallback(() => {
+    stopPlay();
+    setIntervals([]);
+    setPasted("");
+    setTicks([]);
+    lastTsRef.current = null;
+    tickSeq.current = 0;
+  }, [stopPlay]);
+
+  // Any key taps, except inside a field; Space/Enter only tap the pad itself.
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      const target = event.target as HTMLElement | null;
+      const tag = target?.tagName;
+      if (tag === "TEXTAREA" || tag === "INPUT" || tag === "SELECT") return;
+      if (event.key === " " || event.key === "Enter") {
+        if (target && padRef.current && target === padRef.current) {
+          event.preventDefault();
+          tap();
+        }
+        return;
+      }
+      if (event.repeat || event.altKey || event.ctrlKey || event.metaKey) {
+        return;
+      }
+      tap();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [tap]);
+
+  // Stop the click track when the page goes away.
+  useEffect(
+    () => () => {
+      const audio = audioRef.current;
+      if (audio) {
+        window.clearInterval(audio.timer);
+        void audio.ctx.close();
+        audioRef.current = null;
+      }
+    },
+    []
+  );
+
+  return (
+    <section
+      id="tool"
+      className="ss-tool"
+      aria-label={t.toolLabel}
+      data-tool-output
+      data-capability="tap-bpm-calculator"
+      data-operation="tap-bpm"
+      data-state={reading.state}
+    >
+      <div className="ss-tool-body">
+        <div className="tap-col">
+          <button
+            ref={padRef}
+            className="tap-pad"
+            type="button"
+            onPointerDown={(event) => {
+              event.preventDefault();
+              tap();
+            }}
+            aria-label={t.toolPadAria}
+          >
+            {t.toolPad}
+          </button>
+        </div>
+        <div className="result-col">
+          <div className="readout">
+            <span className="prompt">{t.toolPrompt}</span>
+            <span className="live">{reading.live ?? t.toolLiveDash}</span>
+            <span className="stable">{reading.stable ?? "120.0"}</span>
+            <span className="unit">{t.toolUnit}</span>
+          </div>
+          <p
+            className={"meta" + (reading.error ? " meta-error" : "")}
+            aria-live="polite"
+          >
+            {reading.meta}
+          </p>
+          <div className="tape" aria-hidden="true">
+            {ticks.map((tick) => (
+              <span key={tick} className="tick" />
+            ))}
+          </div>
+          <div className="btnrow">
+            <button
+              className="ss-secondary"
+              type="button"
+              onClick={playing ? stopPlay : startPlay}
+              aria-label={playing ? t.toolPause : t.toolPlay}
+              data-playing={playing ? "true" : undefined}
+            >
+              {playing ? t.toolPause : t.toolPlay}
+            </button>
+            <button className="ss-secondary" type="button" onClick={reset}>
+              {t.toolReset}
+            </button>
+          </div>
+          <details className="ss-tool-more">
+            <summary>{t.toolMoreSummary}</summary>
+            <textarea
+              id="interval-ms"
+              rows={4}
+              value={pasted}
+              onChange={(event) => setPasted(event.target.value)}
+              placeholder={t.toolIntervalsPlaceholder}
+              aria-label={t.toolIntervalsLabel}
+            />
+          </details>
+        </div>
+      </div>
+    </section>
+  );
+}
