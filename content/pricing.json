@@ -66,8 +66,7 @@
               "CSV download"
             ]
           }
-        ],
-        "lastCheckedAt": "2026-12-22"
+        ]
       }
     },
     {
@@ -79,7 +78,7 @@
   "faq": [
     {
       "question": "Is $1 all I ever pay?",
-      "answer": "Yes. The Ad-Free Pass is a one-time $1 payment for one year. There is no subscription and nothing auto-renews; you are never charged again unless you buy the pass again yourself."
+      "answer": "Yes. One payment covers the pass for a full year. There is no subscription and nothing auto-renews; you are never charged again unless you buy the pass again yourself."
     },
     {
       "question": "What happens when the year ends?",

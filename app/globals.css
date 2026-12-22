@@ -70,6 +70,21 @@ h3 {
 
 p {
   margin: 0 0 12px;
+  text-wrap: pretty;
+}
+
+li {
+  text-wrap: pretty;
+}
+
+/* Section leads: break between phrases, never an orphan stub on the last line */
+.ss-lead {
+  text-wrap: balance;
+}
+
+/* The featured plan card is separated by its accent border and tone, not a shadow */
+.ss-plan[data-featured] {
+  box-shadow: none;
 }
 
 a {

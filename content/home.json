@@ -5,7 +5,7 @@
   "heroText": "Tap any key or button in rhythm with the sound in front of you and this BPM calculator tap counts the beats per minute for you. A live readout appears from the second tap, and once your tap intervals settle you get a stable BPM together with the number of taps behind it and a confidence interval, so you know how much to trust the number. It works with anything that has a steady beat: a song, a DJ set, a metronome, a click track or your own pulse. Nothing to install, no sign-up, and every calculation runs in your browser.",
   "ctas": [
     {
-      "label": "Start tapping",
+      "label": "Tap to find the BPM",
       "href": "/",
       "primary": true
     },
@@ -42,7 +42,7 @@
     {
       "id": "use-cases",
       "title": "What you can measure",
-      "body": "Anything with a steady beat has a tempo, and tempo is just beats per minute. These are the jobs visitors bring here.",
+      "body": "These are the jobs visitors bring here.",
       "items": [
         {
           "title": "Find a song's BPM",
@@ -59,10 +59,6 @@
         {
           "title": "Take your resting pulse",
           "body": "Tap in rhythm with your heartbeat for a heart rate reading in BPM. It is a quick self-check, not a medical measurement."
-        },
-        {
-          "title": "Check dance and workout tempos",
-          "body": "Choreographers and instructors tap out the BPM of a track to plan how many bars a routine needs and how fast to count it in."
         }
       ]
     },
@@ -177,7 +173,7 @@
       "items": [
         {
           "title": "Free to use",
-          "body": "Every reading, with its sample count and confidence interval, is free and needs no account. If the ads get in the way, the [Ad-Free Pass](/pricing/) removes them for a dollar a year."
+          "body": "Every reading is free and needs no account. If the ads get in the way, the [Ad-Free Pass](/pricing/) removes them for a dollar a year."
         }
       ]
     }
@@ -188,16 +184,8 @@
       "answer": "Two taps give a live readout, but it is rough. Ten to fifteen taps produce a stable number. The page shows the sample count, so you can see how much evidence sits behind each reading."
     },
     {
-      "question": "What sounds can I measure?",
-      "answer": "Anything with a steady beat: a recorded song, a DJ set, a metronome, a drum loop, a click track or your own heartbeat. If you can tap along with it, you can measure its BPM."
-    },
-    {
       "question": "Do you upload my taps or my music?",
       "answer": "No. The timing and the BPM calculation run in your browser. No audio, tap data or reading leaves your device."
-    },
-    {
-      "question": "Can this tool check my heart rate?",
-      "answer": "Yes. Tap in rhythm with the pulse at your wrist and read the BPM. It is a convenient self-check for a resting pulse, not a medical device, and it is no substitute for one."
     },
     {
       "question": "Why does the result show a confidence interval instead of one number?",
@@ -249,26 +237,10 @@
           },
           {
             "@type": "Question",
-            "name": "What sounds can I measure?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Anything with a steady beat: a recorded song, a DJ set, a metronome, a drum loop, a click track or your own heartbeat. If you can tap along with it, you can measure its BPM."
-            }
-          },
-          {
-            "@type": "Question",
             "name": "Do you upload my taps or my music?",
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "No. The timing and the BPM calculation run in your browser. No audio, tap data or reading leaves your device."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Can this tool check my heart rate?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. Tap in rhythm with the pulse at your wrist and read the BPM. It is a convenient self-check for a resting pulse, not a medical device, and it is no substitute for one."
             }
           },
           {
