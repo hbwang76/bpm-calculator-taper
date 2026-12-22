@@ -917,6 +917,7 @@
       "payment_platform"
     ]
   },
+  "attribution": false,
   "analyticsTags": {
     "ga4": "G-SDWL5KSJ6D"
   },
