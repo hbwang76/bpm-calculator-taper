@@ -120,9 +120,9 @@ export default function HomePage({ route, content, config }: { route: Route; con
           {source ? (
             <p className="ss-source">
               {checked ? (
-                <>Checked <time dateTime={checked}>{checked}</time> · </>
+                <>{t.checkedLabel} <time dateTime={checked}>{checked}</time> · </>
               ) : null}
-              Source:{" "}
+              {t.sourceLabel}{" "}
               <a href={source} rel="noopener">
                 {new URL(source).host}
               </a>
@@ -147,7 +147,7 @@ export default function HomePage({ route, content, config }: { route: Route; con
         </HeroTool>
         {sections.filter((s) => s.id !== "get-started").map(render)}
         {faq.length ? (
-          <Section id="faq" title="Frequently asked questions">
+          <Section id="faq" title={t.faqTitle}>
             <Faq items={faq.map((entry, i) => ({ key: String(i), question: entry.question, answer: entry.answer }))} />
           </Section>
         ) : null}

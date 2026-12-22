@@ -254,6 +254,33 @@
 ],
   "navGroups": [],
   "navMore": [],
+  "brandLogo": "/brand/logo.svg",
+  "footerGroups": [
+    {
+      "title": "Tool",
+      "links": [
+        { "label": "Tap BPM", "href": "/" },
+        { "label": "Pricing", "href": "/pricing/" }
+      ]
+    },
+    {
+      "title": "Site",
+      "links": [
+        { "label": "About", "href": "/about/" },
+        { "label": "Contact", "href": "/contact/" }
+      ]
+    },
+    {
+      "title": "Policies",
+      "links": [
+        { "label": "Privacy", "href": "/privacy/" },
+        { "label": "Terms", "href": "/terms/" },
+        { "label": "Cookies", "href": "/cookies/" },
+        { "label": "Refund", "href": "/refund/" }
+      ]
+    }
+  ],
+  "footerNote": "BPM Calculator Taper is an independent, free tap tempo tool. Your taps stay in your browser — nothing is uploaded.",
   "design": {
   "background": "#17130f",
   "surface": "#241c14",

@@ -122,7 +122,8 @@ a {
    its row sits on the same feature line as every section — one content edge
    for the whole page. */
 .ss-header {
-  background: var(--surface);
+  background: #1d1811;
+  border: none;
 }
 .ss-header-row {
   display: flex;
@@ -268,6 +269,16 @@ a {
   display: flex;
   flex-direction: column;
   gap: 14px;
+}
+.output {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.tap-col .hint {
+  font-size: 16px;
+  color: var(--tick);
+  margin: 0;
 }
 .readout {
   font-family: var(--font-heading);
@@ -423,18 +434,44 @@ details.ss-tool-more textarea,
 details.ss-tool-more textarea {
   resize: vertical;
 }
+.ss-tool-more-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 8px;
+}
+.ss-tool-more-body label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-dim);
+}
+.ss-input-alert {
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: var(--radius-small);
+  background: var(--surface);
+  color: var(--tick);
+  font-size: 15px;
+  font-weight: 600;
+}
 
-/* Tool state machine */
-.ss-tool[data-state="idle"] .live,
-.ss-tool[data-state="idle"] .stable {
+/* Tool state machine — the four phases of the output. The readout's figures
+   key on data-phase: idle keeps the em dash and the prompt, tapping shows the
+   live figure, answered the stable one, error the dash while the alert sits
+   by the paste box. */
+.ss-tool[data-phase="idle"] .stable {
   display: none;
 }
-.ss-tool[data-state="tapping"] .prompt,
-.ss-tool[data-state="tapping"] .stable {
+.ss-tool[data-phase="tapping"] .prompt,
+.ss-tool[data-phase="tapping"] .stable {
   display: none;
 }
-.ss-tool[data-state="answered"] .prompt,
-.ss-tool[data-state="answered"] .live {
+.ss-tool[data-phase="answered"] .prompt,
+.ss-tool[data-phase="answered"] .live {
+  display: none;
+}
+.ss-tool[data-phase="error"] .prompt,
+.ss-tool[data-phase="error"] .stable {
   display: none;
 }
 
@@ -574,7 +611,8 @@ caption {
 /* Footer: colour-step band, groups + smallprint. The footer is a .ss-lines
    grid too: its container sits on the page's one content edge. */
 .ss-footer {
-  background: var(--surface);
+  background: #1d1811;
+  border: none;
   padding: 40px 0 32px;
   font-size: 14px;
   color: var(--text-dim);
@@ -620,54 +658,60 @@ select:focus-visible {
   outline-offset: 2px;
 }
 
-/* Pricing / plans */
-.ss-plans {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
-  gap: 20px;
-}
-.ss-plan {
-  background: var(--surface);
-  border-radius: var(--radius);
-  padding: 24px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-.ss-plan .ss-plan-price {
-  font-family: var(--font-heading);
-  font-weight: 700;
-  font-size: 44px;
-  line-height: 1;
-  font-variant-numeric: tabular-nums;
-}
-.ss-plan ul {
-  margin: 0;
-  padding-left: 24px;
-}
-.ss-plan li {
-  margin-bottom: 6px;
-}
-.ss-plan .ss-plan-flag {
-  color: var(--tick);
-  font-size: 14px;
-}
+/* Pricing: the $0 opening, the facts table note */
 
-/* Forms (contact) */
-.ss-form {
+/* Contact: the form family, the status line, and the phone order (form
+   first, explanations after) */
+.ss-contact {
   max-width: 560px;
   display: flex;
   flex-direction: column;
   gap: 14px;
 }
-.ss-form label {
+.ss-contact label {
   font-weight: 600;
   display: block;
   margin-bottom: 6px;
 }
-.ss-status {
+.ss-contact-flow {
+  display: flex;
+  flex-direction: column;
+}
+[data-shipsite-status] {
   min-height: 24px;
+  margin: 0;
   color: var(--tick);
+}
+
+/* Pricing's $0 opening */
+.ss-price-big {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin: 0 0 16px;
+}
+.ss-price-big .ss-price-figure {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 72px;
+  line-height: 1;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+.ss-price-big .ss-price-period {
+  font-size: 18px;
+  color: var(--text-dim);
+}
+/* The contact flow: sections stack in their DOM order on the desktop; on a
+   phone the form block moves to the front so the action comes first. */
+.ss-contact-flow {
+  display: flex;
+  flex-direction: column;
+}
+@media (max-width: 900px) {
+  .ss-contact-flow > .ss-contact-block {
+    order: -1;
+  }
 }
 
 /* Phone */
@@ -695,6 +739,37 @@ select:focus-visible {
    closing section's one action back to the tool. */
 .tape-figure {
   margin: 8px 0 0;
+}
+.tape-figure-compact {
+  max-width: 520px;
+}
+/* Long-document helpers (legal pages, about): prose item lists, numbered
+   steps, and the one call to action a page hero carries. */
+.ss-doc-items {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+.ss-doc-items > li > h3 {
+  margin: 0 0 4px;
+}
+.ss-doc-items > li > p {
+  margin: 0;
+}
+.ss-steps {
+  padding-left: 1.6rem;
+  display: grid;
+  gap: 12px;
+}
+.ss-steps > li > h3 {
+  margin: 0 0 4px;
+}
+.ss-steps > li > p {
+  margin: 0;
+}
+.ss-hero-cta {
+  margin: 16px 0 0;
 }
 .tape-figure svg {
   display: block;
