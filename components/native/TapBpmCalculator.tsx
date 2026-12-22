@@ -58,7 +58,7 @@ function compute(
   const terms = t.toolTempoTerms.split(",");
   const shown = (Math.round((60000 / meanOf(values)) * 10) / 10).toFixed(1);
   const kept = tempoOutliers(values);
-  if (kept.length >= 5) {
+  if (kept.length >= 4) {
     const m = meanOf(kept);
     const bpm = 60000 / m;
     const stableShown = (Math.round(bpm * 10) / 10).toFixed(1);

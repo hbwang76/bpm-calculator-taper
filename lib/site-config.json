@@ -576,14 +576,6 @@
     "requiresBilling": false
   },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": {
-    "reason": "no_domain",
-    "deferred": [
-      "own_domain",
-      "google_sign_in",
-      "payment_platform"
-    ]
-  },
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -827,5 +819,13 @@
       ]
     }
   ],
-  "footerNote": "BPM Calculator Taper is an independent site run by its owner. Your taps are measured in your browser and never uploaded. The Ad-Free Pass costs $1 for one year, paid once — it never auto-renews."
+  "footerNote": "BPM Calculator Taper is an independent site run by its owner. Your taps are measured in your browser and never uploaded. The Ad-Free Pass costs $1 for one year, paid once — it never auto-renews.",
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in",
+      "payment_platform"
+    ]
+  }
 }
