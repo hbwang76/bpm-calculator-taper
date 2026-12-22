@@ -511,7 +511,7 @@
         {
           "id": "stable-120",
           "given": {
-            "interval-ms": "sample text"
+            "interval-ms": "500 500 500 500 500"
           },
           "expect": [
             {
@@ -527,7 +527,7 @@
         {
           "id": "even-100",
           "given": {
-            "interval-ms": "sample text"
+            "interval-ms": "600 600 600 600 600"
           },
           "expect": [
             {
@@ -539,7 +539,7 @@
         {
           "id": "bad-input",
           "given": {
-            "interval-ms": "sample text"
+            "interval-ms": "abc def"
           },
           "expect": [
             {
@@ -551,7 +551,7 @@
         {
           "id": "idle",
           "given": {
-            "interval-ms": "sample text"
+            "interval-ms": ""
           },
           "expect": [
             {
