@@ -17,24 +17,64 @@ type Reading = {
   meta: string;
 };
 
+function tempoOutliers(values: number[]): number[] {
+  // The stable judgment excludes outlier intervals (median ± max(3·MAD, 8%)),
+  // so one missed or doubled beat does not shift the settled reading.
+  if (values.length < 4) return values;
+  const sorted = [...values].sort((a, b) => a - b);
+  const mid = Math.floor(sorted.length / 2);
+  const median =
+    sorted.length % 2 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
+  const deviations = sorted
+    .map((v) => Math.abs(v - median))
+    .sort((a, b) => a - b);
+  const madMid = Math.floor(deviations.length / 2);
+  const mad =
+    deviations.length % 2
+      ? deviations[madMid]
+      : (deviations[madMid - 1] + deviations[madMid]) / 2;
+  const tol = Math.max(3 * mad, median * 0.08);
+  return values.filter((v) => Math.abs(v - median) <= tol);
+}
+
+// Tempo term for a settled reading, from the site's own tempo table.
+function tempoTerm(bpm: number, terms: string[]): string {
+  if (bpm < 63) return terms[0] ?? "";
+  if (bpm < 76) return terms[1] ?? "";
+  if (bpm < 108) return terms[2] ?? "";
+  if (bpm < 120) return terms[3] ?? "";
+  if (bpm < 162) return terms[4] ?? "";
+  return terms[5] ?? "";
+}
+
 function compute(
   values: number[],
-  t: Pick<UiStrings, "toolTaps" | "toolSettling" | "toolRange">
+  t: Pick<
+    UiStrings,
+    "toolTaps" | "toolSettling" | "toolRange" | "toolTempoTerms"
+  >
 ): Reading {
-  const m = meanOf(values);
-  const bpm = 60000 / m;
-  const shown = (Math.round(bpm * 10) / 10).toFixed(1);
-  if (values.length >= 10) {
-    const sd = Math.sqrt(meanOf(values.map((v) => (v - m) * (v - m))));
-    const ci = (1.96 * sd) / Math.sqrt(values.length);
+  const taps = values.length; // the sample count, as the approved draft counts it
+  const terms = t.toolTempoTerms.split(",");
+  const shown = (Math.round((60000 / meanOf(values)) * 10) / 10).toFixed(1);
+  const kept = tempoOutliers(values);
+  if (kept.length >= 5) {
+    const m = meanOf(kept);
+    const bpm = 60000 / m;
+    const stableShown = (Math.round(bpm * 10) / 10).toFixed(1);
+    const sd = Math.sqrt(meanOf(kept.map((v) => (v - m) * (v - m))));
+    const ci = (1.96 * sd) / Math.sqrt(kept.length);
     const lo = (60000 / (m + ci)).toFixed(1);
     const hi = (60000 / (m - ci)).toFixed(1);
     return {
       state: "answered",
       error: false,
       live: null,
-      stable: shown,
-      meta: `${values.length} ${t.toolTaps} · ${t.toolRange} ${lo}–${hi}`,
+      stable: stableShown,
+      meta: `${taps} ${t.toolTaps} · ${t.toolRange} ${lo}–${hi} · ${tempoTerm(
+        bpm,
+        terms
+      )}`,
     };
   }
   return {
@@ -42,7 +82,7 @@ function compute(
     error: false,
     live: shown,
     stable: null,
-    meta: `${values.length} ${t.toolTaps} · ${t.toolSettling}`,
+    meta: `${taps} ${t.toolTaps} · ${t.toolSettling}`,
   };
 }
 
@@ -181,6 +221,7 @@ export default function TapBpmCalculator({
       data-capability="tap-bpm-calculator"
       data-operation="tap-bpm"
       data-state={reading.state}
+      data-error={reading.error ? "bad-input" : undefined}
     >
       <div className="ss-tool-body">
         <div className="tap-col">
@@ -200,8 +241,8 @@ export default function TapBpmCalculator({
         <div className="result-col">
           <div className="readout">
             <span className="prompt">{t.toolPrompt}</span>
-            <span className="live">{reading.live ?? t.toolLiveDash}</span>
-            <span className="stable">{reading.stable ?? "120.0"}</span>
+            <span className="live">{reading.live ?? ""}</span>
+            <span className="stable">{reading.stable ?? ""}</span>
             <span className="unit">{t.toolUnit}</span>
           </div>
           <p

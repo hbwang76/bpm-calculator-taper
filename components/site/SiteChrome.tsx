@@ -2,8 +2,13 @@
 // page. The words come from lib/ui-strings.ts; the links come from
 // lib/site-config.json — SiteHeader renders config.nav with aria-current and
 // the brand from config.brandLogo, SiteFooter renders config.footerGroups and
-// config.footerNote. The Ad-Free Pass is not connected to payments yet, so the
-// chrome sells nothing: no sign-in, no checkout control.
+// config.footerNote. The account area (the site's sign-in control, the
+// platform starter) sits at the header's right end and in the phone menu: it
+// shows its disabled "coming soon" state until the owner adds the Google
+// sign-in keys, and turns itself on once they are on the Worker. Payments are
+// not connected (publicSalesAllowed=false), so the chrome sells nothing: no
+// checkout control.
+import { AccountArea } from "../AccountArea";
 import { SiteEvents } from "../SiteEvents";
 import { uiStringsFor } from "../../lib/ui-strings";
 import type { SiteConfig } from "../../lib/site-config";
@@ -22,7 +27,9 @@ export function SiteHeader({ config, path = "/" }: { config: SiteConfig; path?: 
   const links = config.nav ?? [];
   return (
     <>
-      <a className="ss-skip" href="#main">{t.skipToContent}</a>
+      <a className="ss-skip" href="#main">
+        {t.skipToContent}
+      </a>
       <header className="ss-header">
         <div className="wrap ss-header-row">
           <a className="brand" href="/">
@@ -38,6 +45,7 @@ export function SiteHeader({ config, path = "/" }: { config: SiteConfig; path?: 
               </a>
             ))}
           </nav>
+          <AccountArea />
           <details className="ss-mobile-nav">
             <summary className="ss-menu-btn" aria-label={t.menuOpen}>
               {hamburger}
@@ -48,6 +56,7 @@ export function SiteHeader({ config, path = "/" }: { config: SiteConfig; path?: 
                   {link.label}
                 </a>
               ))}
+              <AccountArea layout="list" />
             </nav>
           </details>
         </div>

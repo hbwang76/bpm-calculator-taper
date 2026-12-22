@@ -5,7 +5,7 @@ import { Cards, Faq, HeroTool, Section, inline } from "../Layout";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import TapBpmCalculator from "./TapBpmCalculator";
 import { uiStringsFor } from "../../lib/ui-strings";
-import type { SiteConfig } from "../../lib/site-config";
+import type { Route, SiteConfig } from "../../lib/site-config";
 import type { PageContent } from "../../lib/content";
 
 type ItemShape = { id?: string; title?: string; body?: string };
@@ -58,7 +58,7 @@ function TapeFigure() {
   );
 }
 
-export default function HomePage({ route, content, config }: { route: { path?: string }; content: PageContent; config: SiteConfig }) {
+export default function HomePage({ route, content, config }: { route: Route; content: PageContent; config: SiteConfig }) {
   const t = uiStringsFor(config.language);
   const path = route?.path ?? "/";
   const sections = (content.sections ?? []) as unknown as SectionShape[];
@@ -73,7 +73,7 @@ export default function HomePage({ route, content, config }: { route: { path?: s
   const card = (item: ItemShape, index: number) => (
     <article className="card" key={item.id ?? index}>
       <h3>{item.title}</h3>
-      <p>{item.body}</p>
+      <p>{inline(item.body ?? "")}</p>
     </article>
   );
 
@@ -140,7 +140,7 @@ export default function HomePage({ route, content, config }: { route: { path?: s
     <>
       <SiteHeader config={config} path={path} />
       <main id="main" className="wrap">
-        <HeroTool title={content.h1 ?? content.title} intro={content.heroText}>
+        <HeroTool title={content.h1 ?? content.title} intro={inline(content.heroText)}>
           <TapBpmCalculator strings={t} />
         </HeroTool>
         {sections.filter((s) => s.id !== "get-started").map(render)}

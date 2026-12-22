@@ -21,6 +21,7 @@ binding = "CF_VERSION_METADATA"
 [vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-b5df63cd-70c-bpm-calculator.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_PROJECT_ID = "prj_b5df63cd-70c"
 
 [env.preview]
 name = "bpm-calculator-taper-preview"
@@ -41,6 +42,7 @@ binding = "CF_VERSION_METADATA"
 [env.preview.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-b5df63cd-70c-bpm-calculator.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
+SHIPSITE_PROJECT_ID = "prj_b5df63cd-70c"
 
 [env.production]
 name = "bpm-calculator-taper"
@@ -61,3 +63,19 @@ binding = "CF_VERSION_METADATA"
 [env.production.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-b5df63cd-70c-bpm-calculator.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_PROJECT_ID = "prj_b5df63cd-70c"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "bpm-calculator-taper-preview"
+database_id = "4660fcb3-e901-4444-92e0-6c50acf3a53e"
+
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "bpm-calculator-taper-preview"
+database_id = "4660fcb3-e901-4444-92e0-6c50acf3a53e"
+
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "bpm-calculator-taper-db"
+database_id = "6ffbb2f7-35b0-4715-ae05-5e3da830a536"
