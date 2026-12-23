@@ -12,7 +12,7 @@ import { Faq, Section, inline } from "../Layout";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { uiStringsFor } from "../../lib/ui-strings";
 
-type Doc = { id?: string; title?: string; body?: string; items?: Doc[]; steps?: Doc[] };
+type Doc = { id?: string; title?: string; body?: string; anchors?: string[]; items?: Doc[]; steps?: Doc[] };
 type FaqShape = { question: string; answer: string };
 type Props = { content: PageContent; config: SiteConfig; route: Route };
 
@@ -23,6 +23,10 @@ export default function LegalPage({ content, config, route }: Props) {
   const ctas = (content as unknown as { ctas?: Array<{ label?: string; href?: string }> }).ctas ?? [];
   const primaryCta = ctas.find((cta) => cta.label && cta.href);
   const faq = (content as unknown as { faq?: FaqShape[] }).faq ?? [];
+  // Frozen anchor aliases: sections the document's frozen contract names that
+  // the rewritten copy folds elsewhere render as quiet spans, so #the-service,
+  // #fair-use, #your-responsibility, #refund… still land somewhere real.
+  const heroAnchors = (content as unknown as { heroAnchors?: string[] }).heroAnchors ?? [];
 
   return (
     <>
@@ -30,6 +34,9 @@ export default function LegalPage({ content, config, route }: Props) {
       <main id="main">
         <section className="ss-page-hero">
           <h1>{content.h1 ?? content.title}</h1>
+          {heroAnchors.map((anchor) => (
+            <span key={anchor} id={anchor} />
+          ))}
           {updated ? (
             <p className="ss-updated">
               {t.updatedOn} <time dateTime={updated}>{updated}</time>
@@ -48,6 +55,9 @@ export default function LegalPage({ content, config, route }: Props) {
           const doc = s as unknown as Doc;
           return (
             <Section key={doc.id ?? i} id={doc.id} title={doc.title}>
+              {(doc.anchors ?? []).map((anchor) => (
+                <span key={anchor} id={anchor} />
+              ))}
               {doc.body ? <p>{inline(doc.body)}</p> : null}
               {doc.steps?.length ? (
                 <ol className="ss-steps">

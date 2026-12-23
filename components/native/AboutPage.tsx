@@ -7,7 +7,7 @@
 // lib/ui-strings.ts; the sections render in content/about.json's order.
 import type { PageContent } from "../../lib/content";
 import type { Route, SiteConfig } from "../../lib/site-config";
-import { Section, inline } from "../Layout";
+import { Faq, Section, inline } from "../Layout";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { uiStringsFor } from "../../lib/ui-strings";
 
@@ -49,8 +49,11 @@ function AboutTape({ alt, caption }: { alt: string; caption: string }) {
 export default function AboutPage({ content, config, route }: Props) {
   const t = uiStringsFor(config.language);
   const sections = (content.sections ?? []) as unknown as SectionShape[];
-  const method = sections.find((s) => s.id === "how-a-result-is-made");
-  const others = sections.filter((s) => s.id !== "how-a-result-is-made");
+  const method =
+    sections.find((s) => s.id === "how-it-works") ??
+    sections.find((s) => s.id === "how-a-result-is-made");
+  const others = sections.filter((s) => s !== method);
+  const faq = (content as unknown as { faq?: Array<{ question: string; answer: string }> }).faq ?? [];
 
   return (
     <>
@@ -79,8 +82,29 @@ export default function AboutPage({ content, config, route }: Props) {
         {others.map((s, i) => (
           <Section key={s.id ?? i} id={s.id} title={s.title}>
             {s.body ? <p>{inline(s.body)}</p> : null}
+            {s.items?.length ? (
+              <ul className="ss-doc-items">
+                {s.items.map((item) => (
+                  <li key={item.id ?? item.title}>
+                    <h3>{item.title}</h3>
+                    <p>{inline(item.body ?? "")}</p>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
           </Section>
         ))}
+        {faq.length ? (
+          <Section id="faq" title={t.faqTitle}>
+            <Faq
+              items={faq.map((entry, i) => ({
+                key: String(i),
+                question: entry.question,
+                answer: entry.answer,
+              }))}
+            />
+          </Section>
+        ) : null}
         <Section id="closing" band className="ss-closing">
           <div className="ss-closing-action">
             <a className="ss-primary" href="/">

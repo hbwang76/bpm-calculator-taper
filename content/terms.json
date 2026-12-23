@@ -20,12 +20,18 @@
           "title": "Fair use of the name",
           "body": "\"BPM Calculator Taper\" is this site's name. Other product names mentioned on it, such as SongBPM, belong to their owners and are used only to describe them; this site is independent and has no affiliation with them."
         }
+      ],
+      "anchors": [
+        "fair-use"
       ]
     },
     {
       "id": "no-warranty",
       "title": "No warranty",
-      "body": "The tool is provided as is. A tempo reading depends on how steadily you tap, so treat results as estimates: a stable BPM with a narrow confidence interval is trustworthy, a reading from two hurried taps is not. The site does not promise the tool will be uninterrupted or fit every purpose."
+      "body": "The tool is provided as is. A tempo reading depends on how steadily you tap, so treat results as estimates: a stable BPM with a narrow confidence interval is trustworthy, a reading from two hurried taps is not. The site does not promise the tool will be uninterrupted or fit every purpose.",
+      "anchors": [
+        "your-responsibility"
+      ]
     },
     {
       "id": "liability",
@@ -36,11 +42,19 @@
       "id": "not-medical",
       "title": "Not a medical device",
       "body": "Tapping to a pulse can estimate a heart rate in beats per minute, but this is a convenience, not a diagnostic tool. For anything medical, use proper equipment and advice."
+    },
+    {
+      "id": "changes",
+      "title": "Changes and contact",
+      "body": "We may update these terms as the site changes; the version on this page always applies. Questions go through the message form on the [contact page](/contact/). See also our [privacy policy](/privacy/) and [refund policy](/refund/)."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "Terms of Use – BPM Calculator Taper"
-  }
+  },
+  "heroAnchors": [
+    "the-service"
+  ]
 }

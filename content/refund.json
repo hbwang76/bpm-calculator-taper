@@ -39,6 +39,11 @@
       "id": "scope",
       "title": "What this policy covers",
       "body": "It covers payments made to BPM Calculator Taper, which are none. It does not cover third-party services, app stores or other websites you may reach from search results, each of which keeps its own refund terms."
+    },
+    {
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "faq": [
@@ -52,5 +57,8 @@
     "@type": "WebPage",
     "name": "Refund Policy – Nothing to Pay, Nothing to Refund",
     "dateModified": "2026-12-22"
-  }
+  },
+  "heroAnchors": [
+    "refund"
+  ]
 }

@@ -1,47 +1,83 @@
 {
-  "title": "About BPM Calculator Taper – How the Tool Works",
-  "description": "Who runs BPM Calculator Taper, how a tap becomes a stable BPM reading, and what the tool deliberately does not do.",
-  "h1": "About BPM Calculator Taper",
-  "heroText": "BPM Calculator Taper is a free tap tempo tool for anyone who needs a tempo right now: musicians, DJs, dancers, fitness instructors and people checking their pulse.",
-  "ctas": [],
+  "title": "About BPM Calculator Tap – Who Made It & How It Works",
+  "description": "Who is behind this tap tempo BPM calculator, how the tap interval measurement method works, tips for a stable reading, and why nothing you tap ever leaves your browser.",
+  "h1": "About BPM Calculator Tap",
+  "heroText": "This page is about the tool: who makes it, how a reading is produced from your taps, what the readout means, and where your taps go — which is nowhere. If you want the short version: tap any key or the screen in rhythm and you get a beats-per-minute reading for whatever sound you are listening to.",
+  "ctas": [
+    {
+      "label": "Use the free tool",
+      "href": "/",
+      "primary": true
+    }
+  ],
   "sections": [
     {
-      "id": "how-a-result-is-made",
-      "title": "How a result is made",
-      "body": "The tool takes one input: your taps. Each tap is a timestamp, the page converts the gaps between taps into beats per minute, and it shows a live figure from the second tap. When the intervals settle it returns a stable BPM with the tap count, a 95% confidence interval and the matching tempo term.",
+      "id": "what-it-does",
+      "title": "What the tool does",
+      "body": "BPM Calculator Tap measures tempo by tapping. You press a key or the screen in rhythm with any sound — an unlisted track, a live recording, a metronome, or your own pulse — and the page turns those presses into a beats-per-minute reading. It is built for musicians and DJs first, and it serves dancers, fitness pacing and heart-rate self-checks just as well, because the method does not care what sound the beat comes from."
+    },
+    {
+      "id": "who-makes-it",
+      "title": "Who makes it",
+      "body": "The site is run by BPM Calculator Taper, an independent, self-published tool site. It has no affiliation with any music database, DAW or pedal maker, and it answers to no one but its visitors. Specific questions go straight to us through the form on our contact page."
+    },
+    {
+      "id": "how-it-works",
+      "title": "How the measurement works",
+      "body": "Each press marks one beat. The page records the intervals between your presses, converts them into beats per minute from the second tap onward, and updates the reading with every press you add. Nothing fancier than that — the number comes entirely from the rhythm of your own taps."
+    },
+    {
+      "id": "the-readout",
+      "title": "Why the readout shows more than one number",
+      "body": "A single BPM figure implies a precision your taps cannot honestly deliver, so the readout carries two extra things: the number of taps in the sample, and a confidence interval — the range your taps actually point at. The wider the interval, the less certain the reading. We would rather show you that than pretend to a decimal you did not tap."
+    },
+    {
+      "id": "getting-stable",
+      "title": "Getting a stable reading",
+      "body": "Keep tapping steadily for roughly ten to fifteen beats. As the sample count grows, the reading steadies and the interval narrows. Uneven taps, or a tempo that drifts while you tap, widen the interval instead — the readout is telling you the truth about your tapping, not failing."
+    },
+    {
+      "id": "accuracy-tips",
+      "title": "Accuracy tips",
+      "body": "Four habits follow directly from how the method works.",
       "items": [
         {
-          "title": "Where it runs",
-          "body": "Entirely in your browser. Nothing is uploaded, nothing is stored after you leave, and no account is needed."
+          "title": "Tap on the beat",
+          "body": "Land each press on the actual beat, not between beats. Taps placed between beats drag the reading away from the real tempo."
         },
         {
-          "title": "What it needs from you",
-          "body": "A device with a keyboard or a touch screen, and a beat you can actually hear or feel. It cannot read your pulse or an audio file on its own — you supply the rhythm by tapping."
+          "title": "Keep a steady rhythm",
+          "body": "Tap with an even hand rather than correcting every late press. Corrections create uneven intervals, and uneven intervals widen the confidence range."
+        },
+        {
+          "title": "Restart on a broken tempo",
+          "body": "If your tapping has fallen apart or the tempo shifted underneath you, start a fresh session instead of fighting to recover. A clean sample beats a salvaged one."
+        },
+        {
+          "title": "Verify by ear",
+          "body": "Confirm your result with the site's verification playback, which plays a beat at the measured tempo so you can check it against the sound you tapped along to."
         }
       ]
     },
     {
-      "id": "what-it-does-not-do",
-      "title": "What it does not do",
-      "body": "By choice, this site does one job. It does not analyze uploaded audio files, and it does not look songs up by name. For a named song's BPM, SongBPM maintains a song-by-song database [SongBPM](https://songbpm.com/) (as of 22 December 2026), and beatsperminuteonline.com runs a tapping counter of its own [Beats Per Minute Online](https://www.beatsperminuteonline.com/). Here, nothing asks for a file, a login or a payment."
+      "id": "privacy",
+      "title": "What happens to your taps",
+      "body": "There is no account and no upload. Every tap and every calculation runs in your browser — no audio is processed on a server, because no audio is ever sent anywhere. What you measure stays on your machine."
     },
     {
-      "id": "who-runs-it",
-      "title": "Who runs it",
-      "body": "An independent site run by its owner, with no company behind it and no affiliation with the tools named above. The tool exists because counting a tempo with a stopwatch and a metronome is slow, and most tapping pages bury the result under ads. If a reading looks wrong or a feature is missing, the contact form is the fastest way to reach the owner [contact the owner](/contact/). The whole site is free — see [what is free](/pricing/)."
+      "id": "where-to-go",
+      "title": "Where to go from here",
+      "body": "Try it yourself on the tap tool. If you want the full algorithm write-up, it will live on our methodology page when it ships. And if you have a question this page did not answer, our contact page is the way to reach us."
     }
   ],
-  "schema": {
-    "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "About BPM Calculator Taper – How the Tool Works",
-    "author": {
-      "@type": "Organization",
-      "name": "BPM Calculator Taper"
+  "faq": [
+    {
+      "question": "Do I need to install anything or sign up?",
+      "answer": "No. The tool runs entirely in your browser on desktop and mobile, with no installation, no account and no limit on readings."
     },
-    "publisher": {
-      "@type": "Organization",
-      "name": "BPM Calculator Taper"
+    {
+      "question": "Is a tap tempo reading suitable as a medical heart-rate measurement?",
+      "answer": "No. Tapping along to your pulse gives you a self-check reference, not a diagnostic measurement. The site is not a medical device and makes no medical claims."
     }
-  }
+  ]
 }
