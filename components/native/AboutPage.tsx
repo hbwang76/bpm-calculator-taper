@@ -55,6 +55,10 @@ export default function AboutPage({ content, config, route }: Props) {
   const others = sections.filter((s) => s !== method);
   const faq = (content as unknown as { faq?: Array<{ question: string; answer: string }> }).faq ?? [];
 
+  // In-copy link lives in the copy itself: content/about.json marks
+  // "heart-rate self-checks" as a markdown link to /heart-rate-tap/, which
+  // inline() renders (lib/content.ts). The words stay exactly as written.
+
   return (
     <>
       <SiteHeader config={config} currentPath={route.path} />

@@ -240,12 +240,27 @@
       "copyContractRef": "copy:c2cfff13c88814ba388cb78289827e594bc2a20019318ae394df346baf8017c8",
       "verdict": "not_applicable",
       "lastModified": "2026-12-22"
+    },
+    {
+      "path": "/heart-rate-tap/",
+      "contentKey": "heart-rate-tap",
+      "role": "tool_variant",
+      "title": "Heart Rate Tap Counter – Check Your Pulse in the Browser",
+      "description": "Tap in time with your pulse and get your heart rate in BPM on the spot: no device, no sign-up, runs in your browser, with tap count and a 95% confidence interval.",
+      "index": true,
+      "navLabel": "Heart Rate",
+      "lastModified": "2026-12-23",
+      "canonical": "/heart-rate-tap/"
     }
   ],
   "nav": [
     {
       "label": "Tap BPM",
       "href": "/"
+    },
+    {
+      "label": "Heart Rate",
+      "href": "/heart-rate-tap/"
     },
     {
       "label": "Pricing",
@@ -262,6 +277,10 @@
         {
           "label": "Tap BPM",
           "href": "/"
+        },
+        {
+          "label": "Heart Rate",
+          "href": "/heart-rate-tap/"
         },
         {
           "label": "Pricing",
