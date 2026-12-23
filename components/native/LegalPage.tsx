@@ -24,8 +24,11 @@ export default function LegalPage({ content, config, route }: Props) {
   const primaryCta = ctas.find((cta) => cta.label && cta.href);
   const faq = (content as unknown as { faq?: FaqShape[] }).faq ?? [];
   // Frozen anchor aliases: sections the document's frozen contract names that
-  // the rewritten copy folds elsewhere render as quiet spans, so #the-service,
-  // #fair-use, #your-responsibility, #refund… still land somewhere real.
+  // the rewritten copy folds elsewhere still land somewhere real, so
+  // #the-service, #fair-use, #your-responsibility, #refund… resolve. They sit
+  // on the section's own paragraph (a reading part), never as bare children —
+  // a bare span would make the section non-reading and drop it from the page
+  // index and the reading grid.
   const heroAnchors = (content as unknown as { heroAnchors?: string[] }).heroAnchors ?? [];
 
   return (
@@ -55,10 +58,20 @@ export default function LegalPage({ content, config, route }: Props) {
           const doc = s as unknown as Doc;
           return (
             <Section key={doc.id ?? i} id={doc.id} title={doc.title}>
-              {(doc.anchors ?? []).map((anchor) => (
-                <span key={anchor} id={anchor} />
-              ))}
-              {doc.body ? <p>{inline(doc.body)}</p> : null}
+              {doc.body ? (
+                <p id={doc.anchors?.[0]}>
+                  {(doc.anchors ?? []).slice(1).map((anchor) => (
+                    <span key={anchor} id={anchor} />
+                  ))}
+                  {inline(doc.body)}
+                </p>
+              ) : (doc.anchors ?? []).length ? (
+                <p>
+                  {(doc.anchors ?? []).map((anchor) => (
+                    <span key={anchor} id={anchor} />
+                  ))}
+                </p>
+              ) : null}
               {doc.steps?.length ? (
                 <ol className="ss-steps">
                   {doc.steps.map((step, k) => (
