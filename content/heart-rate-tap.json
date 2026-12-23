@@ -16,81 +16,81 @@
   ],
   "sections": [
     {
+      "body": "This page reuses the tap engine from the homepage, preset for heartbeats. Every press you make marks one beat you feel, and the page reads out beats per minute as you go. It is free, runs entirely in your browser and nothing you tap is uploaded anywhere. Where most heart-rate pages hand you a single bare number, this one shows how much to trust the reading: you get the count of taps in the sample and a 95% confidence interval alongside the BPM. If you want to see how taps become a reading in the first place, [our about page](/about/) walks through the method.",
       "id": "tap-with-your-pulse",
-      "title": "Tap in time with your pulse",
-      "body": "This page reuses the tap engine from the homepage, preset for heartbeats. Every press you make marks one beat you feel, and the page reads out beats per minute as you go. It is free, runs entirely in your browser and nothing you tap is uploaded anywhere. Where most heart-rate pages hand you a single bare number, this one shows how much to trust the reading: you get the count of taps in the sample and a 95% confidence interval alongside the BPM. If you want to see how taps become a reading in the first place, [our about page](/about/) walks through the method."
+      "title": "Tap in time with your pulse"
     },
     {
-      "id": "taking-a-pulse",
-      "title": "How to take a pulse you can count",
       "body": "A steady reading starts with a pulse you can actually feel. These are the standard locating steps. This tool is a self-check reference — it is not a medical device and it does not diagnose anything.",
+      "id": "taking-a-pulse",
       "items": [
         {
-          "title": "Find it at the wrist or the neck",
-          "body": "On the wrist, press lightly on the thumb side of the inner forearm, just below the base of the thumb. On the neck, rest your fingers in the soft groove beside the windpipe. The wrist is usually the easier of the two to hold for a long count."
+          "body": "On the wrist, press lightly on the thumb side of the inner forearm, just below the base of the thumb. On the neck, rest your fingers in the soft groove beside the windpipe. The wrist is usually the easier of the two to hold for a long count.",
+          "title": "Find it at the wrist or the neck"
         },
         {
-          "title": "Use two fingers, never your thumb",
-          "body": "Place your index and middle finger on the pulse. The thumb carries a pulse of its own, so counting with it gives you two heartbeats in one finger — always count with two fingertips instead."
+          "body": "Place your index and middle finger on the pulse. The thumb carries a pulse of its own, so counting with it gives you two heartbeats in one finger — always count with two fingertips instead.",
+          "title": "Use two fingers, never your thumb"
         },
         {
-          "title": "Sit still first",
-          "body": "Take a minute of sitting quietly before you start tapping. Movement and talking right before a count show up in the reading, so let the body settle and then begin."
+          "body": "Take a minute of sitting quietly before you start tapping. Movement and talking right before a count show up in the reading, so let the body settle and then begin.",
+          "title": "Sit still first"
         }
-      ]
+      ],
+      "title": "How to take a pulse you can count"
     },
     {
+      "body": "Read the BPM figure together with the two numbers next to it. The tap count tells you how many beats are in the sample; the 95% confidence interval gives the range your taps actually point at. A narrow interval means your taps landed close together and the reading is steady. A wider interval means a less steady run of taps — the gaps between your presses varied, so the honest answer is a range rather than one exact figure. The fix is not interpretation, it's more tapping: as the sample grows, the range tightens on its own.",
       "id": "reading-the-number",
-      "title": "What your heart-rate number means",
-      "body": "Read the BPM figure together with the two numbers next to it. The tap count tells you how many beats are in the sample; the 95% confidence interval gives the range your taps actually point at. A narrow interval means your taps landed close together and the reading is steady. A wider interval means a less steady run of taps — the gaps between your presses varied, so the honest answer is a range rather than one exact figure. The fix is not interpretation, it's more tapping: as the sample grows, the range tightens on its own."
+      "title": "What your heart-rate number means"
     },
     {
+      "body": "The same tap method works in all three situations. At rest, sit still, find the pulse and tap as described above. Straight after effort, the beats come quickly and feel stronger, so the locating step is easier even though the tapping is faster. During recovery, take repeated counts as the minutes pass and watch the reading drift downward as your body settles. We deliberately publish no normal-range chart or target numbers here — what counts as normal for you is a question for a healthcare professional. The useful comparison this tool supports is between your own readings: yours at rest today against yours at rest tomorrow.",
       "id": "rest-and-recovery",
-      "title": "Resting pulse, after exercise and recovery",
-      "body": "The same tap method works in all three situations. At rest, sit still, find the pulse and tap as described above. Straight after effort, the beats come quickly and feel stronger, so the locating step is easier even though the tapping is faster. During recovery, take repeated counts as the minutes pass and watch the reading drift downward as your body settles. We deliberately publish no normal-range chart or target numbers here — what counts as normal for you is a question for a healthcare professional. The useful comparison this tool supports is between your own readings: yours at rest today against yours at rest tomorrow."
+      "title": "Resting pulse, after exercise and recovery"
     },
     {
+      "body": "Three habits carry most of the weight when the beats you are counting are your own heart's, not a metronome's.",
       "id": "steady-count",
-      "title": "Getting a steady count",
-      "body": "To check heart rate by tapping reliably, three habits carry most of the weight.",
       "items": [
         {
-          "title": "Tap every beat",
-          "body": "Press on each beat you feel, not every second or third one. Skipped beats are the most common way a pulse tap counter drifts away from the true rate."
+          "body": "Press on each beat you feel, not every second or third one. Skipped beats are the most common way a pulse tap counter drifts away from the true rate.",
+          "title": "Catch each beat as it comes"
         },
         {
-          "title": "Give it several seconds",
-          "body": "A short burst of taps wobbles — the first few presses set a wide, jumpy range. Keep tapping for several seconds so the sample has something to stand on."
+          "body": "A short burst of taps wobbles — the first few presses set a wide, jumpy range. Keep tapping for several seconds so the sample has something to stand on.",
+          "title": "Count long enough for the range to tighten"
         },
         {
-          "title": "Reset when you lose the beat",
-          "body": "If your finger slips off the pulse or you lose the rhythm, don't fight to catch up. Hit reset and start a fresh count from the next clean beat."
+          "body": "If your finger slips off the pulse or you lose the rhythm, don't fight to catch up. Hit reset and start a fresh count from the next clean beat.",
+          "title": "Lost the pulse? Start a fresh count"
         }
-      ]
+      ],
+      "title": "Tapping habits for a steady pulse count"
     },
     {
+      "body": "The counter does not care whose heart sets the rhythm. Place two of your fingers on the other person's wrist or neck, wait until you can feel the beats clearly, then tap along on your own screen or keyboard in time with what you feel. Keep your eyes on your tapping hand so your own pulse doesn't sneak into your rhythm, and let them sit quietly while you count. The common questions visitors ask about the tap heart-rate counter are answered below.",
       "id": "someone-elses-pulse",
-      "title": "Counting someone else's pulse",
-      "body": "The counter does not care whose heart sets the rhythm. Place two of your fingers on the other person's wrist or neck, wait until you can feel the beats clearly, then tap along on your own screen or keyboard in time with what you feel. Keep your eyes on your tapping hand so your own pulse doesn't sneak into your rhythm, and let them sit quietly while you count. The common questions visitors ask about the tap heart-rate counter are answered below."
+      "title": "Counting someone else's pulse"
     },
     {
+      "body": "The same tapping motion measures music as well as heartbeats. If you also want the BPM of a track — an unlisted song, a live recording, anything a database won't have — the homepage tap tempo tool is preset for exactly that: tap along to the music and it returns the tempo. And when you're ready to check a pulse again, tap your way back up — the counter is waiting at the top of this page. If you want the whole method written out — tapping and counting both — the guide [how to find the BPM of a song](/how-to-find-bpm-of-a-song/) walks through it step by step.",
       "id": "measure-music-instead",
-      "title": "Measure a song's tempo instead",
-      "body": "The same tapping motion measures music as well as heartbeats. If you also want the BPM of a track — an unlisted song, a live recording, anything a database won't have — the homepage tap tempo tool is preset for exactly that: tap along to the music and it returns the tempo. And when you're ready to check a pulse again, tap your way back up — the counter is waiting at the top of this page. If you want the whole method written out — tapping and counting both — the guide [how to find the BPM of a song](/how-to-find-bpm-of-a-song/) walks through it step by step."
+      "title": "Measure a song's tempo instead"
     }
   ],
   "faq": [
     {
-      "question": "How accurate is a tap heart-rate counter?",
-      "answer": "It removes the classic miscount of tallying beats in your head, because the page does the arithmetic from your taps. What it cannot do is tap more accurately than your finger: your steadiness sets the ceiling, and the confidence interval is the readout telling you where that ceiling sits."
+      "answer": "It removes the classic miscount of tallying beats in your head, because the page does the arithmetic from your taps. What it cannot do is tap more accurately than your finger: your steadiness sets the ceiling, and the confidence interval is the readout telling you where that ceiling sits.",
+      "question": "How accurate is a tap heart-rate counter?"
     },
     {
-      "question": "Do I need a fitness tracker or chest strap?",
-      "answer": "No. The counter works on any phone or computer you already own — nothing to pair, charge, install or sign up for. Your fingertips and the screen are the whole setup."
+      "answer": "No. The counter works on any phone or computer you already own — nothing to pair, charge, install or sign up for. Your fingertips and the screen are the whole setup.",
+      "question": "Do I need a fitness tracker or chest strap?"
     },
     {
-      "question": "Why does the confidence interval keep moving while I tap?",
-      "answer": "Every tap adds one sample, so the range is recalculated live. Early on, few taps means a wide range; as the count grows it narrows. If it suddenly jumps, that is usually your rhythm wobbling rather than the tool misbehaving — steady out and it will settle."
+      "answer": "Every tap adds one sample, so the range is recalculated live. Early on, few taps means a wide range; as the count grows it narrows. If it suddenly jumps, that is usually your rhythm wobbling rather than the tool misbehaving — steady out and it will settle.",
+      "question": "Why does the confidence interval keep moving while I tap?"
     }
   ]
 }
