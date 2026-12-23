@@ -85,6 +85,9 @@ const primary = {
     "A strip of tick marks that starts uneven on the left, where taps land, and settles into evenly spaced marks on the right",
   aboutFigureCaption:
     "Uneven tap gaps average out into one even interval; that mean interval is what becomes the BPM.",
+  // Copy BPM: the free one-click copy of the reading (the export's carrier).
+  toolCopyBpm: "Copy BPM",
+  toolCopied: "Copied",
   // Footer note is config.footerNote (approved copy), not a string.
 } satisfies Record<string, string>;
 

@@ -111,12 +111,33 @@ function tempoTerm(bpm: number, t: UiStrings): string {
   return terms[5];
 }
 
+/** execCommand fallback for the copy: clipboard.writeText needs a secure
+ * context, and a reading must be copyable everywhere it shows. */
+function legacyCopy(text: string): boolean {
+  const box = document.createElement("textarea");
+  box.value = text;
+  box.setAttribute("readonly", "");
+  box.style.position = "fixed";
+  box.style.opacity = "0";
+  document.body.appendChild(box);
+  box.select();
+  let done = false;
+  try {
+    done = document.execCommand("copy");
+  } catch {
+    done = false;
+  }
+  document.body.removeChild(box);
+  return done;
+}
+
 export default function TapBpmCalculator({
   strings: t,
 }: {
   strings: UiStrings;
 }) {
   const [timestamps, setTimestamps] = useState<number[]>([]);
+  const [copied, setCopied] = useState(false);
   const [pasted, setPasted] = useState("");
   const [ticks, setTicks] = useState<number[]>([]);
   const tickSeq = useRef(0);
@@ -134,6 +155,7 @@ export default function TapBpmCalculator({
     setPasted("");
     setTicks([]);
     tickSeq.current = 0;
+    setCopied(false);
   }, []);
 
   const moreRef = useRef<HTMLDetailsElement | null>(null);
@@ -146,6 +168,23 @@ export default function TapBpmCalculator({
   }, []);
 
   const parsed = useMemo(() => parseIntervals(pasted), [pasted]);
+
+  // A paste (the example included) that lands straight in an answer never
+  // passes through a working readout, so its run would end with no start and
+  // go unrecorded: the first fill flashes the kit's working state briefly
+  // while the readout already shows the answer.
+  const [pasteFlash, setPasteFlash] = useState(false);
+  const wasFilled = useRef(false);
+  useEffect(() => {
+    const has = pasted.trim().length > 0;
+    if (has && !wasFilled.current) {
+      wasFilled.current = true;
+      setPasteFlash(true);
+      const id = window.setTimeout(() => setPasteFlash(false), 250);
+      return () => window.clearTimeout(id);
+    }
+    if (!has) wasFilled.current = false;
+  }, [pasted]);
 
   const reading = useMemo<Reading>(() => {
     if (pasted.trim().length > 0) {
@@ -163,6 +202,21 @@ export default function TapBpmCalculator({
     const diffs = timestamps.slice(1).map((ts, i) => ts - timestamps[i]);
     return readingFrom(timestamps.length, diffs, t);
   }, [pasted, parsed, timestamps, t]);
+
+  // One-click copy of the reading (the export's carrier): writes "124.3 BPM"
+  // and confirms it landed with a visible note by the button.
+  const copyReading = useCallback(() => {
+    const text = reading.stable ? `${reading.stable} BPM` : "";
+    if (!text) return;
+    const done = () => setCopied(true);
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(done, () => {
+        if (legacyCopy(text)) done();
+      });
+    } else if (legacyCopy(text)) {
+      done();
+    }
+  }, [reading.stable]);
 
   // Any key taps, except inside a field; Space/Enter only tap the pad itself.
   useEffect(() => {
@@ -194,16 +248,20 @@ export default function TapBpmCalculator({
     return () => window.removeEventListener("keydown", onKey);
   }, [tap]);
 
-  // The kit's state vocabulary (idle/working/success/error) rides on data-state;
-  // every tap already yields a usable live figure, so a tapping readout is a
-  // success state at the root. The finer idle/tapping/answered/error phases stay
-  // on data-phase and on the .output element.
+  // The kit's state vocabulary (idle/working/success/error) rides on data-state.
+  // Tapping is the tool at work (task_start) and a settled reading is success
+  // (task_complete), so the tapping phase no longer reports as success at rest;
+  // a paste that answers at once rides the brief working flash above so the
+  // same run still gets its start. The finer idle/tapping/answered/error
+  // phases stay on data-phase and on the .output element.
   const domState =
     reading.phase === "error"
       ? "error"
       : reading.phase === "idle"
         ? "idle"
-        : "success";
+        : reading.phase === "answered" && !pasteFlash
+          ? "success"
+          : "working";
 
   return (
     <section
@@ -274,9 +332,22 @@ export default function TapBpmCalculator({
           </div>
           {reading.phase !== "idle" ? (
             <div className="btnrow">
+              {reading.phase === "answered" && reading.stable ? (
+                <button
+                  className="ss-secondary"
+                  type="button"
+                  data-shipsite-export="bpm"
+                  onClick={copyReading}
+                >
+                  {t.toolCopyBpm}
+                </button>
+              ) : null}
               <button className="ss-secondary" type="button" onClick={reset}>
                 {t.toolReset}
               </button>
+              <span className="hint" aria-live="polite">
+                {copied ? t.toolCopied : ""}
+              </span>
             </div>
           ) : null}
           <details ref={moreRef} className="ss-tool-more">

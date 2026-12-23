@@ -38,6 +38,7 @@
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Contact BPM Calculator Taper"
+    "name": "Contact BPM Calculator Taper",
+    "dateModified": "2026-12-23"
   }
 }

@@ -19,6 +19,10 @@ type Props = { content: PageContent; config: SiteConfig; route: Route };
 export default function ContactPage({ content, config, route }: Props) {
   const t = uiStringsFor(config.language);
   const sections = (content.sections ?? []) as unknown as SectionShape[];
+  // The page's last-updated marker, the same one the legal pages carry
+  // (.ss-updated, t.updatedOn): the date the copy's schema commits.
+  const schema = (content as { schema?: { dateModified?: string } }).schema;
+  const updated = typeof schema?.dateModified === "string" ? schema.dateModified : null;
   const writeIdx = sections.findIndex((s) => s.id === "what-to-write");
   const beforeForm = writeIdx === -1 ? [] : sections.slice(0, writeIdx + 1);
   const afterForm = writeIdx === -1 ? sections : sections.slice(writeIdx + 1);
@@ -45,6 +49,11 @@ export default function ContactPage({ content, config, route }: Props) {
         <section className="ss-page-hero">
           <h1>{content.h1 ?? content.title}</h1>
           {content.heroText ? <p>{inline(content.heroText)}</p> : null}
+          {updated ? (
+            <p className="ss-updated">
+              {t.updatedOn} <time dateTime={updated}>{updated}</time>
+            </p>
+          ) : null}
         </section>
         <div className="ss-contact-flow">
           {beforeForm.map(renderSection)}
