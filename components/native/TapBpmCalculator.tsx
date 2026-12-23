@@ -249,11 +249,13 @@ export default function TapBpmCalculator({
   }, [tap]);
 
   // The kit's state vocabulary (idle/working/success/error) rides on data-state.
-  // Tapping is the tool at work (task_start) and a settled reading is success
-  // (task_complete), so the tapping phase no longer reports as success at rest;
-  // a paste that answers at once rides the brief working flash above so the
-  // same run still gets its start. The finer idle/tapping/answered/error
-  // phases stay on data-phase and on the .output element.
+  // Live tapping is the tool at work: the first pad hit moves idle→working
+  // (task_start) and the run completes when the reading settles (working→
+  // success, task_complete). A paste answers at once, so its first fill rides
+  // the brief working flash above (its start) and then reports success —
+  // settled or still live — which is what the samples see. The finer
+  // idle/tapping/answered/error phases stay on data-phase and on .output.
+  const pastedRun = pasted.trim().length > 0;
   const domState =
     reading.phase === "error"
       ? "error"
@@ -261,7 +263,9 @@ export default function TapBpmCalculator({
         ? "idle"
         : reading.phase === "answered" && !pasteFlash
           ? "success"
-          : "working";
+          : reading.phase === "tapping" && pastedRun
+            ? "success"
+            : "working";
 
   return (
     <section
