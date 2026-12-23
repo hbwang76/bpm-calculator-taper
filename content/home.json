@@ -1,6 +1,6 @@
 {
-  "title": "Tap BPM Calculator – Free Online Tap Tempo Counter",
-  "description": "Tap any key in rhythm and get the BPM in seconds: a live readout from the second tap, then a stable figure with a 95% confidence interval. Free, in your browser, no sign-up.",
+  "title": "BPM Calculator Taper – Free Online Tap Tempo Counter",
+  "description": "Tap any key in rhythm and get the BPM of any sound: a song, a live recording, a metronome or your pulse. Free, no sign-up, runs in your browser.",
   "h1": "BPM Calculator Taper — tap out any tempo",
   "heroText": "Tap any key in rhythm and this bpm counter shows the tempo in seconds — a live readout from your second tap, then a stable beats-per-minute figure with the tap count and a 95% confidence interval once your taps settle. It runs entirely in your browser, nothing is uploaded, and everything on the site is free with no sign-up.",
   "ctas": [
@@ -49,27 +49,62 @@
       ]
     },
     {
-      "id": "who-taps",
-      "title": "Who taps, and for what",
-      "body": "The same tapping motion answers different jobs. Here is what each kind of visitor uses it for.",
+      "id": "use-cases",
+      "title": "What you can measure",
+      "body": "One tool, five jobs. Each starts from the same motion — tap in rhythm, read the number — and ends somewhere different.",
       "items": [
         {
-          "title": "Musicians and producers",
-          "body": "Set a tempo marking for a new track, match a click track to a recording, or confirm the BPM you wrote in your session notes before you commit to it."
+          "id": "song-bpm",
+          "title": "Find a song's BPM",
+          "body": "Play the track, tap along with the beat you hear, and the tempo appears. Use it when you are building a playlist that flows, or checking the tempo a track sheet claims."
         },
         {
-          "title": "DJs",
-          "body": "Work out a track's tempo before a set, so two songs can sit at the same speed when you blend them."
+          "id": "dj-set",
+          "title": "Plan a DJ set",
+          "body": "Tap each record before you cue it, so you know which ones blend without a pitch jump. A set where neighbouring tempos sit close together is much easier to mix."
         },
         {
-          "title": "Dancers and fitness",
-          "body": "Pick songs whose workout tempo matches the pace of a routine or class, from warm-up to cooldown."
+          "id": "practice",
+          "title": "Practise with a metronome",
+          "body": "Tap the pulse you hear in your own playing, then compare it with the marking on the sheet. It shows whether your habit differs from the written tempo."
         },
         {
-          "title": "Heart rate and resting pulse",
-          "body": "Tap along with the pulse at your wrist or neck to read beats per minute as a heart rate or resting pulse. It is a measurement aid, not a medical device."
+          "id": "resting-pulse",
+          "title": "Take your resting pulse",
+          "body": "Tap in rhythm with your heartbeat for a heart rate reading in BPM. It is a quick self-check, not a medical measurement."
+        },
+        {
+          "id": "workout",
+          "title": "Pick a workout tempo",
+          "body": "Match songs to the pace of a run or a class, from warm-up to cooldown. A fixed cadence is easier to hold when the music holds it for you."
         }
       ]
+    },
+    {
+      "id": "tempo-reference",
+      "title": "Tempo terms and the numbers behind them",
+      "body": "Sheet music speaks in Italian terms, not numbers. The table maps each classical tempo term to the range of BPM a player would use, so you can name the range you tapped into.",
+      "table": {
+        "caption": "Classical tempo terms and their BPM ranges",
+        "columns": ["Tempo term", "BPM range", "What it feels like"],
+        "lastCheckedAt": "2026-12-22",
+        "sourceUrl": "https://en.wikipedia.org/wiki/Tempo",
+        "rows": [
+          {
+            "cells": ["Larghissimo", "under 20", "Barely a pulse; more felt than counted"],
+            "sourceUrl": "https://en.wikipedia.org/wiki/Tempo"
+          },
+          { "cells": ["Grave", "20–40", "Slow and solemn"] },
+          { "cells": ["Largo", "40–60", "Broad and stately"] },
+          { "cells": ["Adagio", "60–80", "Slow, at ease"] },
+          { "cells": ["Andante", "80–100", "At a walking pace"] },
+          { "cells": ["Moderato", "100–120", "At a moderate speed"] },
+          { "cells": ["Allegro", "120–160", "Fast and bright"] },
+          { "cells": ["Vivace", "150–170", "Lively"] },
+          { "cells": ["Presto", "160–200", "Very fast"] },
+          { "cells": ["Prestissimo", "over 200", "As fast as anyone would ask"] }
+        ]
+      }
     },
     {
       "id": "why-clean",
@@ -77,9 +112,14 @@
       "body": "Most tap tempo pages make you dig for the result. As of 22 December 2026, beatsperminuteonline.com puts a Premium Pass upsell for an ad-free version right beside its tapping tool [Beats Per Minute Online](https://www.beatsperminuteonline.com/). SongBPM answers a different job — looking up a song's BPM by name in its database [SongBPM](https://songbpm.com/) — which is not what you need when the question is \"how fast is the thing I am hearing right now\". This page keeps the tool on the first screen and the reading readable: a big number, the tap count, the confidence interval and the tempo term, with nothing in between."
     },
     {
-      "id": "start",
-      "title": "Measure a BPM now",
-      "body": "The tapping tool is at the top of this page, ready the moment you press a key."
+      "id": "privacy-note",
+      "title": "What happens to your taps",
+      "body": "Every tap is timed in your browser and turned into a number on your device. Nothing you tap is sent anywhere, stored or attached to you; the privacy policy sets out the whole picture [privacy policy](/privacy/)."
+    },
+    {
+      "id": "get-started",
+      "title": "Find the BPM now",
+      "body": "The tool is on this page, waiting at the top. Play your sound, tap along, and the number appears."
     }
   ],
   "faq": [
@@ -101,7 +141,7 @@
     },
     {
       "question": "Can I measure my heart rate with it?",
-      "answer": "Yes. Find your pulse at your wrist or neck, then tap once per beat you feel. The page reads the same beats-per-minute figure as a heart rate or resting pulse. It is a convenience tool, not a medical device, and it does not diagnose anything."
+      "answer": "Yes. Find your pulse at your wrist or neck, then tap once per beat you feel. Take the reading once the confidence interval tightens — sitting still for a minute first makes a resting pulse easier to catch. It is a convenience tool, not a medical device, and it does not diagnose anything."
     },
     {
       "question": "Is it really free?",
@@ -111,7 +151,8 @@
   "schema": {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
-    "name": "Tap BPM Calculator",
+    "name": "BPM Calculator Taper",
+    "dateModified": "2026-12-22",
     "applicationCategory": "UtilitiesApplication",
     "operatingSystem": "Any (browser)",
     "offers": {

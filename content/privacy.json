@@ -17,14 +17,34 @@
       "body": "Almost nothing. The tap tempo calculation happens on your device: the timing of each tap is used to compute beats per minute and then discarded when you leave the page. No tap data, tempo results or usage records are sent anywhere or stored on a server."
     },
     {
+      "id": "history",
+      "title": "Measurement history on your device",
+      "body": "The list of readings you have taken is kept in your own browser's storage so you can look back at it, and it never leaves it. Clearing your browser storage for this site erases it completely; the site keeps no copy and cannot recover it."
+    },
+    {
+      "id": "ads",
+      "title": "Advertising",
+      "body": "The site carries advertising to pay for itself. Ad providers may set or read their own cookies in your browser while an ad loads; what they do with that data follows their own policies, set out in the cookie policy [cookie policy](/cookies/)."
+    },
+    {
       "id": "contact-form",
       "title": "The contact form",
       "body": "If you write to the owner through the contact page, the message you send (and the reply address you include) is kept so it can be answered. Say as much or as little as you like; a report about a wrong tempo result works best when it includes what you tapped and what you expected."
     },
     {
+      "id": "contact-logs",
+      "title": "Contact form records",
+      "body": "Messages sent through the contact page are kept in the site's own database so they can be answered, together with a timestamp and the page they were sent from. They are read only by the owner, are never published, and are deleted when you ask."
+    },
+    {
       "id": "no-accounts",
       "title": "No accounts, no tracking profiles",
       "body": "The site has no sign-up, so it holds no account database and never asks for an email to use the tool. It does not build advertising profiles and does not sell data, because it has none to sell."
+    },
+    {
+      "id": "your-rights",
+      "title": "Your choices and rights",
+      "body": "You can clear your tap history yourself by clearing this site's data in your browser, and you can ask at any time for a contact message of yours to be deleted — write through the contact page and say which message. There is no account to export or close, because none exists."
     },
     {
       "id": "changes",

@@ -63,7 +63,7 @@ export default function HomePage({ route, content, config }: { route: Route; con
   const path = route?.path ?? "/";
   const sections = (content.sections ?? []) as unknown as SectionShape[];
   const faq = (content.faq ?? []) as unknown as FaqShape[];
-  const closing = sections.find((s) => s.id === "start");
+  const closing = sections.find((s) => s.id === "get-started");
   const table = sections.find((s) => s.id === "tempo-reference")?.table;
   const source = table?.rows?.find((row) => row.sourceUrl)?.sourceUrl ?? table?.sourceUrl;
   const checked = table?.lastCheckedAt;
@@ -85,13 +85,6 @@ export default function HomePage({ route, content, config }: { route: Route; con
           />
           <Cards>{(s.items ?? []).map(card)}</Cards>
           <TapeFigure />
-        </Section>
-      );
-    }
-    if (s.id === "who-taps") {
-      return (
-        <Section key={s.id} id={s.id} title={s.title} lead={s.body}>
-          <Cards>{(s.items ?? []).map(card)}</Cards>
         </Section>
       );
     }
@@ -135,7 +128,8 @@ export default function HomePage({ route, content, config }: { route: Route; con
     }
     return (
       <Section key={s.id} id={s.id} title={s.title}>
-        <p>{inline(s.body ?? "")}</p>
+        {s.body ? <p>{inline(s.body)}</p> : null}
+        {s.items?.length ? <Cards>{s.items.map(card)}</Cards> : null}
       </Section>
     );
   };

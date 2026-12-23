@@ -30,7 +30,7 @@
       "body": "Messages are read by the owner of the site personally, and each one gets a reply where the question needs one. There is no ticket system and no support queue — just one person who runs the tool and reads what visitors send."
     },
     {
-      "id": "cannot-help",
+      "id": "what-we-cannot-help-with",
       "title": "What the site cannot help with",
       "body": "The site has no song database, so it cannot tell you the BPM of a song by name. It is not a medical device, so questions about heart conditions belong with a doctor. And there is nothing to pay anywhere on the site, so there are no billing or subscription questions to answer [pricing](/pricing/)."
     }

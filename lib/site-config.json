@@ -1,5 +1,5 @@
 {
-  "title": "Tap BPM Calculator – Free Online Tap Tempo Counter",
+  "title": "BPM Calculator Taper – Free Online Tap Tempo Counter",
   "description": "Tap any key in rhythm with a song or your pulse and get a BPM with a 95% confidence range and tempo term in seconds. Free, no sign-up, runs in your browser.",
   "brandName": "BPM Calculator Taper",
   "domain": "bpm-calculator-taper.shipsite-preview.dev",
@@ -9,8 +9,8 @@
     {
       "path": "/",
       "contentKey": "home",
-      "title": "Tap BPM Calculator – Free Online Tap Tempo Counter",
-      "description": "Tap any key in rhythm and get the BPM in seconds: a live readout from the second tap, then a stable figure with a 95% confidence interval. Free, in your browser, no sign-up.",
+      "title": "BPM Calculator Taper – Free Online Tap Tempo Counter",
+      "description": "Tap any key in rhythm and get the BPM of any sound: a song, a live recording, a metronome or your pulse. Free, no sign-up, runs in your browser.",
       "index": true,
       "canonical": "/",
       "navLabel": "Tap BPM",
@@ -319,9 +319,11 @@
     "iconLanguage": "",
     "sectionSequence": [
       "how-it-works",
-      "who-taps",
+      "use-cases",
+      "tempo-reference",
       "why-clean",
-      "start"
+      "privacy-note",
+      "get-started"
     ],
     "density": "comfortable",
     "motion": "subtle",
@@ -386,7 +388,7 @@
         {
           "type": "hero",
           "variant": "one-compact-line",
-          "source": "start",
+          "source": "get-started",
           "emphasis": "lead"
         },
         {
@@ -403,17 +405,25 @@
         {
           "type": "cards",
           "variant": "bench-cards",
-          "source": "who-taps",
+          "source": "use-cases",
           "collapse": "stack"
+        },
+        {
+          "type": "prose",
+          "source": "tempo-reference"
         },
         {
           "type": "prose",
           "source": "why-clean"
         },
         {
+          "type": "prose",
+          "source": "privacy-note"
+        },
+        {
           "type": "actions",
           "variant": "closing-band",
-          "source": "start",
+          "source": "get-started",
           "motion": "none"
         },
         {
@@ -663,7 +673,7 @@
           {
             "type": "hero",
             "variant": "one-compact-line",
-            "source": "start",
+            "source": "get-started",
             "emphasis": "lead"
           },
           {
@@ -680,17 +690,25 @@
           {
             "type": "cards",
             "variant": "bench-cards",
-            "source": "who-taps",
+            "source": "use-cases",
             "collapse": "stack"
+          },
+          {
+            "type": "prose",
+            "source": "tempo-reference"
           },
           {
             "type": "prose",
             "source": "why-clean"
           },
           {
+            "type": "prose",
+            "source": "privacy-note"
+          },
+          {
             "type": "actions",
             "variant": "closing-band",
-            "source": "start",
+            "source": "get-started",
             "motion": "none"
           },
           {

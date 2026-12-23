@@ -17,8 +17,10 @@
 //   /api/pay/portal answer 503 payments_not_connected and no page renders a
 //   buy control. The Stripe paths run only when a real key exists on the
 //   Worker; /api/pay/plan always reports the pricing contract's tiers.
-// - /api/_site/events accepts the measurement kit's POST and retains nothing
-//   (aggregate mode: no identifiers stored).
+// - /api/_site/events accepts the measurement kit's POST (visit, task_start,
+//   task_complete, export, ...) and stores each event in D1, table
+//   shipsite_events (id "evt_" + 16 hex chars). No identifiers beyond the
+//   session id the kit already sends; rate-limited 120/hour per visitor.
 // - Rate limits are in-Worker per isolate (approximate), per the contract.
 //   Contact: 5/hour per visitor; QA's x-shipsite-qa-visit header names the
 //   visit and gets its own bucket when present.
@@ -533,6 +535,29 @@ async function handleContact(request, env, path) {
   return json({ ok: true });
 }
 
+// -- events -----------------------------------------------------------------
+async function handleEvents(request, env, path) {
+  if (path !== "/api/_site/events") return null;
+  if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
+  if (!env.DB) return json({ error: "database_not_configured" }, 503);
+  const body = await request.json().catch(() => null);
+  const name = String(body?.name ?? "").trim().slice(0, 64);
+  const pagePath = String(body?.path ?? "/").slice(0, 200);
+  if (!name) return json({ error: "missing_fields" }, 400);
+  const propsJson = body?.props == null ? null : JSON.stringify(body.props).slice(0, 4000);
+  const sid = body?.sid == null ? null : String(body.sid).slice(0, 64);
+  // Rate limit per visitor: QA's x-shipsite-qa-visit header names the visit
+  // when present and gets its own bucket; otherwise the hashed address.
+  const qaVisit = request.headers.get("x-shipsite-qa-visit");
+  const visitorKey = qaVisit ? `qa:${qaVisit}` : `ip:${await sha256Hex(`${clientIp(request)}::events`)}`;
+  if (!rateLimit(visitorKey, 120, HOUR)) return json({ error: "rate_limited" }, 429);
+  const id = `evt_${tokenFor().slice(0, 16)}`;
+  await env.DB.prepare(
+    "INSERT INTO shipsite_events (id, name, path, props, sid, created_at) VALUES (?1, ?2, ?3, ?4, ?5, ?6)"
+  ).bind(id, name, pagePath, propsJson, sid, new Date().toISOString()).run();
+  return new Response(null, { status: 204 });
+}
+
 // -- dispatch ---------------------------------------------------------------
 export async function handleApi(request, env, _ctx) {
   let url;
@@ -548,8 +573,7 @@ export async function handleApi(request, env, _ctx) {
   let response;
   try {
     if (path === "/api/_site/events") {
-      // Aggregate mode: accept the kit's POST and retain nothing.
-      response = request.method === "POST" ? new Response(null, { status: 204 }) : json({ error: "method_not_allowed" }, 405);
+      response = (await handleEvents(request, env, path)) ?? json({ error: "not_found" }, 404);
     } else if (path === "/api/_site/contact") {
       response = (await handleContact(request, env, path)) ?? json({ error: "not_found" }, 404);
     } else if (path.startsWith("/api/auth/")) {
