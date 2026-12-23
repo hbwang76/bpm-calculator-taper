@@ -754,7 +754,7 @@
       ],
       "output": {
         "label": "BPM readout",
-        "description": "A single element marked data-tool-output holding every result string, with visible text in all four states: idle shows the em dash placeholder \"—\" and the prompt \"Tap the pad or press any key\"; tappin"
+        "description": "A single element marked data-tool-output holding every result string, with visible text in all four states: idle shows only the prompt \"Tap the pad or press any key\" (the number and unit wait for a value); tappin"
       },
       "acceptance": [
         {

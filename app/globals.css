@@ -496,10 +496,12 @@ details.ss-tool-more textarea {
 }
 
 /* Tool state machine — the four phases of the output. The readout's figures
-   key on data-phase: idle keeps the em dash and the prompt, tapping shows the
-   live figure, answered the stable one, error the dash while the alert sits
-   by the paste box. */
-.ss-tool[data-phase="idle"] .stable {
+   key on data-phase: idle keeps only the prompt, the number and its unit wait
+   for a value; tapping shows the live figure, answered the stable one, error
+   the dash while the alert sits by the paste box. */
+.ss-tool[data-phase="idle"] .stable,
+.ss-tool[data-phase="idle"] .live,
+.ss-tool[data-phase="idle"] .unit {
   display: none;
 }
 .ss-tool[data-phase="tapping"] .prompt,

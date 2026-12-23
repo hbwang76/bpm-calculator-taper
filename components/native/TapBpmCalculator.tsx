@@ -249,8 +249,9 @@ export default function TapBpmCalculator({
         <div className="result-col">
           <div className="output" data-tool-output data-state={reading.phase}>
             {/* The result wrapper: the four readout figures QA's
-                data-tool-output-result check reads. In idle it still shows the
-                visible prompt placeholder, never a blank area. */}
+                data-tool-output-result check reads. In idle it shows only the
+                prompt — the empty number and unit wait until there is a value,
+                so the readout never renders as a broken-looking "— bpm". */}
             <div className="readout" data-tool-output-result>
               <span className="prompt">{t.toolPrompt}</span>
               <span className="live">{reading.live ?? t.toolLiveDash}</span>
