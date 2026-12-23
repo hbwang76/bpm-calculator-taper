@@ -910,6 +910,7 @@
   ],
   "ogImage": null,
   "attribution": false,
+  "contactEmail": "hello@bpmcalculatortaper.com",
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
@@ -919,7 +920,11 @@
     ]
   },
   "analyticsTags": {
-    "ga4": "G-SDWL5KSJ6D"
+    "ga4": "G-SDWL5KSJ6D",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "bpmcalculatortaper.com"
+    }
   },
   "googleSiteVerification": "RdNr5EspJJSH6UUYEAEtiguWJBfvWNI1MJtMiM_FN7I"
 }
