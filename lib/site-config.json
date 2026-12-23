@@ -251,12 +251,27 @@
       "navLabel": "Heart Rate",
       "lastModified": "2026-12-23",
       "canonical": "/heart-rate-tap/"
+    },
+    {
+      "path": "/how-to-find-bpm-of-a-song/",
+      "contentKey": "how-to-find-bpm-of-a-song",
+      "role": "guide",
+      "title": "How to Find the BPM of a Song (Tap or Count)",
+      "description": "Two verified ways to find the BPM of a song: tap along with the beat in the browser tool, or count beats for 15 seconds and multiply by 4 — with a worked example.",
+      "index": true,
+      "navLabel": "Find a Song's BPM",
+      "lastModified": "2026-12-23",
+      "canonical": "/how-to-find-bpm-of-a-song/"
     }
   ],
   "nav": [
     {
       "label": "Tap BPM",
       "href": "/"
+    },
+    {
+      "label": "Find a Song's BPM",
+      "href": "/how-to-find-bpm-of-a-song/"
     },
     {
       "label": "Heart Rate",
@@ -281,6 +296,10 @@
         {
           "label": "Heart Rate",
           "href": "/heart-rate-tap/"
+        },
+        {
+          "label": "Find a Song's BPM",
+          "href": "/how-to-find-bpm-of-a-song/"
         },
         {
           "label": "Pricing",

@@ -133,7 +133,7 @@
     },
     {
       "question": "Why do I get a different BPM each time I try?",
-      "answer": "Usually you are counting a different pulse. Tapping every other beat reads half the true BPM, and tapping twice per beat reads double. Both readings are internally consistent — divide or multiply by two to check whether one matches the tempo term you expect."
+      "answer": "Usually you are counting a different pulse. Tapping every other beat reads half the true BPM, and tapping twice per beat reads double. Both readings are internally consistent — divide or multiply by two to check whether one matches the tempo term you expect. The guide [how to find the BPM of a song](/how-to-find-bpm-of-a-song/) walks through both corrections with a worked example."
     },
     {
       "question": "Does it work for music without a steady beat?",

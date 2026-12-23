@@ -1,0 +1,98 @@
+{
+  "title": "How to Find the BPM of a Song (Tap or Count)",
+  "description": "Two verified ways to find the BPM of a song: tap along with the beat in the browser tool, or count beats for 15 seconds and multiply by 4 — with a worked example.",
+  "h1": "How to Find the BPM of a Song",
+  "heroText": "There are two reliable ways to find a song's tempo: tap along with the beat, or count the beats you hear for a fixed number of seconds and multiply up to a full minute. Done right, both land on the same number — so if you worry about counting wrong, there is [a fix waiting below](#half-beat-fix). The tap tool is embedded on this page, so you can start as soon as you have the song playing.",
+  "ctas": [
+    {
+      "label": "Use the free tap tool",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "two-ways",
+      "title": "Two ways to find the BPM of a song",
+      "body": "Both methods measure the same thing — how many beats pass in a minute — and they differ only in how they gather the beats.\n\n**Method 1: tap along with the beat.** You press a key or the screen once per beat while the song plays, and the tool converts the rhythm of your presses into a BPM reading. This is the recommended method, because the tool does the arithmetic for you, shows you how steady your tapping was, and lets you verify the result by ear.\n\n**Method 2: count the beats for 15 seconds.** You listen, count every beat you hear for exactly 15 seconds, then multiply the count by 4. No tool needed beyond a timer — just arithmetic.\n\nNeither method is guessing. Both produce the same number when done carefully, and later sections show the [worked arithmetic](#worked-example), the steadier 30-second variant, and how to correct the one mistake people actually make: landing on every other beat, or twice per beat."
+    },
+    {
+      "id": "method-1-tap",
+      "title": "Method 1: tap the beat (recommended)",
+      "body": "The tap tool is embedded below this section. Play the song, listen for the pulse you would nod your head to, and tap one press per beat — a key, the screen, or the big tap area all work. Keep tapping steadily for roughly ten to fifteen beats.\n\nThe results render below the tool as you tap. The readout gives you four things:\n\n- **The BPM reading** — the tempo your taps point at.\n- **The tap count** — how many presses make up the sample, so you know how much evidence sits behind the number.\n- **A 95% confidence interval** — the range your taps actually support, instead of a false decimal precision.\n- **The matching tempo term** — the traditional speed word (Allegro, Moderato and friends) for the reading.\n\nIf the interval is wide, your tapping was uneven or the beat drifted — keep tapping and it narrows. If the reading is clearly at half or double the speed you hear, skip down to the [half-beat fix](#half-beat-fix) below; that is the one trap this method has. When the number looks right, confirm it against the song using the verification playback, which plays a beat at the measured tempo for you to compare by ear. If you would rather work in the full-page tool, it lives on the [homepage](/)."
+    },
+    {
+      "id": "method-2-count",
+      "title": "Method 2: count beats for 15 seconds and multiply by 4",
+      "body": "Start the song and a timer at the same moment. Count every beat you hear — out loud or on your fingers — and stop exactly when the timer reaches 15 seconds. Whatever number you land on, multiply it by 4.\n\nThe multiplication works because 15 seconds is a quarter of a minute, and a quarter scales straight to a whole minute: beats in 15 seconds × 4 = beats in 60 seconds. Nothing about the song changes during the scaling — you are just projecting a measured quarter-minute onto the full minute the BPM unit asks for.\n\nThe 15-second window is the practical sweet spot: long enough that a beat or two of miscounting matters little, short enough that you can hold the count without losing the beat. If 15 seconds feels too twitchy for the song you are measuring, the [next section](#longer-count) has the steadier variant."
+    },
+    {
+      "id": "worked-example",
+      "title": "Worked example: 31 beats counted, 124 BPM",
+      "body": "Here is the full method from input to checked output, so you can verify the arithmetic against your own count.\n\n**Input:** you count 31 beats in exactly 15 seconds of the song.\n\n**The multiplication, shown explicitly:**\n\n31 beats × 4 = 124 BPM\n\n**Why 4:** 15 seconds fits into one minute four times, so four quarter-minutes of 31 beats each make up the minute: 31 + 31 + 31 + 31 = 124 beats per minute.\n\n**The check:** run the count a second time on a different 15-second stretch of the song. If you land on 30 or 32 beats, that is 120 or 128 BPM — close enough to confirm the reading, since a beat lost or gained at the edges of the window moves the result by 4. If the second run lands wildly far away, one of the two runs lost the beat somewhere; run it once more and trust the runs that agree.\n\nA reading of 124 BPM is not an isolated number, by the way — the [tempo-range table](#tempo-ranges) further down shows where it sits."
+    },
+    {
+      "id": "longer-count",
+      "title": "The steadier variant: count 30 seconds and multiply by 2",
+      "body": "If the song's beat is hard to follow, or your counts keep coming out a beat or two apart, double the window: count the beats for a full 30 seconds and multiply the count by 2. The scaling logic is identical to the 15-second method — 30 seconds is half a minute, so beats × 2 = beats per minute.\n\nWhat you gain is averaging. Over 30 seconds, a beat you missed or accidentally doubled early in the count is diluted by the many beats you counted correctly after it, so the result wobbles less between runs. The trade-off is attention: holding a count for 30 seconds is where most miscounts are born, so use the longer window when the tempo is steady and you can keep the count comfortably — for twitchy tempos, the tap method is easier, because the tool counts for you."
+    },
+    {
+      "id": "half-beat-fix",
+      "title": "The half-beat fix: ×2 or ÷2 a reading that is off by exactly two",
+      "body": "One mistake accounts for nearly every clearly wrong reading: tapping or counting at the wrong subdivision of the beat.\n\nIf you tapped or counted **every other beat** — the pulse you felt was actually every second beat — your reading comes out at **half** the true tempo. Multiply it by 2. If you tapped or counted **twice per beat** — following the subdivisions instead of the main pulse — your reading comes out at **double** the true tempo. Divide it by 2.\n\nSo the fix is simple: when a reading is clearly off by a factor of two, ×2 or ÷2 it and the result snaps to the real tempo. How do you know it is off by two? The tell is that the corrected number feels right — 62 BPM feels implausibly slow for the song you are hearing, and ×2 gives 124, which matches the pulse you nod to. [The homepage tool](/)'s half-speed/double-speed note covers the same trap from the tapping side, and the verification playback settles it by ear: play the beat at the corrected tempo against the song, and you will hear immediately which subdivision is the real one."
+    },
+    {
+      "id": "tempo-ranges",
+      "title": "Common tempo ranges at a glance",
+      "body": "A BPM reading means more when you can place it. The traditional tempo markings map speed words to BPM ranges, and they are also what the tool prints next to your reading. Use this table to sanity-check a result: 124 BPM, for instance, reads as a typical uptempo pop/dance tempo inside the Allegro range — not an isolated figure.",
+      "items": [
+        {
+          "title": "Largo — 40–60 BPM",
+          "body": "Very slow and broad. Ballads at their slowest, and ambient passages."
+        },
+        {
+          "title": "Adagio — 60–80 BPM",
+          "body": "Slow. A comfortable walking-pace pulse; many downtempo ballads sit here."
+        },
+        {
+          "title": "Andante — 80–108 BPM",
+          "body": "At a walking pace. Mid-tempo pop, laid-back hip-hop and easy listening."
+        },
+        {
+          "title": "Moderato — 108–120 BPM",
+          "body": "Moderate. Mainstream pop and rock with a steady, unhurried drive."
+        },
+        {
+          "title": "Allegro — 120–156 BPM",
+          "body": "Fast. The heart of dance music and uptempo pop — house clusters around 120–128, and 124 lands right in the middle of this range."
+        },
+        {
+          "title": "Presto — 156 BPM and up",
+          "body": "Very fast. Drum and bass, punk, hard dance, and the quickest corners of electronic music."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "How do I find the BPM of a song without a database?",
+      "answer": "Measure it yourself from the sound. Tap one press per beat in the tool embedded above, or count beats for 15 seconds and multiply by 4. Both work on any recording — including live versions, demos and unlisted tracks that no song database has an entry for."
+    },
+    {
+      "question": "What BPM is this song, if the tempo drifts or speeds up?",
+      "answer": "A live recording or a song with rubato does not hold one tempo, so no single number will fit it perfectly. Tap through the section that matters to you and read the confidence interval: a wide interval is the honest answer that the tempo moves. For practice or matching, measure the section you will actually play or mix."
+    },
+    {
+      "question": "Is tapping or counting more accurate for finding tempo?",
+      "answer": "Tapping, when you give it enough beats. Each tap is a separate measurement the tool averages, the readout shows the sample size and the 95% confidence interval so you can see how solid the number is, and verification playback lets you confirm by ear. Counting is fully accurate too — but a single miscount in a 15-second window moves the result by 4 BPM, and you only find that out by running the count again."
+    },
+    {
+      "question": "Why do two runs give slightly different BPM numbers?",
+      "answer": "Because your taps and counts are human. A tap landing slightly late, or a beat counted at the very edge of the timing window, shifts the result a little — which is exactly why the readout shows a range rather than a false decimal. Run a second pass, and if the runs agree within a couple of BPM, the tempo is solid. If they differ by exactly a factor of two, use the half-beat fix above."
+    },
+    {
+      "question": "Can I find the tempo of something that is not a song?",
+      "answer": "Yes. The method only cares about a steady pulse, so it works the same on a metronome, a drum loop, a live crowd clap or your own pulse — the [heart-rate page](/heart-rate-tap/) covers that last case specifically."
+    }
+  ]
+}
