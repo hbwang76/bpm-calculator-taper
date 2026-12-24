@@ -88,6 +88,17 @@ const primary = {
   // Copy BPM: the free one-click copy of the reading (the export's carrier).
   toolCopyBpm: "Copy BPM",
   toolCopied: "Copied",
+  // Metronome playback: the browser plays the reading as a click track (Web
+  // Audio, no audio files) while the pad pulses on every beat. The status
+  // line composes "Playing at 120 bpm · beat 3" from these pieces.
+  toolPlay: "Play click with taps",
+  toolPause: "Pause",
+  toolPlayState: "Playing at",
+  toolPausedState: "Paused at",
+  toolBeat: "beat",
+  toolPlayAria: "Play the current tempo as a metronome",
+  toolPlayUnavailable:
+    "Playback isn't available in this browser — the reading and Copy BPM still work.",
   // Footer note is config.footerNote (approved copy), not a string.
 } satisfies Record<string, string>;
 

@@ -7,6 +7,7 @@
 // The paste box behind "More options" takes whole-number intervals in
 // milliseconds instead. Nothing ever leaves the browser.
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { track } from "@/lib/shipsite-events";
 import type { UiStrings } from "@/lib/ui-strings";
 
 /** The four phases of the output. The kit's state vocabulary
@@ -131,6 +132,45 @@ function legacyCopy(text: string): boolean {
   return done;
 }
 
+/** Playback states: off (no run yet), playing, paused — a paused run keeps
+ * its beat count and resumes where it stopped, it never restarts. */
+type PlayState = "off" | "playing" | "paused";
+
+/** One click of the metronome: a short synthesised blip (Web Audio
+ * oscillators, no audio asset files) with a fast decay envelope; the first
+ * beat of every group of four sits higher and louder. Scheduled on the audio
+ * clock so the tempo never drifts. */
+function scheduleClick(ctx: AudioContext, time: number, accent: boolean) {
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  osc.type = "square";
+  osc.frequency.setValueAtTime(accent ? 1568 : 1046, time);
+  gain.gain.setValueAtTime(0.0001, time);
+  gain.gain.exponentialRampToValueAtTime(accent ? 0.4 : 0.28, time + 0.002);
+  gain.gain.exponentialRampToValueAtTime(0.0001, time + 0.05);
+  osc.connect(gain);
+  gain.connect(ctx.destination);
+  osc.start(time);
+  osc.stop(time + 0.07);
+}
+
+function PlayGlyph() {
+  return (
+    <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" focusable="false">
+      <path d="M3.2 1.6 12 7 3.2 12.4Z" fill="currentColor" />
+    </svg>
+  );
+}
+
+function PauseGlyph() {
+  return (
+    <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" focusable="false">
+      <rect x="2.6" y="2" width="3.4" height="10" fill="currentColor" />
+      <rect x="8" y="2" width="3.4" height="10" fill="currentColor" />
+    </svg>
+  );
+}
+
 export default function TapBpmCalculator({
   strings: t,
 }: {
@@ -143,6 +183,22 @@ export default function TapBpmCalculator({
   const tickSeq = useRef(0);
   const padRef = useRef<HTMLButtonElement | null>(null);
 
+  // Metronome playback: the click track is scheduled on the Web Audio clock,
+  // the pad flash and the beat count fire from that same clock (a rAF loop
+  // drains a queue of beat times), so sound and animation never drift apart.
+  const [playState, setPlayState] = useState<PlayState>("off");
+  const [beatCount, setBeatCount] = useState(0);
+  const [playNote, setPlayNote] = useState<string | null>(null);
+  const audioCtxRef = useRef<AudioContext | null>(null);
+  const schedulerIdRef = useRef<number | null>(null);
+  const rafIdRef = useRef<number | null>(null);
+  const nextBeatRef = useRef(0);
+  const beatIndexRef = useRef(0);
+  const playingRef = useRef(false);
+  const playStateRef = useRef<PlayState>("off");
+  const bpmRef = useRef(120);
+  const visualQueueRef = useRef<{ at: number; index: number }[]>([]);
+
   const tap = useCallback(() => {
     tickSeq.current += 1;
     const tick = tickSeq.current;
@@ -150,13 +206,140 @@ export default function TapBpmCalculator({
     setTicks((prev) => [...prev.slice(-39), tick]);
   }, []);
 
+  /** One scheduled beat, made visible: the pad flashes once in the signature
+   * orange and the beat count advances (fired from the audio clock, never a
+   * timer of its own). */
+  const fireBeatVisual = useCallback((index: number) => {
+    setBeatCount(index + 1);
+    tickSeq.current += 1;
+    setTicks((prev) => [...prev.slice(-39), tickSeq.current]);
+    const pad = padRef.current;
+    if (pad) {
+      pad.classList.remove("beat");
+      void pad.offsetWidth;
+      pad.classList.add("beat");
+    }
+  }, []);
+
+  /** The scheduler: every 40 ms it queues any beat falling within a 120 ms
+   * lookahead, on the audio clock. */
+  const schedulerTick = useCallback(() => {
+    const ctx = audioCtxRef.current;
+    if (!ctx || !playingRef.current) return;
+    const interval = 60 / bpmRef.current;
+    while (nextBeatRef.current < ctx.currentTime + 0.12) {
+      const at = Math.max(nextBeatRef.current, ctx.currentTime + 0.01);
+      const index = beatIndexRef.current;
+      scheduleClick(ctx, at, index % 4 === 0);
+      visualQueueRef.current.push({ at, index });
+      beatIndexRef.current = index + 1;
+      nextBeatRef.current = at + interval;
+    }
+  }, []);
+
+  const visualLoop = useCallback(() => {
+    const ctx = audioCtxRef.current;
+    if (!ctx || !playingRef.current) return;
+    const now = ctx.currentTime;
+    const queue = visualQueueRef.current;
+    while (queue.length > 0 && queue[0].at <= now) {
+      fireBeatVisual(queue.shift()!.index);
+    }
+    rafIdRef.current = window.requestAnimationFrame(visualLoop);
+  }, [fireBeatVisual]);
+
+  const stopScheduler = useCallback(() => {
+    playingRef.current = false;
+    if (schedulerIdRef.current !== null) {
+      window.clearInterval(schedulerIdRef.current);
+      schedulerIdRef.current = null;
+    }
+    if (rafIdRef.current !== null) {
+      window.cancelAnimationFrame(rafIdRef.current);
+      rafIdRef.current = null;
+    }
+    visualQueueRef.current = [];
+  }, []);
+
+  /** Play, pause, resume — one control, three states (P9). A fresh run
+   * starts at beat 1; a resumed run continues its held beat count. */
+  const togglePlay = useCallback(() => {
+    if (playStateRef.current === "playing") {
+      stopScheduler();
+      const held = audioCtxRef.current;
+      if (held && held.state === "running") void held.suspend().catch(() => undefined);
+      setPlayState("paused");
+      return;
+    }
+    const Ctor =
+      window.AudioContext ??
+      (window as unknown as { webkitAudioContext?: typeof AudioContext })
+        .webkitAudioContext;
+    if (!Ctor) {
+      setPlayNote(t.toolPlayUnavailable);
+      return;
+    }
+    let ctx = audioCtxRef.current;
+    if (!ctx || ctx.state === "closed") {
+      try {
+        ctx = new Ctor();
+        audioCtxRef.current = ctx;
+      } catch {
+        setPlayNote(t.toolPlayUnavailable);
+        return;
+      }
+    }
+    void ctx.resume().catch(() => undefined);
+    const resuming = playStateRef.current === "paused";
+    playingRef.current = true;
+    playStateRef.current = "playing";
+    setPlayNote(null);
+    if (resuming) {
+      nextBeatRef.current = ctx.currentTime + 0.06;
+    } else {
+      beatIndexRef.current = 0;
+      setBeatCount(0);
+      nextBeatRef.current = ctx.currentTime + 0.08;
+    }
+    visualQueueRef.current = [];
+    setPlayState("playing");
+    track("verify_play", { bpm: bpmRef.current });
+    if (schedulerIdRef.current === null) {
+      schedulerIdRef.current = window.setInterval(schedulerTick, 40);
+    }
+    if (rafIdRef.current === null) {
+      rafIdRef.current = window.requestAnimationFrame(visualLoop);
+    }
+  }, [schedulerTick, visualLoop, stopScheduler, t.toolPlayUnavailable]);
+
+  /** A full stop: Reset (or losing the reading) ends the run, holds nothing. */
+  const stopPlayback = useCallback(() => {
+    stopScheduler();
+    playStateRef.current = "off";
+    setPlayState("off");
+    setBeatCount(0);
+    const ctx = audioCtxRef.current;
+    if (ctx && ctx.state === "running") void ctx.suspend().catch(() => undefined);
+  }, [stopScheduler]);
+
+  useEffect(
+    () => () => {
+      if (schedulerIdRef.current !== null) window.clearInterval(schedulerIdRef.current);
+      if (rafIdRef.current !== null) window.cancelAnimationFrame(rafIdRef.current);
+      playingRef.current = false;
+      void audioCtxRef.current?.close().catch(() => undefined);
+    },
+    [],
+  );
+
   const reset = useCallback(() => {
+    stopPlayback();
     setTimestamps([]);
     setPasted("");
     setTicks([]);
     tickSeq.current = 0;
     setCopied(false);
-  }, []);
+  }, [stopPlayback]);
 
   const moreRef = useRef<HTMLDetailsElement | null>(null);
 
@@ -202,6 +385,32 @@ export default function TapBpmCalculator({
     const diffs = timestamps.slice(1).map((ts, i) => ts - timestamps[i]);
     return readingFrom(timestamps.length, diffs, t);
   }, [pasted, parsed, timestamps, t]);
+
+  // The click track follows the reading: the stable reading first, else the
+  // live one; a value outside any musical tempo keeps the 120 default.
+  const bpm = useMemo(() => {
+    const raw = Number(reading.stable ?? reading.live);
+    return Number.isFinite(raw) && raw >= 20 && raw <= 400 ? raw : 120;
+  }, [reading.stable, reading.live]);
+  const bpmDisplay = reading.stable ?? reading.live ?? "120";
+  const playing = playState === "playing";
+  const playVisible = reading.phase === "tapping" || reading.phase === "answered";
+  useEffect(() => {
+    playStateRef.current = playState;
+  }, [playState]);
+  useEffect(() => {
+    bpmRef.current = bpm;
+    const ctx = audioCtxRef.current;
+    if (ctx && playingRef.current) {
+      // Tempo changed mid-run: resync the schedule from the clock's now.
+      nextBeatRef.current = ctx.currentTime + 0.05;
+    }
+  }, [bpm]);
+  useEffect(() => {
+    if ((reading.phase === "idle" || reading.phase === "error") && playingRef.current) {
+      stopPlayback();
+    }
+  }, [reading.phase, stopPlayback]);
 
   // One-click copy of the reading (the export's carrier): writes "124.3 BPM"
   // and confirms it landed with a visible note by the button.
@@ -329,10 +538,39 @@ export default function TapBpmCalculator({
               {(pasted.trim().length > 0
                 ? parsed.values.slice(-40).map((_, i) => i)
                 : ticks
-              ).map((tick) => (
-                <span key={tick} className="tick" />
+              ).map((tick, i, all) => (
+                <span
+                  key={tick}
+                  className={
+                    playing && i === all.length - 1 ? "tick beat pulse" : "tick"
+                  }
+                />
               ))}
             </div>
+            {playVisible ? (
+              <div className="playrow">
+                <button
+                  type="button"
+                  className="ss-secondary play-toggle"
+                  data-play={playState}
+                  onClick={togglePlay}
+              >
+                {playing ? <PauseGlyph /> : <PlayGlyph />}
+                {playing ? t.toolPause : t.toolPlay}
+              </button>
+              <p
+                className="play-status"
+                data-play={playState}
+                aria-live="polite"
+                data-play-status={playNote ? "error" : playState}
+              >
+                {playNote ??
+                  (playState === "off"
+                    ? ""
+                    : `${playing ? t.toolPlayState : t.toolPausedState} ${bpmDisplay} ${t.toolUnit} · ${t.toolBeat} ${beatCount}`)}
+                </p>
+              </div>
+            ) : null}
           </div>
           {reading.phase !== "idle" ? (
             <div className="btnrow">
