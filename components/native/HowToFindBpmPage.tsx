@@ -1,7 +1,9 @@
 // /how-to-find-bpm-of-a-song/ — the reserved P1 guide (SEO contract, target
-// keyword "find bpm of a song"): two verified ways to find a song's tempo,
-// with the tap tool embedded right after the tapping method so the reader
-// can test on the spot, the worked multiplication shown explicitly, and the
+// keyword "find bpm of a song"): two verified ways to find a song's tempo.
+// The guide teaches; the tool itself lives in one place, on the homepage,
+// and the copy hands the reader there at the moment the tapping method is
+// explained (post-launch finding: a guide page must not embed the whole
+// working tool). Also carries the worked multiplication shown explicitly and the
 // half-beat fix for the one misread people actually make. The words render
 // content/how-to-find-bpm-of-a-song.json exactly as written; the in-copy
 // links (the homepage tool, the heart-rate page, in-page anchors) are
@@ -13,7 +15,6 @@ import type { ReactNode } from "react";
 
 import { Cards, Faq, Section, inline } from "../Layout";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
-import TapBpmCalculator from "./TapBpmCalculator";
 import type { PageContent } from "../../lib/content";
 import type { Route, SiteConfig } from "../../lib/site-config";
 import { uiStringsFor } from "../../lib/ui-strings";
@@ -74,12 +75,9 @@ export default function HowToFindBpmPage({ content, config, route }: Props) {
   const sections = (content.sections ?? []) as unknown as SectionShape[];
   const faq = (content.faq ?? []) as unknown as FaqShape[];
   const ctas = (content.ctas ?? []) as unknown as CtaShape[];
-  // The tool sits right after the tapping method: the copy pins it there
-  // ("The tap tool is embedded below this section"), so the reader taps the
-  // moment that method is explained, then reads on to counting and the fix.
-  const toolAt = sections.findIndex((s) => s.id === "method-1-tap");
-  const beforeTool = toolAt === -1 ? sections : sections.slice(0, toolAt + 1);
-  const afterTool = toolAt === -1 ? [] : sections.slice(toolAt + 1);
+  // The guide only teaches: the copy hands the reader to the tool's own
+  // page (the homepage) at the moment the tapping method is explained, so
+  // the tool lives in one place. No embedded instrument on this page.
 
   const sectionNode = (s: SectionShape) => (
     <Section key={s.id} id={s.id} title={s.title}>
@@ -118,11 +116,7 @@ export default function HowToFindBpmPage({ content, config, route }: Props) {
             </div>
           ) : null}
         </section>
-        {beforeTool.map(sectionNode)}
-        <Section id="tool" band>
-          <TapBpmCalculator strings={t} />
-        </Section>
-        {afterTool.map(sectionNode)}
+        {sections.map(sectionNode)}
         {faq.length ? (
           <Section id="faq" title={t.faqTitle}>
             <Faq
@@ -136,7 +130,7 @@ export default function HowToFindBpmPage({ content, config, route }: Props) {
         ) : null}
         <Section id="closing" band className="ss-closing">
           <div className="ss-closing-action">
-            <a className="ss-primary" href="#tool">
+            <a className="ss-primary" href="/">
               {t.closingTapNow}
             </a>
           </div>
