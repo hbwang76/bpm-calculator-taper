@@ -2,7 +2,7 @@
   "title": "How to Find the BPM of a Song (Tap or Count)",
   "description": "Two verified ways to find the BPM of a song: tap along with the beat in the browser tool, or count beats for 15 seconds and multiply by 4 — with a worked example.",
   "h1": "How to Find the BPM of a Song",
-  "heroText": "There are two reliable ways to find a song's tempo: tap along with the beat, or count the beats you hear for a fixed number of seconds and multiply up to a full minute. Done right, both land on the same number — so if you worry about counting wrong, there is [a fix waiting below](#half-beat-fix). The tap tool is embedded on this page, so you can start as soon as you have the song playing.",
+  "heroText": "There are two reliable ways to find a song's tempo: tap along with the beat, or count the beats you hear for a fixed number of seconds and multiply up to a full minute. Done right, both land on the same number — so if you worry about counting wrong, there is [a fix waiting below](#half-beat-fix). The tap tool lives on the [homepage](/), one click away — open it as soon as you have the song playing.",
   "ctas": [
     {
       "label": "Use the free tap tool",
@@ -19,7 +19,7 @@
     {
       "id": "method-1-tap",
       "title": "Method 1: tap the beat (recommended)",
-      "body": "The tap tool is embedded below this section. Play the song, listen for the pulse you would nod your head to, and tap one press per beat — a key, the screen, or the big tap area all work. Keep tapping steadily for roughly ten to fifteen beats.\n\nThe results render below the tool as you tap. The readout gives you four things:\n\n- **The BPM reading** — the tempo your taps point at.\n- **The tap count** — how many presses make up the sample, so you know how much evidence sits behind the number.\n- **A 95% confidence interval** — the range your taps actually support, instead of a false decimal precision.\n- **The matching tempo term** — the traditional speed word (Allegro, Moderato and friends) for the reading.\n\nIf the interval is wide, your tapping was uneven or the beat drifted — keep tapping and it narrows. If the reading is clearly at half or double the speed you hear, skip down to the [half-beat fix](#half-beat-fix) below; that is the one trap this method has. When the number looks right, confirm it against the song using the verification playback, which plays a beat at the measured tempo for you to compare by ear. If you would rather work in the full-page tool, it lives on the [homepage](/)."
+      "body": "Open the [tap tool on the homepage](/) and play the song, listen for the pulse you would nod your head to, and tap one press per beat — a key, the screen, or the big tap area all work. Keep tapping steadily for roughly ten to fifteen beats.\n\nThe results render below the tool as you tap. The readout gives you four things:\n\n- **The BPM reading** — the tempo your taps point at.\n- **The tap count** — how many presses make up the sample, so you know how much evidence sits behind the number.\n- **A 95% confidence interval** — the range your taps actually support, instead of a false decimal precision.\n- **The matching tempo term** — the traditional speed word (Allegro, Moderato and friends) for the reading.\n\nIf the interval is wide, your tapping was uneven or the beat drifted — keep tapping and it narrows. If the reading is clearly at half or double the speed you hear, skip down to the [half-beat fix](#half-beat-fix) below; that is the one trap this method has. When the number looks right, confirm it against the song using the verification playback, which plays a beat at the measured tempo for you to compare by ear."
     },
     {
       "id": "method-2-count",
@@ -76,7 +76,7 @@
   "faq": [
     {
       "question": "How do I find the BPM of a song without a database?",
-      "answer": "Measure it yourself from the sound. Tap one press per beat in the tool embedded above, or count beats for 15 seconds and multiply by 4. Both work on any recording — including live versions, demos and unlisted tracks that no song database has an entry for."
+      "answer": "Measure it yourself from the sound. Tap one press per beat in the [tap tool on the homepage](/), or count beats for 15 seconds and multiply by 4. Both work on any recording — including live versions, demos and unlisted tracks that no song database has an entry for."
     },
     {
       "question": "What BPM is this song, if the tempo drifts or speeds up?",
