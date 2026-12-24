@@ -386,6 +386,75 @@ a {
   flex-wrap: wrap;
 }
 
+/* Metronome playback: the pad pulses on each scheduled beat (one flash per
+   click, driven from the audio clock, never on a timer of its own), the play
+   control carries the shared warm edge, and the playback status line is
+   visible text inside the output. */
+.tap-pad.beat {
+  animation: padpulse 0.18s ease-out;
+}
+@keyframes padpulse {
+  0% {
+    filter: brightness(1.35);
+    box-shadow: 0 0 0 0 rgba(242, 92, 5, 0.55);
+  }
+  100% {
+    filter: brightness(1);
+    box-shadow: 0 0 0 22px rgba(242, 92, 5, 0);
+  }
+}
+.playrow {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.playrow .ss-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.playrow svg {
+  flex: none;
+}
+.play-status {
+  margin: 0;
+  min-height: 22px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--tick);
+  font-variant-numeric: tabular-nums;
+}
+.play-status[data-play="playing"] {
+  color: #e8b84b;
+}
+/* The play control's playing appearance (design direction, P9): same shape,
+   dark panel fill, amber edge and text, bold — visibly different from idle. */
+button.play-toggle[data-play="playing"] {
+  background: #2e241a;
+  border-color: #e8b84b;
+  color: #e8b84b;
+  font-weight: 700;
+}
+/* The printed beat: on each scheduled click the newest tick pulses in the
+   signature orange (a scheduled beat, not a CSS loop). */
+.tape .tick.beat {
+  background: var(--accent);
+}
+.tape .tick.pulse {
+  animation: tickpulse 0.18s ease-out;
+}
+@keyframes tickpulse {
+  0% {
+    filter: brightness(1.6);
+    transform: scaleY(1.25);
+  }
+  100% {
+    filter: brightness(1);
+    transform: scaleY(1);
+  }
+}
+
 /* Secondary controls: transparent fill, strong warm edge */
 button.ss-secondary,
 a.ss-secondary {
