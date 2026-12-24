@@ -99,6 +99,9 @@ const primary = {
   toolPlayAria: "Play the current tempo as a metronome",
   toolPlayUnavailable:
     "Playback isn't available in this browser — the reading and Copy BPM still work.",
+  // Shown in the status line while the play control waits for a stable
+  // reading: playback follows the stable BPM, so it waits until one settles.
+  toolPlayHint: "No stable reading yet — keep tapping; play starts once it settles.",
   // Footer note is config.footerNote (approved copy), not a string.
 } satisfies Record<string, string>;
 

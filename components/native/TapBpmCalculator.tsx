@@ -7,6 +7,7 @@
 // The paste box behind "More options" takes whole-number intervals in
 // milliseconds instead. Nothing ever leaves the browser.
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import type { CSSProperties } from "react";
 import { track } from "@/lib/shipsite-events";
 import type { UiStrings } from "@/lib/ui-strings";
 
@@ -528,6 +529,15 @@ export default function TapBpmCalculator({
               <span className="live">{reading.live ?? t.toolLiveDash}</span>
               <span className="stable">{reading.stable ?? ""}</span>
               <span className="unit">{t.toolUnit}</span>
+              {playing ? (
+                <span
+                  className="beat-demo"
+                  data-beat-demo="playing"
+                  aria-hidden="true"
+                  key={bpmDisplay}
+                  style={{ "--beat-dur": `${(60 / bpm).toFixed(4)}s` } as CSSProperties}
+                />
+              ) : null}
             </div>
             <p className="meta" aria-live="polite">
               {reading.meta || t.toolMetaIdle}
@@ -553,6 +563,7 @@ export default function TapBpmCalculator({
                   type="button"
                   className="ss-secondary play-toggle"
                   data-play={playState}
+                  disabled={!reading.stable && playState === "off"}
                   onClick={togglePlay}
               >
                 {playing ? <PauseGlyph /> : <PlayGlyph />}
@@ -566,7 +577,9 @@ export default function TapBpmCalculator({
               >
                 {playNote ??
                   (playState === "off"
-                    ? ""
+                    ? reading.stable
+                      ? ""
+                      : t.toolPlayHint
                     : `${playing ? t.toolPlayState : t.toolPausedState} ${bpmDisplay} ${t.toolUnit} · ${t.toolBeat} ${beatCount}`)}
                 </p>
               </div>
