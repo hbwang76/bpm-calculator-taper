@@ -17,17 +17,75 @@
       "body": "You can check this reading by hand, with nothing more than a sum. A run of nine taps along a metronome leaves eight gaps between the taps, measured in milliseconds. The table totals them and divides; no figure here is rounded to make the answer come out neat.",
       "table": {
         "caption": "One tapped run: eight gaps between nine taps",
-        "columns": ["Tap gap", "Interval in ms", "Time since the first tap in ms"],
+        "columns": [
+          "Tap gap",
+          "Interval in ms",
+          "Time since the first tap in ms"
+        ],
         "rows": [
-          { "cells": ["1st gap", "505", "505"] },
-          { "cells": ["2nd gap", "498", "1,003"] },
-          { "cells": ["3rd gap", "502", "1,505"] },
-          { "cells": ["4th gap", "496", "2,001"] },
-          { "cells": ["5th gap", "503", "2,504"] },
-          { "cells": ["6th gap", "499", "3,003"] },
-          { "cells": ["7th gap", "501", "3,504"] },
-          { "cells": ["8th gap", "496", "4,000"] },
-          { "cells": ["Average gap", "4,000 ÷ 8 = 500", "60000 ÷ 500 = 120 BPM"] }
+          {
+            "cells": [
+              "1st gap",
+              "505",
+              "505"
+            ]
+          },
+          {
+            "cells": [
+              "2nd gap",
+              "498",
+              "1,003"
+            ]
+          },
+          {
+            "cells": [
+              "3rd gap",
+              "502",
+              "1,505"
+            ]
+          },
+          {
+            "cells": [
+              "4th gap",
+              "496",
+              "2,001"
+            ]
+          },
+          {
+            "cells": [
+              "5th gap",
+              "503",
+              "2,504"
+            ]
+          },
+          {
+            "cells": [
+              "6th gap",
+              "499",
+              "3,003"
+            ]
+          },
+          {
+            "cells": [
+              "7th gap",
+              "501",
+              "3,504"
+            ]
+          },
+          {
+            "cells": [
+              "8th gap",
+              "496",
+              "4,000"
+            ]
+          },
+          {
+            "cells": [
+              "Average gap",
+              "4,000 ÷ 8 = 500",
+              "60000 ÷ 500 = 120 BPM"
+            ]
+          }
         ]
       }
     },
@@ -46,9 +104,21 @@
       "title": "Why steadier taps narrow the 95% range",
       "body": "The 95% range is the tool's honest margin of error: where the true tempo plausibly sits given the spread of your gaps. Steadier tapping narrows it two ways.",
       "items": [
-        { "id": "fewer-wobbles", "title": "Fewer wobbles shrink the spread", "body": "In the worked example the gaps stay between 496 and 505 ms, so the range holds at 119.5–120.5, one BPM wide; if every gap were exactly 500, the range would close to the single figure 120.0." },
-        { "id": "more-taps", "title": "More taps help on top of that", "body": "The range narrows roughly with the square root of the tap count." },
-        { "id": "fast-route", "title": "The fast route", "body": "A calm run of taps reaches a tight range sooner than a long messy one." }
+        {
+          "id": "fewer-wobbles",
+          "title": "Fewer wobbles shrink the spread",
+          "body": "In the worked example the gaps stay between 496 and 505 ms, so the range holds at 119.5–120.5, one BPM wide; if every gap were exactly 500, the range would close to the single figure 120.0."
+        },
+        {
+          "id": "more-taps",
+          "title": "More taps help on top of that",
+          "body": "The range narrows roughly with the square root of the tap count."
+        },
+        {
+          "id": "fast-route",
+          "title": "The fast route",
+          "body": "A calm run of taps reaches a tight range sooner than a long messy one."
+        }
       ]
     },
     {
@@ -86,7 +156,40 @@
           "title": "Read the stable result",
           "body": "After a steady run of taps the reading locks in: the BPM, how many taps it came from, the 95% confidence interval around it, and the matching tempo term such as Moderato."
         }
-      ]
+      ],
+      "table": {
+        "caption": "What the stable readout carries",
+        "columns": [
+          "On the readout",
+          "What it tells you"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "The BPM figure",
+              "A working tempo from your second tap onward, locked in once your intervals settle"
+            ]
+          },
+          {
+            "cells": [
+              "The tap count",
+              "How many presses the reading came from — a bigger sample steadies the number"
+            ]
+          },
+          {
+            "cells": [
+              "The confidence interval",
+              "The range your taps actually point at; uneven taps widen it, steady taps narrow it"
+            ]
+          },
+          {
+            "cells": [
+              "The tempo term",
+              "The classical name for the range the reading sits in"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "use-cases",
@@ -126,23 +229,85 @@
       "body": "Sheet music speaks in Italian terms, not numbers. The table maps each classical tempo term to the range of BPM a player would use, so you can name the range you tapped into.",
       "table": {
         "caption": "Classical tempo terms and their BPM ranges",
-        "columns": ["Tempo term", "BPM range", "What it feels like"],
+        "columns": [
+          "Tempo term",
+          "BPM range",
+          "What it feels like"
+        ],
         "lastCheckedAt": "2026-12-22",
         "sourceUrl": "https://en.wikipedia.org/wiki/Tempo",
         "rows": [
           {
-            "cells": ["Larghissimo", "under 20", "Barely a pulse; more felt than counted"],
+            "cells": [
+              "Larghissimo",
+              "under 20",
+              "Barely a pulse; more felt than counted"
+            ],
             "sourceUrl": "https://en.wikipedia.org/wiki/Tempo"
           },
-          { "cells": ["Grave", "20–40", "Slow and solemn"] },
-          { "cells": ["Largo", "40–60", "Broad and stately"] },
-          { "cells": ["Adagio", "60–80", "Slow, at ease"] },
-          { "cells": ["Andante", "80–100", "At a walking pace"] },
-          { "cells": ["Moderato", "100–120", "At a moderate speed"] },
-          { "cells": ["Allegro", "120–160", "Fast and bright"] },
-          { "cells": ["Vivace", "150–170", "Lively"] },
-          { "cells": ["Presto", "160–200", "Very fast"] },
-          { "cells": ["Prestissimo", "over 200", "As fast as anyone would ask"] }
+          {
+            "cells": [
+              "Grave",
+              "20–40",
+              "Slow and solemn"
+            ]
+          },
+          {
+            "cells": [
+              "Largo",
+              "40–60",
+              "Broad and stately"
+            ]
+          },
+          {
+            "cells": [
+              "Adagio",
+              "60–80",
+              "Slow, at ease"
+            ]
+          },
+          {
+            "cells": [
+              "Andante",
+              "80–100",
+              "At a walking pace"
+            ]
+          },
+          {
+            "cells": [
+              "Moderato",
+              "100–120",
+              "At a moderate speed"
+            ]
+          },
+          {
+            "cells": [
+              "Allegro",
+              "120–160",
+              "Fast and bright"
+            ]
+          },
+          {
+            "cells": [
+              "Vivace",
+              "150–170",
+              "Lively"
+            ]
+          },
+          {
+            "cells": [
+              "Presto",
+              "160–200",
+              "Very fast"
+            ]
+          },
+          {
+            "cells": [
+              "Prestissimo",
+              "over 200",
+              "As fast as anyone would ask"
+            ]
+          }
         ]
       }
     },
@@ -152,15 +317,24 @@
       "body": "Most tap tempo pages make you dig for the result. This page keeps the tool on the first screen and the reading readable: a big number, the tap count, the confidence interval and the tempo term, with nothing in between.",
       "table": {
         "caption": "How the top tap tempo pages answer the same question",
-        "columns": ["Page", "What you meet there"],
+        "columns": [
+          "Page",
+          "What you meet there"
+        ],
         "lastCheckedAt": "2026-12-22",
         "sourceUrl": "https://www.beatsperminuteonline.com/",
         "rows": [
           {
-            "cells": ["[Beats Per Minute Online](https://www.beatsperminuteonline.com/)", "A Premium Pass upsell for an ad-free version sits right beside its tapping tool — as of 22 December 2026, the reading you want is behind a sale."]
+            "cells": [
+              "[Beats Per Minute Online](https://www.beatsperminuteonline.com/)",
+              "A Premium Pass upsell for an ad-free version sits right beside its tapping tool — as of 22 December 2026, the reading you want is behind a sale."
+            ]
           },
           {
-            "cells": ["[SongBPM](https://songbpm.com/)", "A lookup of a song's BPM by name in its database — a different job from measuring \"how fast is the thing I am hearing right now\"."]
+            "cells": [
+              "[SongBPM](https://songbpm.com/)",
+              "A lookup of a song's BPM by name in its database — a different job from measuring \"how fast is the thing I am hearing right now\"."
+            ]
           }
         ]
       }
@@ -168,7 +342,34 @@
     {
       "id": "privacy-note",
       "title": "What happens to your taps",
-      "body": "Every tap is timed in your browser and turned into a number on your device. Nothing you tap is sent anywhere, stored or attached to you; the privacy policy sets out the whole picture [privacy policy](/privacy/)."
+      "body": "Every tap is timed in your browser and turned into a number on your device. Nothing you tap is sent anywhere, stored or attached to you; the privacy policy sets out the whole picture [privacy policy](/privacy/).",
+      "table": {
+        "caption": "Where each part of a reading happens",
+        "columns": [
+          "What",
+          "Where"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Timing your taps",
+              "In your browser"
+            ]
+          },
+          {
+            "cells": [
+              "Turning the taps into a BPM",
+              "On your device"
+            ]
+          },
+          {
+            "cells": [
+              "Your taps and audio",
+              "Sent nowhere, stored nowhere, attached to nobody"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "get-started",

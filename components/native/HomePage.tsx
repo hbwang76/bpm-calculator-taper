@@ -177,8 +177,9 @@ export default function HomePage({ route, content, config }: { route: Route; con
             ordered
             items={(s.steps ?? []).map((step, i) => ({ key: step.id ?? String(i), title: step.title, text: inline(step.body ?? "") }))}
           />
-          <Cards>{(s.items ?? []).map(card)}</Cards>
+          {renderTable(s.table)}
           <TapeFigure />
+          <Cards>{(s.items ?? []).map(card)}</Cards>
         </Section>
       );
     }

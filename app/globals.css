@@ -985,6 +985,14 @@ select:focus-visible {
 .ss-doc-items > li > p {
   margin: 0;
 }
+/* Two columns on wide screens: four titled items in one stack read as a
+   wall; side by side each item is a cell a visitor can scan on its own. */
+@media (min-width: 900px) {
+  .ss-doc-items {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
 .ss-steps {
   padding-left: 1.6rem;
   display: grid;
