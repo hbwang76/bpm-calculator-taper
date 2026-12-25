@@ -41,7 +41,7 @@ function parseIntervals(text: string): { values: number[]; bad: boolean } {
  * between beats, with a person's natural wobble), pasted as a visitor would
  * paste theirs. Fills the one input; the reading computes from it like any
  * other. */
-const EXAMPLE_INTERVALS = "517 492 509 498 504 500 506 493";
+const EXAMPLE_INTERVALS = "505 498 502 496 503 499 501 496";
 
 /** Discard intervals far from the median (median absolute deviation, floored
  * at 8% of the median so a genuinely even run keeps everything). */
@@ -489,7 +489,8 @@ export default function TapBpmCalculator({
       data-error={reading.phase === "error" ? "bad-input" : undefined}
     >
       <div className="ss-tool-body">
-        <div className="tap-col">
+          <p className="hint tool-hint">{t.toolHint}</p>
+          <div className="tap-col">
           <button
             ref={padRef}
             className="tap-pad"

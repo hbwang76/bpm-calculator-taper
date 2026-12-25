@@ -6,6 +6,7 @@
 // lines, spacing and type scale) comes first, so the site's own sheet wins on
 // every look.
 import "./frame.css";
+import "./fonts.css";
 import "./globals.css";
 import AnalyticsTags from "@/components/AnalyticsTags";
 

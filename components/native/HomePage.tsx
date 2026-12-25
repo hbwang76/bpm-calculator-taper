@@ -65,8 +65,6 @@ export default function HomePage({ route, content, config }: { route: Route; con
   const faq = (content.faq ?? []) as unknown as FaqShape[];
   const closing = sections.find((s) => s.id === "get-started");
   const table = sections.find((s) => s.id === "tempo-reference")?.table;
-  const source = table?.rows?.find((row) => row.sourceUrl)?.sourceUrl ?? table?.sourceUrl;
-  const checked = table?.lastCheckedAt;
 
   const card = (item: ItemShape, index: number) => (
     <article className="card" key={item.id ?? index}>
@@ -74,6 +72,48 @@ export default function HomePage({ route, content, config }: { route: Route; con
       <p>{inline(item.body ?? "")}</p>
     </article>
   );
+
+  const renderTable = (tb?: TableShape) => {
+    if (!tb?.rows?.length) return null;
+    const src = tb.rows.find((row) => row.sourceUrl)?.sourceUrl ?? tb.sourceUrl;
+    const checked = tb.lastCheckedAt;
+    return (
+      <>
+        <div className="ss-scroll">
+          <table>
+            <caption>{tb.caption}</caption>
+            <thead>
+              <tr>
+                {(tb.columns ?? []).map((column, i) => (
+                  <th scope="col" key={i}>{column}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {tb.rows.map((row, i) => (
+                <tr key={i}>
+                  {(row.cells ?? []).map((cell, j) => (
+                    <td key={j}>{cell}</td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        {src ? (
+          <p className="ss-source">
+            {checked ? (
+              <>{t.checkedLabel} <time dateTime={checked}>{checked}</time> · </>
+            ) : null}
+            {t.sourceLabel}{" "}
+            <a href={src} rel="noopener">
+              {new URL(src).host}
+            </a>
+          </p>
+        ) : null}
+      </>
+    );
+  };
 
   const render = (s: SectionShape) => {
     if (s.id === "how-it-works") {
@@ -91,44 +131,14 @@ export default function HomePage({ route, content, config }: { route: Route; con
     if (s.id === "tempo-reference") {
       return (
         <Section key={s.id} id={s.id} title={s.title} lead={s.body} band>
-          <div className="ss-scroll">
-          <table>
-            <caption>{table?.caption}</caption>
-            <thead>
-              <tr>
-                {(table?.columns ?? []).map((column, i) => (
-                  <th scope="col" key={i}>{column}</th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {(table?.rows ?? []).map((row, i) => (
-                <tr key={i}>
-                  {(row.cells ?? []).map((cell, j) => (
-                    <td key={j}>{cell}</td>
-                  ))}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-          </div>
-          {source ? (
-            <p className="ss-source">
-              {checked ? (
-                <>{t.checkedLabel} <time dateTime={checked}>{checked}</time> · </>
-              ) : null}
-              {t.sourceLabel}{" "}
-              <a href={source} rel="noopener">
-                {new URL(source).host}
-              </a>
-            </p>
-          ) : null}
+          {renderTable(table)}
         </Section>
       );
     }
     return (
       <Section key={s.id} id={s.id} title={s.title}>
         {s.body ? <p>{inline(s.body)}</p> : null}
+        {renderTable(s.table)}
         {s.items?.length ? <Cards>{s.items.map(card)}</Cards> : null}
       </Section>
     );

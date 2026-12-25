@@ -13,8 +13,8 @@
   "sections": [
     {
       "id": "two-ways",
-      "title": "Two ways to find the BPM of a song",
-      "body": "Both methods measure the same thing — how many beats pass in a minute — and they differ only in how they gather the beats.\n\n**Method 1: tap along with the beat.** You press a key or the screen once per beat while the song plays, and the tool converts the rhythm of your presses into a BPM reading. This is the recommended method, because the tool does the arithmetic for you, shows you how steady your tapping was, and lets you verify the result by ear.\n\n**Method 2: count the beats for 15 seconds.** You listen, count every beat you hear for exactly 15 seconds, then multiply the count by 4. No tool needed beyond a timer — just arithmetic.\n\nNeither method is guessing. Both produce the same number when done carefully, and later sections show the [worked arithmetic](#worked-example), the steadier 30-second variant, and how to correct the one mistake people actually make: landing on every other beat, or twice per beat."
+      "title": "Choosing between tapping and counting for your song",
+      "body": "Deciding how to find the BPM of a song comes down to where you are and what the recording sounds like — pick the method your situation favours, and your song bpm lands on the same number either way.\n\n**Tap when the room is not on your side.** In a noisy room, or over speakers where the bass muddies the beat, counting beats in your head is fragile: one lost beat is one lost count. Tapping survives the noise, because your finger keeps the rhythm even when your attention cannot — which is why tapping is the recommended method. The tap tool on the homepage does the arithmetic for you and shows how steady your taps were.\n\n**Count when you have a steady song and a timer, but no hand free.** Count the beats you hear for exactly 15 seconds, then multiply that number by 4 — 15 seconds is a quarter of a minute, so the count scales straight to beats per minute. With headphones on, a steady pulse and a quiet space, counting is just as good as tapping.\n\n**Match the method to the tempo too.** Very twitchy tempos are easier to tap than to count; slow, spacious tempos are easy to count but awkward to tap evenly. And when no timer is at hand, tapping wins outright — the tool keeps the time, you only keep the beat. The [worked arithmetic](#worked-example) below shows the counting path in full, and the steadier 30-second variant follows it."
     },
     {
       "id": "method-1-tap",
@@ -75,8 +75,8 @@
   ],
   "faq": [
     {
-      "question": "How do I find the BPM of a song without a database?",
-      "answer": "Measure it yourself from the sound. Tap one press per beat in the [tap tool on the homepage](/), or count beats for 15 seconds and multiply by 4. Both work on any recording — including live versions, demos and unlisted tracks that no song database has an entry for."
+      "question": "Can I measure a song's tempo myself instead of looking it up in a database?",
+      "answer": "Yes, and you can measure it straight from the recording itself. Tap one press per beat in the [tap tool on the homepage](/), or count the beats you hear for 15 seconds and multiply the count by 4 — no database is needed at all, which makes the method the only option for live versions, demos and unlisted tracks that no song database has an entry for."
     },
     {
       "question": "What BPM is this song, if the tempo drifts or speeds up?",

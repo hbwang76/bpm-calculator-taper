@@ -12,6 +12,41 @@
   ],
   "sections": [
     {
+      "id": "worked-example",
+      "title": "A worked example: eight tap gaps that read 120 BPM",
+      "body": "You can check this reading by hand, with nothing more than a sum. A run of nine taps along a 120 BPM metronome leaves eight gaps between the taps, measured in milliseconds. The table totals them and divides; no figure here is rounded to make the answer come out neat.",
+      "table": {
+        "caption": "One tapped run: eight gaps between nine taps",
+        "columns": ["Tap gap", "Interval in ms", "Time since the first tap in ms"],
+        "rows": [
+          { "cells": ["1st gap", "505", "505"] },
+          { "cells": ["2nd gap", "498", "1,003"] },
+          { "cells": ["3rd gap", "502", "1,505"] },
+          { "cells": ["4th gap", "496", "2,001"] },
+          { "cells": ["5th gap", "503", "2,504"] },
+          { "cells": ["6th gap", "499", "3,003"] },
+          { "cells": ["7th gap", "501", "3,504"] },
+          { "cells": ["8th gap", "496", "4,000"] },
+          { "cells": ["Average gap", "4,000 ÷ 8 = 500", "60000 ÷ 500 = 120 BPM"] }
+        ]
+      }
+    },
+    {
+      "id": "interval-to-bpm",
+      "title": "How to calculate BPM from tap intervals",
+      "body": "The conversion is one division. A minute is 60,000 milliseconds and every gap is one beat, so BPM = 60000 ÷ the average gap in milliseconds. For the run above: 4,000 ms of tapping spread over eight gaps is an average of 500 ms per beat, and 60000 ÷ 500 = 120 BPM. This is exactly how to calculate BPM the way the tap tempo tool does it — the same division, with one extra step that discards a gap which wanders far from the rest before averaging."
+    },
+    {
+      "id": "reproduce-the-example",
+      "title": "Paste the example into More options and reproduce it",
+      "body": "You can replay this exact run without tapping. Open More options under the tool, and paste the eight intervals into the box labelled Tap intervals in milliseconds: \"505 498 502 496 503 499 501 496\". The tool answers with the same 120.0 BPM reading, a 95% range of 119.5–120.5 and the tempo term Moderato — or press Try a tapped example, which fills the same box with these intervals. Copy BPM takes the reading away as text, and Play turns it into beats you can hear, the pad pulsing once per beat while it plays."
+    },
+    {
+      "id": "why-steadier",
+      "title": "Why steadier taps narrow the 95% range",
+      "body": "The 95% range is the tool's honest margin of error: where the true tempo plausibly sits given the spread of your gaps. Steadier tapping narrows it two ways. Fewer wobbles between taps shrink the spread itself — in the worked example the gaps stay between 496 and 505 ms, so the range holds at 119.5–120.5, one BPM wide; if every gap were exactly 500, the range would close to the single figure 120.0. More taps help on top of that: the range narrows roughly with the square root of the tap count. The fast route to a tight range is a calm run of taps, not a long messy one."
+    },
+    {
       "id": "how-it-works",
       "title": "How the tap tempo calculator works",
       "body": "Every tap you make is a timestamp. The page measures the gaps between your taps, turns them into beats per minute, and shows a working figure from the second tap onward. Once your intervals settle, it locks in a stable reading with the tap count, the 95% confidence interval and the tempo term that range falls into.",
