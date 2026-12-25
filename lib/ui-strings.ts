@@ -46,7 +46,7 @@ const primary = {
   toolExample: "Try a tapped example",
   toolHint: "Tap any key in rhythm — a BPM appears here from your second tap.",
   toolExampleCredit:
-    "Example data: eight tap intervals that average 500 ms — a 120 BPM reading with a person's natural wobble. Your own taps or paste replace it.",
+    "Example data: eight tap intervals that average 500 ms, with a person's natural wobble. Your own taps or paste replace it.",
   // Contact form
   contactFormTitle: "Send a message",
   contactNameLabel: "Name (optional)",

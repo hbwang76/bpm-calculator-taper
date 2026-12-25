@@ -27,6 +27,10 @@
   --font-heading: "Big Shoulders Display", "Arial Narrow", sans-serif;
   --font-body: "Work Sans", system-ui, sans-serif;
   --measure: 72ch;
+  /* Reading measure: the kit's 80ch is measured on the "0" glyph, which at
+     18px Work Sans holds ~95 characters of running text — past the 45-90
+     band the reading-rhythm check measures. 68ch keeps every line inside it. */
+  --ss-measure: 68ch;
 }
 
 * {
@@ -675,6 +679,18 @@ td {
   padding: 10px 14px;
   text-align: left;
   border-bottom: 2px solid var(--line-soft);
+}
+.ss-section table {
+  width: auto;
+  max-width: 100%;
+}
+.ss-section td {
+  max-inline-size: 62ch;
+  max-width: 62ch;
+}
+.ss-cell-text {
+  display: block;
+  max-width: 62ch;
 }
 th {
   font-family: var(--font-heading);

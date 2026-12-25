@@ -60,6 +60,7 @@
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Privacy Policy – BPM Calculator Taper"
+    "name": "Privacy Policy – BPM Calculator Taper",
+    "dateModified": "2026-12-22"
   }
 }

@@ -58,6 +58,60 @@ function TapeFigure() {
   );
 }
 
+// The worked run drawn as tape: nine taps print nine ticks, the bracket
+// spans the eight gaps between them, and the division under the tape is
+// the one the conversion carries out (BPM = 60000 ÷ the average gap).
+const GAPS_ALT =
+  "A tape strip with nine ticks and a bracket over the eight gaps between them, labelled: eight gaps between nine taps, 4,000 ms of tapping; 4,000 ms divided by 8 gaps equals 500 ms per gap";
+
+function GapsFigure() {
+  const ticks = Array.from({ length: 9 }, (_, i) => 40 + i * 70);
+  return (
+    <figure className="tape-figure">
+      <svg viewBox="0 0 640 150" role="img" aria-label={GAPS_ALT}>
+        <rect x="0" y="20" width="640" height="48" rx="10" fill="#17130f" />
+        {ticks.map((x, i) => (
+          <rect key={i} x={x - 2.5} y="27" width="5" height="34" rx="2.5" fill="#f0e9dc" />
+        ))}
+        <path d="M40 78 v8 M600 78 v8 M40 86 H600" stroke="#a68a5a" strokeWidth="2" fill="none" />
+        <text x="320" y="114" textAnchor="middle" fill="#c9bda9" fontSize="14">
+          8 gaps between nine taps · 4,000 ms of tapping
+        </text>
+        <text x="320" y="140" textAnchor="middle" fill="#f4efe7" fontSize="16" fontWeight="600">
+          4,000 ms ÷ 8 gaps = 500 ms per gap
+        </text>
+      </svg>
+      <figcaption>The run above prints nine ticks. The eight gaps between them total 4,000 ms; averaged, one gap is 500 ms — one beat. Sixty of those beats fill a minute.</figcaption>
+    </figure>
+  );
+}
+
+// Why steadier taps narrow the 95% range, drawn as bands around the true
+// tempo: the messier the run the wider the band; gaps that never leave
+// 500 ms close the band to a single tick.
+const RANGE_ALT =
+  "Three bands around a centre line marked the true tempo: a wide band for a messy run, a narrow band for the worked example's gaps of 496 to 505 ms, and a single tick for gaps that never leave 500 ms";
+
+function RangeFigure() {
+  return (
+    <figure className="tape-figure">
+      <svg viewBox="0 0 640 190" role="img" aria-label={RANGE_ALT}>
+        <text x="320" y="16" textAnchor="middle" fill="#f4efe7" fontSize="14" fontWeight="600">
+          the true tempo
+        </text>
+        <line x1="320" y1="24" x2="320" y2="182" stroke="#a68a5a" strokeWidth="2" strokeDasharray="3 7" />
+        <text x="160" y="47" textAnchor="end" fill="#c9bda9" fontSize="14">a messy run</text>
+        <rect x="210" y="32" width="220" height="22" rx="11" fill="#f25c05" opacity="0.45" />
+        <text x="160" y="107" textAnchor="end" fill="#c9bda9" fontSize="14">the worked run: gaps 496–505 ms</text>
+        <rect x="292" y="92" width="56" height="22" rx="11" fill="#f25c05" opacity="0.8" />
+        <text x="160" y="167" textAnchor="end" fill="#c9bda9" fontSize="14">every gap exactly 500 ms</text>
+        <rect x="314" y="152" width="12" height="22" rx="6" fill="#f25c05" />
+      </svg>
+      <figcaption>The 95% range around the reading: the messier the run, the wider the band; the worked example's gaps hold it one BPM wide, and gaps that never leave 500 ms close it to a single figure.</figcaption>
+    </figure>
+  );
+}
+
 export default function HomePage({ route, content, config }: { route: Route; content: PageContent; config: SiteConfig }) {
   const t = uiStringsFor(config.language);
   const path = route?.path ?? "/";
@@ -93,7 +147,7 @@ export default function HomePage({ route, content, config }: { route: Route; con
               {tb.rows.map((row, i) => (
                 <tr key={i}>
                   {(row.cells ?? []).map((cell, j) => (
-                    <td key={j}>{cell}</td>
+                    <td key={j}><span className="ss-cell-text">{inline(cell)}</span></td>
                   ))}
                 </tr>
               ))}
@@ -125,6 +179,25 @@ export default function HomePage({ route, content, config }: { route: Route; con
           />
           <Cards>{(s.items ?? []).map(card)}</Cards>
           <TapeFigure />
+        </Section>
+      );
+    }
+    if (s.id === "interval-to-bpm") {
+      return (
+        <Section key={s.id} id={s.id} title={s.title}>
+          {s.body ? <p>{inline(s.body)}</p> : null}
+          <GapsFigure />
+        </Section>
+      );
+    }
+    if (s.id === "why-steadier") {
+      return (
+        <Section key={s.id} id={s.id} title={s.title}>
+          {s.body ? <p>{inline(s.body)}</p> : null}
+          <Points
+            items={(s.items ?? []).map((item, i) => ({ key: item.id ?? String(i), title: item.title, text: inline(item.body ?? "") }))}
+          />
+          <RangeFigure />
         </Section>
       );
     }

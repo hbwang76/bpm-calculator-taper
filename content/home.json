@@ -14,7 +14,7 @@
     {
       "id": "worked-example",
       "title": "A worked example: eight tap gaps that read 120 BPM",
-      "body": "You can check this reading by hand, with nothing more than a sum. A run of nine taps along a 120 BPM metronome leaves eight gaps between the taps, measured in milliseconds. The table totals them and divides; no figure here is rounded to make the answer come out neat.",
+      "body": "You can check this reading by hand, with nothing more than a sum. A run of nine taps along a metronome leaves eight gaps between the taps, measured in milliseconds. The table totals them and divides; no figure here is rounded to make the answer come out neat.",
       "table": {
         "caption": "One tapped run: eight gaps between nine taps",
         "columns": ["Tap gap", "Interval in ms", "Time since the first tap in ms"],
@@ -34,17 +34,22 @@
     {
       "id": "interval-to-bpm",
       "title": "How to calculate BPM from tap intervals",
-      "body": "The conversion is one division. A minute is 60,000 milliseconds and every gap is one beat, so BPM = 60000 ÷ the average gap in milliseconds. For the run above: 4,000 ms of tapping spread over eight gaps is an average of 500 ms per beat, and 60000 ÷ 500 = 120 BPM. This is exactly how to calculate BPM the way the tap tempo tool does it — the same division, with one extra step that discards a gap which wanders far from the rest before averaging."
+      "body": "The conversion is one division. A minute is 60,000 milliseconds and every gap is one beat, so BPM = 60000 ÷ the average gap in milliseconds. For the run above: 4,000 ms of tapping spread over eight gaps is an average of 500 ms per beat — the division the figure below draws. This is exactly how to calculate BPM the way the tap tempo tool does it, with one extra step that discards a gap which wanders far from the rest before averaging."
     },
     {
       "id": "reproduce-the-example",
       "title": "Paste the example into More options and reproduce it",
-      "body": "You can replay this exact run without tapping. Open More options under the tool, and paste the eight intervals into the box labelled Tap intervals in milliseconds: \"505 498 502 496 503 499 501 496\". The tool answers with the same 120.0 BPM reading, a 95% range of 119.5–120.5 and the tempo term Moderato — or press Try a tapped example, which fills the same box with these intervals. Copy BPM takes the reading away as text, and Play turns it into beats you can hear, the pad pulsing once per beat while it plays."
+      "body": "You can replay this exact run without tapping. Open More options under the tool, and paste the eight intervals into the box labelled Tap intervals in milliseconds: \"505 498 502 496 503 499 501 496\". The tool answers with the same reading, a 95% range of 119.5–120.5 and the tempo term Moderato — or press Try a tapped example, which fills the same box with these intervals. Copy BPM takes the reading away as text, and Play turns it into beats you can hear, the pad pulsing once per beat while it plays."
     },
     {
       "id": "why-steadier",
       "title": "Why steadier taps narrow the 95% range",
-      "body": "The 95% range is the tool's honest margin of error: where the true tempo plausibly sits given the spread of your gaps. Steadier tapping narrows it two ways. Fewer wobbles between taps shrink the spread itself — in the worked example the gaps stay between 496 and 505 ms, so the range holds at 119.5–120.5, one BPM wide; if every gap were exactly 500, the range would close to the single figure 120.0. More taps help on top of that: the range narrows roughly with the square root of the tap count. The fast route to a tight range is a calm run of taps, not a long messy one."
+      "body": "The 95% range is the tool's honest margin of error: where the true tempo plausibly sits given the spread of your gaps. Steadier tapping narrows it two ways.",
+      "items": [
+        { "id": "fewer-wobbles", "title": "Fewer wobbles shrink the spread", "body": "In the worked example the gaps stay between 496 and 505 ms, so the range holds at 119.5–120.5, one BPM wide; if every gap were exactly 500, the range would close to the single figure 120.0." },
+        { "id": "more-taps", "title": "More taps help on top of that", "body": "The range narrows roughly with the square root of the tap count." },
+        { "id": "fast-route", "title": "The fast route", "body": "A calm run of taps reaches a tight range sooner than a long messy one." }
+      ]
     },
     {
       "id": "how-it-works",
@@ -144,7 +149,21 @@
     {
       "id": "why-clean",
       "title": "Why the tool comes first here",
-      "body": "Most tap tempo pages make you dig for the result. As of 22 December 2026, beatsperminuteonline.com puts a Premium Pass upsell for an ad-free version right beside its tapping tool [Beats Per Minute Online](https://www.beatsperminuteonline.com/). SongBPM answers a different job — looking up a song's BPM by name in its database [SongBPM](https://songbpm.com/) — which is not what you need when the question is \"how fast is the thing I am hearing right now\". This page keeps the tool on the first screen and the reading readable: a big number, the tap count, the confidence interval and the tempo term, with nothing in between."
+      "body": "Most tap tempo pages make you dig for the result. This page keeps the tool on the first screen and the reading readable: a big number, the tap count, the confidence interval and the tempo term, with nothing in between.",
+      "table": {
+        "caption": "How the top tap tempo pages answer the same question",
+        "columns": ["Page", "What you meet there"],
+        "lastCheckedAt": "2026-12-22",
+        "sourceUrl": "https://www.beatsperminuteonline.com/",
+        "rows": [
+          {
+            "cells": ["[Beats Per Minute Online](https://www.beatsperminuteonline.com/)", "A Premium Pass upsell for an ad-free version sits right beside its tapping tool — as of 22 December 2026, the reading you want is behind a sale."]
+          },
+          {
+            "cells": ["[SongBPM](https://songbpm.com/)", "A lookup of a song's BPM by name in its database — a different job from measuring \"how fast is the thing I am hearing right now\"."]
+          }
+        ]
+      }
     },
     {
       "id": "privacy-note",
