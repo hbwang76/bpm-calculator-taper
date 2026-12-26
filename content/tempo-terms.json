@@ -1,0 +1,122 @@
+{
+  "title": "Tempo Terms: Meanings and BPM Ranges You Can Hear",
+  "description": "Music tempo terms from largo to prestissimo with their BPM ranges, what each marking means, and a click to hear the speed in the tap BPM calculator.",
+  "h1": "Tempo Terms and BPM Ranges — Hear Each Speed",
+  "heroText": "Every tempo term is a speed instruction: an Italian word that tells the performer how fast the music should go, and each one maps to a BPM range you can hear rather than guess at. The table below answers the lookup straight away — meaning and range for all eight terms — and every BPM figure links into the [homepage tap tool](/), so hearing a speed is one click away. If you have a piece playing and want to know which term fits it, [the guide to finding a song's BPM](/how-to-find-bpm-of-a-song/) shows how to measure it first.",
+  "ctas": [
+    {
+      "label": "Open the tap BPM tool",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "tempo-terms-bpm-table",
+      "title": "Every tempo term with its BPM range",
+      "body": "Music tempo terms are the speed words printed above the first bar of a piece, and composers drop them into the score wherever the pace changes. Each row below gives the term's meaning and the BPM range it conventionally covers. The ranges are this site's working convention — publishers draw the boundaries a beat or two apart, which is why larghetto's range overlaps adagio's lower end. None of the numbers is magic; they are a shared vocabulary for talking about speed.",
+      "items": [
+        {
+          "title": "Largo — 40–60 BPM",
+          "body": "Broad, weighty and very slow."
+        },
+        {
+          "title": "Larghetto — 60–66 BPM",
+          "body": "A small step quicker than largo, still firmly slow."
+        },
+        {
+          "title": "Adagio — 60–80 BPM",
+          "body": "Slow, with a sense of ease."
+        },
+        {
+          "title": "Andante — 80–108 BPM",
+          "body": "At a walking pace."
+        },
+        {
+          "title": "Moderato — 108–120 BPM",
+          "body": "At a moderate, unhurried speed."
+        },
+        {
+          "title": "Allegro — 120–156 BPM",
+          "body": "Fast and lively."
+        },
+        {
+          "title": "Presto — 156–176 BPM",
+          "body": "Very fast."
+        },
+        {
+          "title": "Prestissimo — 176 BPM and above",
+          "body": "As fast as the performer can manage."
+        }
+      ]
+    },
+    {
+      "id": "the-terms-in-detail",
+      "title": "What each marking means and where you meet it",
+      "body": "The table gives you the lookup; this section gives you the feel. Each marking carries a character as well as a speed, and knowing the character is what lets you pick the right term for a piece of your own — the same-need question behind every search for tempo markings and BPM.",
+      "items": [
+        {
+          "title": "Largo",
+          "body": "The word means broad, and the music it labels sounds it: long phrases, weighty chords, plenty of space between events. You meet largo in the most solemn corners of the repertoire — funeral marches, ceremonial slow movements, the openings of dramatic works. In songwriting, a ballad that deliberately slows everything down is reaching for the same effect."
+        },
+        {
+          "title": "Larghetto",
+          "body": "A diminutive of largo — literally \"a little largo\". It keeps the slow, singing quality but drops the heaviness, which is why composers reach for it in gentler slow movements of serenades, nocturnes and chamber works, where a full largo would feel too weighted and something quicker would lose the calm."
+        },
+        {
+          "title": "Adagio",
+          "body": "Italian for \"at ease\", and that is the character: relaxed rather than mournful. It is the default marking for a classical slow movement — the second movement of a concerto or sonata is very often an adagio. Outside the concert hall, the word survives in \"adagio\" as shorthand for any smooth, unhurried piece."
+        },
+        {
+          "title": "Andante",
+          "body": "Walking pace, and it behaves like one: steady, conversational, unhurried but never dragging. It is the natural tempo for narrative music — melodies that unfold like speech — and classical symphonies lean on it for movements that carry the story between louder bookends. Much easy-listening and mid-tempo songwriting lives at the same walking pulse."
+        },
+        {
+          "title": "Moderato",
+          "body": "A guardrail as much as a speed. Composers use it when they want forward drive without rush, and it shows up everywhere in mainstream pop and rock for exactly that reason. It also works as a modifier attached to other terms — allegro moderato means \"fast, but hold back a little\" — which tells you how much composers trusted it as a brake."
+        },
+        {
+          "title": "Allegro",
+          "body": "The workhorse of fast music. Literally \"cheerful\", it is the marking for most first movements in classical sonatas and symphonies, and its speed zone is where dance music and uptempo pop are built. When a piece feels energetic, bright and propulsive all at once, allegro is almost always the word underneath it."
+        },
+        {
+          "title": "Presto",
+          "body": "The speed of virtuosity. Presto turns up in flashy finales, fast scherzos and étude-style writing — anywhere the fingers have to fly. In electronic music, the quicker genres that sit above house tempo occupy the same territory. Playing along at this speed is where even steady tapping starts to feel twitchy."
+        },
+        {
+          "title": "Prestissimo",
+          "body": "The superlative, and rare on the printed page for that reason. Composers reserve it for the rare movement that outruns presto — extreme, exhilarating finales where the marking is as much a character instruction as a speed: go flat out, and make it sound effortless."
+        }
+      ]
+    },
+    {
+      "id": "why-italian",
+      "title": "Why the terms are Italian",
+      "body": "Tempo markings are Italian because Italy led European art music at the moment printed music made a shared vocabulary necessary. Italian musicians, teachers and publishers dominated the trade, so the directions that travelled with scores across Europe — allegro, adagio, andante — arrived in Italian and stayed there. By the Baroque era the convention was established, and it stuck because the words are compact and expressive: they describe feeling and speed in one term, where a bare number describes only speed. Recording, and then digital audio workstations, gave producers an exact unit — BPM — but sheet music still speaks Italian, which is why the two vocabularies sit side by side in the table above."
+    },
+    {
+      "id": "measure-a-tempo",
+      "title": "Unsure which term fits a piece? Measure it",
+      "body": "When you cannot tell by ear whether the song you are working with is andante or moderato, stop guessing and measure. Play the piece, open the [homepage tap tool](/), and tap one press per beat — the pulse you would nod your head to — for about ten to fifteen beats.\n\nThe readout gives you four things: the BPM reading, the number of taps behind it, a 95% confidence interval showing how much evidence your taps support, and the matching tempo term printed beside the number.\n\n**Worked example:** a song is playing and you tap twelve steady beats along with it. The tool reads 124 BPM from twelve taps, with Allegro printed as the matching term. Checking the table confirms that 124 sits inside allegro's range — input to checked output, in about ten seconds.\n\nIf the confidence interval is wide, your taps were uneven or the beat drifted; keep tapping and it narrows. If the reading is clearly at half or double the speed you hear, you tapped the wrong subdivision — the fix, and the counting alternative, are both covered in [how to find the BPM of a song](/how-to-find-bpm-of-a-song/). And the same tapping motion works for a pulse that is not music at all: the [heart rate tap](/heart-rate-tap/) page is built for measuring your own pulse."
+    },
+    {
+      "id": "hear-each-speed",
+      "title": "Hear each speed in one click",
+      "body": "A range on paper is not a tempo in your ears, and the difference between larghetto and andante is obvious the moment you hear them back to back. That is why every BPM figure in the table above links straight into the homepage tool: click one, and the tool's steady reference beat starts playing at that exact speed with a moving animation, so one click takes you from a table row to the sound of the marking.\n\nThe same playback does a second job. After you measure a piece with the tap tool, play its reference beat against the recording — if the click locks onto the song's pulse, your reading is right; if it drifts or doubles, you tapped the wrong subdivision and should revisit the half-beat fix."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What tempo is allegro?",
+      "answer": "On this site's ranges, allegro covers 120–156 BPM: fast and lively, but short of the extremes. A piece at exactly 120 sits at the very bottom of the range, and one at 156 at the top, just before presto takes over."
+    },
+    {
+      "question": "Where does adagio end and andante begin?",
+      "answer": "The boundary sits at 80 BPM: up to there, a piece is in adagio territory, and from there it is andante. In practice the border is a judgement call — a piece at 78 and one at 82 will feel nearly identical, so treat the line as a convention rather than a cliff."
+    },
+    {
+      "question": "Is 120 BPM fast?",
+      "answer": "By the classical terms it is the exact floor of fast: 120 is where moderato hands over to allegro. Dance music is built around it, so it feels comfortably quick in a club context — but in tempo-marking terms it only just crosses into fast."
+    }
+  ]
+}

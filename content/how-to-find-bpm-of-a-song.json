@@ -44,7 +44,7 @@
     {
       "id": "tempo-ranges",
       "title": "Common tempo ranges at a glance",
-      "body": "A BPM reading means more when you can place it. The traditional tempo markings map speed words to BPM ranges, and they are also what the tool prints next to your reading. Use this table to sanity-check a result: 124 BPM, for instance, reads as a typical uptempo pop/dance tempo inside the Allegro range — not an isolated figure.",
+      "body": "A BPM reading means more when you can place it. The traditional tempo markings map speed words to BPM ranges, and they are also what the tool prints next to your reading. Use this table to sanity-check a result: 124 BPM, for instance, reads as a typical uptempo pop/dance tempo inside the Allegro range — not an isolated figure. For every marking with its meaning and range — and a click that plays each speed through the tool's reference beat — the [tempo terms and BPM ranges](/tempo-terms/) guide lays out all eight.",
       "items": [
         {
           "title": "Largo — 40–60 BPM",

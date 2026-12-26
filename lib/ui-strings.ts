@@ -103,6 +103,10 @@ const primary = {
   // Shown in the status line while the play control waits for a stable
   // reading: playback follows the stable BPM, so it waits until one settles.
   toolPlayHint: "No stable reading yet — keep tapping; play starts once it settles.",
+  // Shown in the status line when a tempo-terms deep link (?bpm=NN) has set
+  // the reference beat's speed before any tap: playback is ready at the
+  // linked tempo, and browsers start it on the first press of play.
+  toolLinkedPlayHint: "Linked tempo ready — press play to hear",
   // Footer note is config.footerNote (approved copy), not a string.
 } satisfies Record<string, string>;
 

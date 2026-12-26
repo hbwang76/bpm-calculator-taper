@@ -262,6 +262,17 @@
       "navLabel": "Find a Song's BPM",
       "lastModified": "2026-12-23",
       "canonical": "/how-to-find-bpm-of-a-song/"
+    },
+    {
+      "path": "/tempo-terms/",
+      "contentKey": "tempo-terms",
+      "role": "guide",
+      "title": "Tempo Terms: Meanings and BPM Ranges You Can Hear",
+      "description": "Music tempo terms from largo to prestissimo with their BPM ranges, what each marking means, and a click to hear the speed in the tap BPM calculator.",
+      "index": true,
+      "navLabel": "Tempo Terms",
+      "lastModified": "2026-12-26",
+      "canonical": "/tempo-terms/"
     }
   ],
   "nav": [
@@ -272,6 +283,10 @@
     {
       "label": "Find a Song's BPM",
       "href": "/how-to-find-bpm-of-a-song/"
+    },
+    {
+      "label": "Tempo Terms",
+      "href": "/tempo-terms/"
     },
     {
       "label": "Heart Rate",
@@ -300,6 +315,10 @@
         {
           "label": "Find a Song's BPM",
           "href": "/how-to-find-bpm-of-a-song/"
+        },
+        {
+          "label": "Tempo Terms",
+          "href": "/tempo-terms/"
         },
         {
           "label": "Pricing",

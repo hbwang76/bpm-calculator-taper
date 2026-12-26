@@ -164,14 +164,17 @@ a {
 }
 /* The kit collapses the nav by the row's own width (the feature line is
    min(1200px, 80ch, ...), under 60rem); with three short links the one-row
-   header is the better desktop answer, so the collapse follows the viewport. */
+   header is the better desktop answer, so the collapse follows the viewport —
+   but only while the links are few enough to fit one row. Five or more links
+   fall back to the kit's own container collapse, which folds them into the
+   menu rather than letting a label wrap. */
 @media (min-width: 760px) {
-  .ss-header-row > .ss-header-nav {
+  .ss-header-row:not(:has(.ss-header-nav > :nth-child(5))) > .ss-header-nav {
     display: flex !important;
     gap: 8px;
     align-items: center;
   }
-  .ss-header-row .ss-header-menu {
+  .ss-header-row:not(:has(.ss-header-nav > :nth-child(5))) .ss-header-menu {
     display: none !important;
   }
 }

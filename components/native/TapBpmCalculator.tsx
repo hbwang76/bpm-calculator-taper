@@ -200,6 +200,19 @@ export default function TapBpmCalculator({
   const bpmRef = useRef(120);
   const visualQueueRef = useRef<{ at: number; index: number }[]>([]);
 
+  // A deep link from the tempo-terms guide (/?bpm=NN) pre-sets the reference
+  // beat's speed before any tap: the play control appears at once and plays
+  // that tempo. Browsers only start audio after a gesture on this page, so
+  // the link lands on a ready play control rather than auto-started sound;
+  // once the visitor taps, the reading's own tempo takes over.
+  const [linkedBpm, setLinkedBpm] = useState<number | null>(null);
+  useEffect(() => {
+    const raw = Number(new URLSearchParams(window.location.search).get("bpm"));
+    if (Number.isFinite(raw) && raw >= 20 && raw <= 400) {
+      setLinkedBpm(Math.round(raw));
+    }
+  }, []);
+
   const tap = useCallback(() => {
     tickSeq.current += 1;
     const tick = tickSeq.current;
@@ -390,12 +403,20 @@ export default function TapBpmCalculator({
   // The click track follows the reading: the stable reading first, else the
   // live one; a value outside any musical tempo keeps the 120 default.
   const bpm = useMemo(() => {
-    const raw = Number(reading.stable ?? reading.live);
+    const raw = Number(reading.stable ?? reading.live ?? linkedBpm);
     return Number.isFinite(raw) && raw >= 20 && raw <= 400 ? raw : 120;
-  }, [reading.stable, reading.live]);
-  const bpmDisplay = reading.stable ?? reading.live ?? "120";
+  }, [reading.stable, reading.live, linkedBpm]);
+  const bpmDisplay =
+    reading.stable ?? reading.live ?? (linkedBpm !== null ? String(linkedBpm) : "120");
   const playing = playState === "playing";
-  const playVisible = reading.phase === "tapping" || reading.phase === "answered";
+  const playVisible =
+    reading.phase === "tapping" ||
+    reading.phase === "answered" ||
+    (linkedBpm !== null && reading.phase === "idle");
+  // Playback is unlocked by a stable (or still-settling) reading, or by a
+  // linked tempo from the guide — the control is never dead on that link.
+  const canPlay =
+    reading.stable !== null || reading.live !== null || linkedBpm !== null;
   useEffect(() => {
     playStateRef.current = playState;
   }, [playState]);
@@ -408,10 +429,14 @@ export default function TapBpmCalculator({
     }
   }, [bpm]);
   useEffect(() => {
-    if ((reading.phase === "idle" || reading.phase === "error") && playingRef.current) {
+    if (
+      (reading.phase === "error" ||
+        (reading.phase === "idle" && linkedBpm === null)) &&
+      playingRef.current
+    ) {
       stopPlayback();
     }
-  }, [reading.phase, stopPlayback]);
+  }, [reading.phase, linkedBpm, stopPlayback]);
 
   // One-click copy of the reading (the export's carrier): writes "124.3 BPM"
   // and confirms it landed with a visible note by the button.
@@ -564,7 +589,7 @@ export default function TapBpmCalculator({
                   type="button"
                   className="ss-secondary play-toggle"
                   data-play={playState}
-                  disabled={!reading.stable && playState === "off"}
+                  disabled={!canPlay && playState === "off"}
                   onClick={togglePlay}
               >
                 {playing ? <PauseGlyph /> : <PlayGlyph />}
@@ -580,7 +605,9 @@ export default function TapBpmCalculator({
                   (playState === "off"
                     ? reading.stable
                       ? ""
-                      : t.toolPlayHint
+                      : linkedBpm !== null && reading.phase === "idle"
+                        ? `${t.toolLinkedPlayHint} ${bpmDisplay} ${t.toolUnit}`
+                        : t.toolPlayHint
                     : `${playing ? t.toolPlayState : t.toolPausedState} ${bpmDisplay} ${t.toolUnit} · ${t.toolBeat} ${beatCount}`)}
                 </p>
               </div>
