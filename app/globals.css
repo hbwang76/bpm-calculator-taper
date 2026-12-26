@@ -162,13 +162,16 @@ a {
 .ss-header-nav a[aria-current="page"] {
   color: var(--tick);
 }
-/* The kit collapses the nav by the row's own width (the feature line is
-   min(1200px, 80ch, ...), under 60rem); with three short links the one-row
-   header is the better desktop answer, so the collapse follows the viewport —
-   but only while the links are few enough to fit one row. Five or more links
-   fall back to the kit's own container collapse, which folds them into the
-   menu rather than letting a label wrap. */
-@media (min-width: 760px) {
+/* The kit collapses the nav by the row's own width, under 60rem; with three
+   short links the one-row header is the better desktop answer, so the forcing
+   follows the viewport — but only from the width where the row can actually
+   hold four longer labels (brand + "Find a Song's BPM · Heart Rate · Tempo
+   Terms · Pricing" needs ~870px of the ~976px a 1024px viewport gives the
+   feature line). Below that the links collapse into the menu instead of
+   squeezing until a label breaks mid-word (404 header, 2026-12-26). Five or
+   more links fall back to the kit's own container collapse, which folds them
+   into the menu rather than letting a label wrap. */
+@media (min-width: 64rem) {
   .ss-header-row:not(:has(.ss-header-nav > :nth-child(5))) > .ss-header-nav {
     display: flex !important;
     gap: 8px;
