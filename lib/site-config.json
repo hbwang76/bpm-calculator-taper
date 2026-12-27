@@ -300,10 +300,6 @@
       "href": "/ableton-auto-detect-bpm/"
     },
     {
-      "label": "Tempo Terms",
-      "href": "/tempo-terms/"
-    },
-    {
       "label": "Heart Rate",
       "href": "/heart-rate-tap/"
     },
@@ -313,7 +309,12 @@
     }
   ],
   "navGroups": [],
-  "navMore": [],
+  "navMore": [
+    {
+      "label": "Tempo Terms",
+      "href": "/tempo-terms/"
+    }
+  ],
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
     {

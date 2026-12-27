@@ -34,6 +34,10 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
   const path = currentPath ?? routerPath ?? "/";
   const brand = (config.title || "BPM Calculator Taper").split(" – ")[0];
   const links = config.nav ?? [];
+  const more = config.navMore ?? [];
+  // The kit's header carries four links plus one group: a fifth+ link forces
+  // the drawer at ss-nav < 68rem. Extra links fold into the quiet "More"
+  // group beside them; the drawer below still lists every link.
   return (
     <>
       <a className="ss-skip" href="#main">
@@ -53,12 +57,24 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
                 {link.label}
               </a>
             ))}
+            {more.length > 0 ? (
+              <details className="ss-header-group">
+                <summary>{t.moreNav}</summary>
+                <div className="ss-header-drop">
+                  {more.map((link) => (
+                    <a key={link.href} href={link.href} aria-current={current(link, path)}>
+                      {link.label}
+                    </a>
+                  ))}
+                </div>
+              </details>
+            ) : null}
           </nav>
           <div className="ss-header-actions">
             <details className="ss-header-menu">
               <summary aria-label={t.menuOpen}>{hamburger}</summary>
               <nav className="ss-header-drawer" aria-label={t.menu}>
-                {links.map((link) => (
+                {[...links, ...more].map((link) => (
                   <a key={link.href} href={link.href} aria-current={current(link, path)}>
                     {link.label}
                   </a>
