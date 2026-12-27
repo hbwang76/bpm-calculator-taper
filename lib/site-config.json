@@ -273,6 +273,17 @@
       "navLabel": "Tempo Terms",
       "lastModified": "2026-12-26",
       "canonical": "/tempo-terms/"
+    },
+    {
+      "path": "/ableton-auto-detect-bpm/",
+      "contentKey": "ableton-auto-detect-bpm",
+      "role": "tool_adjacent",
+      "title": "How Ableton Auto Detects BPM (and a Browser Alternative)",
+      "description": "How Ableton Live estimates a song's tempo automatically, when to trust the reading, and how to find any song's BPM in your browser by tapping instead.",
+      "index": true,
+      "navLabel": "Ableton BPM",
+      "lastModified": "2026-12-27",
+      "canonical": "/ableton-auto-detect-bpm/"
     }
   ],
   "nav": [
@@ -283,6 +294,10 @@
     {
       "label": "Find a Song's BPM",
       "href": "/how-to-find-bpm-of-a-song/"
+    },
+    {
+      "label": "Ableton BPM",
+      "href": "/ableton-auto-detect-bpm/"
     },
     {
       "label": "Tempo Terms",
@@ -315,6 +330,10 @@
         {
           "label": "Find a Song's BPM",
           "href": "/how-to-find-bpm-of-a-song/"
+        },
+        {
+          "label": "Ableton BPM",
+          "href": "/ableton-auto-detect-bpm/"
         },
         {
           "label": "Tempo Terms",
