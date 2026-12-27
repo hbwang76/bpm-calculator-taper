@@ -20,6 +20,7 @@ const primary = {
   menu: "Menu",
   menuOpen: "Open menu",
   menuClose: "Close menu",
+  moreNav: "More",
   // Tap tool
   toolLabel: "Tap tempo calculator",
   toolPad: "Tap here",

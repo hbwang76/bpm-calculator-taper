@@ -1,0 +1,54 @@
+{
+  "title": "How Ableton Auto Detects BPM (and a Browser Alternative)",
+  "description": "How Ableton Live estimates a song's tempo automatically, when to trust the reading, and how to find any song's BPM in your browser by tapping instead.",
+  "h1": "Ableton Auto Detect BPM: How Live Finds a Song's Tempo",
+  "heroText": "You want a song's tempo, and Ableton Live offers an automatic reading: import the audio, and Live analyses the clip and proposes a tempo the project can use. That proposal is a first guess rather than a verdict. This page covers what the detection does when audio is imported, how to check it against Ableton's official manual for your Live version, why it can misread — and the browser way to any song's BPM: tap the beat in the tool at the top of this page.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-live-does",
+      "title": "What Live's tempo detection actually does",
+      "body": "When audio arrives in Ableton Live — dragged onto a track, dropped into the project — Live does not simply wait for you to set the tempo yourself. It analyses the clip and proposes a tempo the project can use: an estimate of the beat rate, read from the audio itself. That proposed tempo is what Live's warping builds on, and it becomes the number your project starts from unless you change it.\n\nThe word to hold onto is *proposes*. The reading comes out of Live's analysis of the waveform, not from any knowledge of the song. That makes it a hypothesis about the pulse — often a good one, but a hypothesis all the same, and the rest of this page is about checking it."
+    },
+    {
+      "id": "where-detected-tempo-shows",
+      "title": "Where to see the detected tempo in your copy of Live",
+      "body": "Before trusting the number, go and look at it where Live shows it. The tempo Live proposes for a clip appears with the clip itself, in the clip's view alongside Live's warping information for that audio — so you can read the proposal before letting the project adopt it.\n\nOne caveat belongs here rather than anywhere else: the exact names, menus, settings and defaults around clip analysis differ between Live versions and editions, and this page deliberately does not quote them. Open Ableton's official manual for the version you run and check its section on audio clips and tempo — that manual is the source that matches your copy of Live, not any walkthrough."
+    },
+    {
+      "id": "why-detection-is-wrong",
+      "title": "Why automatic detection can be wrong",
+      "body": "The classic failure is the factor of two: a reading at half the tempo or double the tempo you hear. It happens because detection hears a pulse but cannot know which pulse you mean — the beat you nod to, a subdivision twice as fast, or a pulse twice as slow spanning a bar. All of them are rhythms present in the audio; the analysis picks one, and nothing in the waveform tells it which one you had in mind.\n\nYou resolve that ambiguity by feel, and an algorithm cannot. Which is the honest way to think about any automatic reading, in Live or anywhere else: it is a hypothesis about the pulse, and you are the one who confirms it."
+    },
+    {
+      "id": "tap-tool-browser",
+      "title": "The browser way: tap the tempo, no Ableton needed",
+      "body": "If the track is not sitting in a Live project, the tap tempo calculator at the top of this page gets the tempo straight from you. It is the same engine that runs on the [homepage](/): play the song — from streaming or from a file — listen for the pulse you would nod your head to, and tap one press per beat. A key, the screen or the tap area all work; keep tapping for roughly ten to fifteen beats.\n\nThe readout shows what your taps actually support:\n\n- **The BPM reading** — the tempo your taps point at.\n- **The tap count** — how many presses make up the sample, so you know how much evidence sits behind the number.\n- **A 95% confidence interval** — the range your taps support, instead of a falsely precise decimal.\n- **The matching tempo term** — the traditional speed word for the reading.\n\nThe arithmetic underneath is plain: beats per minute equals 60 seconds divided by the average seconds between taps. A run of taps landing exactly half a second apart gives 60 ÷ 0.5 = 120 BPM. Uneven taps widen the interval rather than hiding behind a precise-looking decimal — the reading stays honest about how much it knows."
+    },
+    {
+      "id": "tap-every-beat",
+      "title": "Tap every beat, not every bar",
+      "body": "The tap reading is only as good as your tap rate. A half-speed tap — one press every second beat, or once per bar — produces a reading you have to double; a double-speed tap — two presses per beat — produces one you have to halve. It is the same factor-of-two trap that [catches Live's detection](#why-detection-is-wrong), except that here you control the pulse.\n\nSo listen for the beat you would nod to, tap exactly that, and keep the run going: a steady run of several seconds gives the tool enough even intervals to narrow the confidence interval around the reading. If the interval stays wide, your tapping is drifting — restart the run rather than averaging over the wobble."
+    },
+    {
+      "id": "verify-the-reading",
+      "title": "Verify the reading before trusting it",
+      "body": "A number, however it was produced, is not confirmed until you hear it against the song. The tool's verification playback plays a reference click at the measured tempo: run the song and the click together and listen. If the click locks onto the beat, the reading is right. If it drifts ahead or behind, the reading is off — go back and tap again.\n\nGive a detected tempo in Live the same confidence check: set a click or a loop to the tempo Live proposed and compare it against the track by ear. Listening is the one check both routes share, and neither reading deserves trust without it."
+    },
+    {
+      "id": "which-route-fits",
+      "title": "Which route fits your task",
+      "body": "Both routes measure tempo; they fit different moments.\n\n**Detection inside Live** suits a file already in your project: the analysis is done, the proposal is sitting with the clip, and adopting it costs nothing. It is the natural path when you were going to work on the track anyway.\n\n**Tapping in the browser** suits a track you are just checking — no DAW to open, and it works on any sound, including live recordings. You bring the pulse; the tool brings the arithmetic and shows its evidence.\n\nIf you want the wider toolkit — counting beats against a timer, the 15-seconds-times-four method, the steadier 30-second variant — the guide to [finding a song's BPM](/how-to-find-bpm-of-a-song/) lays out every method with worked examples. Otherwise the tool above is waiting: play your song and tap along."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I upload an audio file here and get its BPM automatically?",
+      "answer": "No. This site measures tempo by tapping, entirely in the browser, with nothing uploaded and no server-side audio analysis. For an automatic reading, use Live's own detection on an imported clip; for everything else, tap the pulse in the tool at the top of this page."
+    },
+    {
+      "question": "Does the tap tool work on a phone?",
+      "answer": "Yes. The tool runs in the browser on desktop and mobile alike — play the song on any device and tap the screen in place of a key."
+    }
+  ]
+}

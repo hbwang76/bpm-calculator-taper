@@ -128,6 +128,15 @@ export default function HowToFindBpmPage({ content, config, route }: Props) {
             />
           </Section>
         ) : null}
+        {/* The page-file's own related-guide link: the reader who wants the
+            DAW's automatic reading instead of a manual method lands here. */}
+        <Section id="related">
+          <p>
+            Using a DAW instead of tapping? See{" "}
+            <a href="/ableton-auto-detect-bpm/">how Ableton Live auto-detects a song&apos;s BPM</a>{" "}
+            — what Live does, where the detected tempo shows and when its reading is wrong.
+          </p>
+        </Section>
         <Section id="closing" band className="ss-closing">
           <div className="ss-closing-action">
             <a className="ss-primary" href="/">
