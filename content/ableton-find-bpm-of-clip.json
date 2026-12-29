@@ -1,0 +1,68 @@
+{
+  "title": "How to Find the BPM of a Clip in Ableton Live",
+  "description": "Find the BPM of any clip in Ableton Live step by step, read warp markers, fix half or double tempo detections, then verify the number with a tap tempo check.",
+  "h1": "How to Find the BPM of a Clip in Ableton Live",
+  "heroText": "Ableton Live has usually already measured your clip: drag an audio file in, double-click it, and Live's clip analysis reports the tempo in the Seg. BPM box — set the project tempo to that number and the clip sits on your grid. When the number Live reports sounds wrong, or the clip is a live recording that refuses to sit neatly on a grid, the fastest honest check is to tap the beat by ear on [the homepage tap tool](/). Below: the exact steps, a worked example, and the fix for the half-and-double tempo trap.",
+  "ctas": [
+    {
+      "label": "Verify the BPM with the free tap tool",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "steps",
+      "title": "Finding a clip's tempo in Ableton Live, step by step",
+      "body": "Live analyses every audio clip you bring into a set, so in most cases the tempo you want is already on screen — you only have to know where Live reports it and how to make the project follow it. The whole path takes under a minute.",
+      "items": [
+        {
+          "title": "1. Locate the clip",
+          "body": "Find the audio clip whose tempo you want, wherever it lives — Session View, the Arrangement timeline, or straight from Live's browser. A single click selects it; nothing needs to be playing yet."
+        },
+        {
+          "title": "2. Double-click the clip to open Clip View",
+          "body": "Double-clicking a clip opens Clip View at the bottom of the screen, where Live shows everything it has learned about the audio: the waveform, the warp settings, and the results of its clip analysis."
+        },
+        {
+          "title": "3. Read the tempo Live's clip analysis reports",
+          "body": "For an audio clip that is not warped, the analysis readout you want is the Seg. BPM box in the clip's Sample panel — the tempo Live measured in the clip's own material. That number is Live's best guess at the clip's true tempo, and it is the one you will act on."
+        },
+        {
+          "title": "4. Set the project tempo to match it",
+          "body": "The project tempo sits in the Control Bar at the top left of the Live window. Type the clip's reported tempo into that field, and the project grid now moves at the clip's speed instead of dragging the clip to the project's old speed."
+        }
+      ]
+    },
+    {
+      "id": "worked-example",
+      "title": "Worked example: a drum loop from drag to matched project",
+      "body": "Here is the full path from input to checked output, so you can run your own clip against it.\n\n**Input:** you drag a two-bar drum loop from the browser into an empty set. The project is sitting at its default tempo of 120 BPM.\n\n**The read:** double-click the clip. In Clip View, the Seg. BPM box reports **124.00** — that is Live's clip analysis telling you the loop's native tempo.\n\n**The action:** type **124** into the project tempo field in the Control Bar. The grid re-tunes itself to the clip rather than the other way round.\n\n**The check:** start the metronome and loop the clip. If it locks — the snare landing on the click, the loop turning over cleanly every two bars — you are done, and 124 BPM is your verified answer.\n\nIf instead the loop drifts against the click, or it sounds as though it is running at half or double the speed of everything around it, you have hit the most common trap in this task. It has a two-second fix, and it is the next-but-one section — but first it is worth knowing when to trust Live's number at all."
+    },
+    {
+      "id": "warp-vs-tap",
+      "title": "Warp markers or your ears: which tempo is the source of truth",
+      "body": "Live gives you two opinions about a clip's tempo, and they are right in different situations.\n\n**Trust the warp analysis when the clip must live on the grid.** Once Warping is switched on for a clip, Live's warp markers define where the beats are, and the clip stretches to follow the project tempo. If the clip has to sync with other clips, devices, and automation — which is the normal state of a produced track — the analysis number is the one to build on, because everything else in the set is locked to that same grid.\n\n**Tap by ear when the recording itself is the truth.** A live take with a drummer who rushes the choruses, an unwarped one-shot, a loop with heavy swing — for material like this, the analysis readout is chasing a rigid grid that the recording does not have, and the honest tempo is the pulse you actually hear. Tapping is also simply the quicker check: play the clip, tap one press per beat on [the homepage tool](/), and you have a second opinion in ten seconds flat.\n\nIt helps to know what you are comparing. Live's readout is one instance of automatic tempo detection, and every such algorithm has the same blind spots — [the auto-detection guide](/ableton-auto-detect-bpm/) explains how these systems work and why they miss, which makes it much easier to predict when Live's number needs a second opinion."
+    },
+    {
+      "id": "half-double",
+      "title": "When Ableton reads a clip at half or double tempo — and the fix",
+      "body": "The single most common wrong answer in this task is a reading that is off by exactly a factor of two, and it happens because analysis has to pick one pulse out of many.\n\n**Why it happens.** A clip contains several plausible pulses at once: the hi-hats on the eighths, the kick and snare on the beat, the chord changes every two bars. Live's analysis locks onto whichever pulse is most regular in the audio. On a loop where the hi-hats dominate, it may take the eighths for beats and report **double** the tempo you would nod to. On a sparse loop where only the downbeat of each bar is strong, it may take the bars for beats and report **half** of it.\n\n**The fix.** Halve or double the detected figure and re-check against the warp markers. If Live reports 62 for a loop that clearly pulses faster than that, double it to 124; if it reports 248 for something that plods, halve it to 124. Then confirm: with Warping on for the clip, zoom into the waveform in Clip View and check that the warp markers land on what you hear as the downbeats, or simply loop the clip against the metronome at the corrected tempo and listen for the lock. The corrected number has a tell, too — it is the one that sounds plausible for the material. No four-bar house loop is really at 62 BPM, and no ballad is really at 248.\n\nThe same factor-of-two trap applies to tap tempo readings, and [the homepage tool](/) notes it at the readout — but there, the verification playback settles it by ear, which is where the next section comes in."
+    },
+    {
+      "id": "verify",
+      "title": "Verify the detected BPM by tapping along",
+      "body": "Whatever number Live reports, you can hold it to account by ear before you commit your project to it. Play the clip and tap along with the pulse you would nod your head to — one press per beat — on [the free tap tool on the homepage](/). It runs in the browser with no sign-up and nothing to install, which is exactly what a mid-session second opinion should be.\n\nAfter ten to fifteen taps the readout gives you four things: the **BPM reading** your taps point at, the **tap count** — how many presses make up the sample, so you know how much evidence sits behind the number — a **95% confidence interval**, which is the honest margin of error your tapping actually supports rather than a false decimal precision, and the matching **tempo term** for the reading. A wide interval means uneven tapping; keep tapping and it narrows.\n\nNow compare the two numbers. If the tap reading agrees with Live's clip analysis, you can set the project tempo and move on with confidence. If the two disagree by exactly a factor of two, the [half-and-double fix](#half-double) above settles which one is real. And if what you are actually measuring is a whole finished song rather than a loop or a clip, [the general guide to finding a song's BPM](/how-to-find-bpm-of-a-song/) walks the same verification logic for that job."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I find the BPM of a MIDI clip this way?",
+      "answer": "Not directly. The analysis readout described above applies to audio clips — a MIDI clip has no tempo of its own, only notes that play against the project grid. To find the tempo of a MIDI part, play it back and tap along with the audio it produces using the homepage tap tool."
+    },
+    {
+      "question": "Does typing a new project tempo change how my clip sounds?",
+      "answer": "Only if Warping is switched on for that clip. A warped clip stretches to follow the project tempo; an unwarped clip keeps playing at its own speed no matter what the project says — which is exactly why an unwarped clip drifts out of sync if you leave the project tempo unmatched."
+    }
+  ]
+}

@@ -134,7 +134,9 @@ export default function HowToFindBpmPage({ content, config, route }: Props) {
           <p>
             Using a DAW instead of tapping? See{" "}
             <a href="/ableton-auto-detect-bpm/">how Ableton Live auto-detects a song&apos;s BPM</a>{" "}
-            — what Live does, where the detected tempo shows and when its reading is wrong.
+            — what Live does, where the detected tempo shows and when its reading is wrong. Or, if
+            your tempo question is about one clip inside a Live set, read{" "}
+            <a href="/ableton-find-bpm-of-clip/">how to find the BPM of a clip in Ableton Live</a>.
           </p>
         </Section>
         <Section id="closing" band className="ss-closing">

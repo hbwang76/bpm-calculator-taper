@@ -284,6 +284,17 @@
       "navLabel": "Ableton BPM",
       "lastModified": "2026-12-27",
       "canonical": "/ableton-auto-detect-bpm/"
+    },
+    {
+      "path": "/ableton-find-bpm-of-clip/",
+      "contentKey": "ableton-find-bpm-of-clip",
+      "role": "guide",
+      "title": "How to Find the BPM of a Clip in Ableton Live",
+      "description": "Find the BPM of any clip in Ableton Live step by step, read warp markers, fix half or double tempo detections, then verify the number with a tap tempo check.",
+      "index": true,
+      "navLabel": "Ableton Clip BPM",
+      "lastModified": "2026-12-28",
+      "canonical": "/ableton-find-bpm-of-clip/"
     }
   ],
   "nav": [
@@ -311,6 +322,10 @@
   "navGroups": [],
   "navMore": [
     {
+      "label": "Ableton Clip BPM",
+      "href": "/ableton-find-bpm-of-clip/"
+    },
+    {
       "label": "Tempo Terms",
       "href": "/tempo-terms/"
     }
@@ -335,6 +350,10 @@
         {
           "label": "Ableton BPM",
           "href": "/ableton-auto-detect-bpm/"
+        },
+        {
+          "label": "Ableton Clip BPM",
+          "href": "/ableton-find-bpm-of-clip/"
         },
         {
           "label": "Tempo Terms",

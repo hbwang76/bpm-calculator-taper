@@ -107,6 +107,15 @@ export default function AbletonAutoDetectBpmPage({ content, config, route }: Pro
             />
           </Section>
         ) : null}
+        {/* The page-file's own related-guide link: the reader whose question is
+            about one clip inside a Live set, not the whole song. */}
+        <Section id="related">
+          <p>
+            Working with a single clip instead of a whole song? See{" "}
+            <a href="/ableton-find-bpm-of-clip/">how to find the BPM of a clip in Ableton Live</a>{" "}
+            — read the clip&apos;s Seg. BPM box, fix a half-or-double reading and verify it by tapping.
+          </p>
+        </Section>
         <Section id="closing" band className="ss-closing">
           <div className="ss-closing-action">
             <a className="ss-primary" href="#tool">
