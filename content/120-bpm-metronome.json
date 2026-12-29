@@ -1,0 +1,59 @@
+{
+  "title": "120 BPM Metronome: What It Sounds Like and How to Use It",
+  "description": "Hear what 120 BPM sounds like, learn why 120 is the default tempo in most DAWs, and confirm any track's tempo by tapping with the tap calculator.",
+  "h1": "120 BPM Metronome: What It Sounds Like and How to Use It",
+  "heroText": "120 BPM means 120 beats per minute — exactly two beats every second. It is the tempo most DAWs open with, the tempo pop, house and disco cluster around, and the first click track most producers ever hear. You can hear it right now on the [reference click player on the homepage](/), and this guide walks you from listening to practising to confirming any track's tempo against it.",
+  "ctas": [
+    {
+      "label": "Hear the 120 BPM click",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-is-120-bpm",
+      "title": "What 120 BPM actually means",
+      "body": "A metronome set to 120 clicks 120 times in one minute. Divide 120 by 60 seconds and you get the most useful fact about this tempo: **one click every half-second, two clicks per second**. That clean mapping to the clock is the whole reason 120 feels so natural — if you can count \"one-MISS-issippi, two-MISS-issippi\" at speaking pace, you are already near 120.\n\nIt is also why 120 is the default starting tempo in most DAWs. When a new project opens, the software has to pick something, and 120 sits in the middle of the useful range: fast enough to drive a dance track, slow enough to sketch a ballad, and — the practical part — every beat lands on an exact half-second, so bar lengths and delay times convert to seconds without rounding. Producers who leave the default untouched are not being lazy; they are starting from a tempo that maps cleanly onto almost everything they will build on top of it.\n\nOne clarifier before you play anything: 120 BPM is a pulse rate, not a genre rule. The same click underpins a straight four-on-the-floor house beat and a swung shuffle; what changes is what you put between the clicks."
+    },
+    {
+      "id": "hear-it",
+      "title": "Hear it for yourself: the reference click player",
+      "body": "Reading about a tempo is not the same as carrying it in your ear, so make the sound concrete before anything else. The [homepage tool](/) includes a reference click player: it plays a steady beat at whatever tempo you set, so you can compare any reading or any memory against a real click.\n\nTo hear 120 BPM:\n\n- **Open the tool** and set the click tempo to 120 — or tap four steady beats at your \"two per second\" pace and let the tool read it back to you.\n- **Press play and listen** for a few bars. Count the clicks against a wall clock: you should land on ten clicks every five seconds.\n- **Lock it in.** Hum a song you know at this tempo, or clap along for eight bars. That physical memory is what you will use later to judge whether a track really sits at 120.\n\nThe click is your reference standard for everything below — the practise section teaches you to play against it, and the confirmation section uses it to check a measurement."
+    },
+    {
+      "id": "practising-at-120",
+      "title": "Practising at 120 BPM with a metronome",
+      "body": "With the click running, the one rule that matters is: **play or tap on every beat, not every bar**. At 120 BPM a bar of 4/4 lasts two seconds, and it is tempting to hit once per bar because it feels manageable. Resist it. The click is there to check every pulse you play — hit on all four beats of each bar, and treat the click as a duet partner you must never talk over.\n\nTwo mistakes account for almost everything that goes wrong when practising against a click:\n\n- **The half-speed mistake.** You fall into reading or tapping every *other* beat — hearing the click as beats one and three only. Your playing then drifts to 60 effective pulses per minute while the click keeps saying 120. The tell: your notes feel roomy and the click sounds like it is rushing ahead of you.\n- **The double-speed mistake.** You read or tap *twice per beat* — following the subdivisions. Now you are at an effective 240, and the click sounds like it is dragging. The tell: everything feels frantic and the click seems to lag.\n\nBoth fixes are the same: stop, count the click out loud for one bar (\"one, two, three, four\" at two beats per second), then re-enter. If you are unsure which mistake you made, the click always wins the argument — it is the steady one, so align to it, not to your feel."
+    },
+    {
+      "id": "confirm-a-track",
+      "title": "Confirm a track is at 120 BPM with the tap calculator",
+      "body": "Suppose a track feels like it sits at 120 and you want proof rather than a hunch. The [tap calculator on the homepage](/) measures it, and because it shows how many taps make up the reading and the range those taps support, you can see how much the number deserves.\n\n**Step 1 — tap along with the beat.** Play the track and tap one press per beat you hear — the pulse you would nod to. Keep tapping steadily for ten to fifteen beats; the readout updates as you go.\n\n**Step 2 — read the BPM with its evidence.** The tool prints three things: the BPM reading, the number of taps in the sample, and a 95% confidence range. A reading of 120 built on 24 steady taps with a range of 118–122 is a solid verdict; a wide range means uneven tapping or a drifting beat, so keep tapping until it narrows.\n\n**Step 3 — verify against the reference click.** Set the click player to 120 and play it alongside the track. If the beats lock in step and stay locked, your measurement is confirmed. If they drift apart slowly, the track is near but not exactly 120 — the tap reading tells you which side. And if they are wildly different, you likely tapped the wrong subdivision: a reading near 60 or near 240 means the half-speed or double-speed mistake from the practise section, and ×2 or ÷2 snaps it back.\n\nRun the sequence on a second passage of the track if you want extra confidence — two agreeing measurements beat one."
+    },
+    {
+      "id": "music-at-120",
+      "title": "What music lives at 120 BPM",
+      "body": "Knowing what the tempo sounds like in the wild sharpens your ear for it. Pop, house and disco all sit near 120: it is the tempo where a dance floor's steps-per-minute and a radio song's drive overlap, which is why so many cross-over hits land there.\n\nThe neighbourhood matters as much as the point. Tracks you might call \"around 120\" spread roughly across **110–128 BPM** — a little slower and it is a mid-tempo groove, a little faster and it is peak-time energy. When you measure a track and get 116 or 126, it has not failed your 120 test; it has simply told you which corner of the neighbourhood it lives in.\n\nIf you want the full map — including where the traditional speed words like Moderato and Allegro draw their boundaries, and a click that plays each range — the [tempo terms and BPM ranges guide](/tempo-terms/) covers all eight."
+    },
+    {
+      "id": "hear-then-measure",
+      "title": "Two tools, one habit: hear it, then measure it",
+      "body": "Everything above reduces to a two-step habit worth keeping for good. **First, hear it:** the reference click player on the [homepage](/) gives you 120 BPM in your ear, and the practise drills make your hands agree with it. **Second, measure it:** when a real track claims to sit at that tempo, tap it with the calculator, check the sample and range, then verify by ear against the click. Sound first, measurement second — each one keeps the other honest.\n\nAnd when tapping is not what you want — if you would rather the software detect a track's tempo automatically and you work in Ableton Live — the [Ableton auto-detect BPM guide](/ableton-auto-detect-bpm/) explains what the DAW's detection does and when to fall back to measuring by hand."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is 120 BPM a good tempo to practise at as a beginner?",
+      "answer": "It is a demanding but honest starting point: two beats per second leaves room to hear mistakes without the click outpacing you. If it feels too fast for the passage you are learning, slow the click down until you play it cleanly, then raise the tempo in small steps back toward 120 — the goal is accuracy first, speed second."
+    },
+    {
+      "question": "Does 120 BPM feel the same in every time signature?",
+      "answer": "The click rate is identical — two beats per second — but the feel changes with the metre. In 4/4 the pulse reads as a steady dance groove; in 3/4 or 6/8 the same clicks regroup into patterns that can feel quicker or more rolling even though the BPM number has not moved."
+    },
+    {
+      "question": "My track measures very close to 120 but not exactly. Is it still a 120 BPM track?",
+      "answer": "Usually yes. Many recordings sit a hair off the round number, either through live performance drift or a producer nudging the tempo for feel. If the tap reading's range overlaps 120 and the reference click locks in step with the track, calling it 120 is fair; if the beats drift apart over time, trust the measured number instead."
+    }
+  ]
+}

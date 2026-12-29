@@ -11,7 +11,7 @@ An owner decision that relays your words reads `- date · intent — owner's wor
 _(none yet)_
 
 ## Never do
-_(none yet)_
+- 2026-12-29 · 本站引擎只支持手动点拍测 BPM，无音频自动 BPM 检测、无调性检测（已上线 PRD 明确排除自动音频检测）。任何新页面不得承诺或展示"上传/录制音频自动检测 BPM 或调性"的功能或示例，否则会被规划拦截（如 /ai-bpm-key-detector 页停在建页前）。 — why: 增长页 /ai-bpm-key-detector 因页面承诺了引擎做不到的功能而停在写页前；记住这条避免以后再排同类页。 (from dijiang:turn_a54611dbe8f143e581df)
 
 ## Product decisions
 - 2026-12-22 · GA4 analytics is installed and verified (P26 closed): lib/site-config.json analyticsTags {"ga4":"G-SDWL5KSJ6D"} is consumed by components/AnalyticsTags.tsx, which renders tags only on production builds — the preview stay — why: Owner principle P26 requires working analytics verified before launch. Measured: production build injects gtag G-SDWL5KSJ6D and fires g/collect beacons; preview HTML is gtag-free; CSP manifest carries googletagmanager/google-analytics hosts; deployed /api/_sit (from run_e2195c8c-077)

@@ -114,6 +114,8 @@ export default function AbletonAutoDetectBpmPage({ content, config, route }: Pro
             Working with a single clip instead of a whole song? See{" "}
             <a href="/ableton-find-bpm-of-clip/">how to find the BPM of a clip in Ableton Live</a>{" "}
             — read the clip&apos;s Seg. BPM box, fix a half-or-double reading and verify it by tapping.
+            And when the tempo you are working toward is a fixed target, see{" "}
+            <a href="/120-bpm-metronome/">what a 120 BPM metronome sounds like and how to use it</a>.
           </p>
         </Section>
         <Section id="closing" band className="ss-closing">
