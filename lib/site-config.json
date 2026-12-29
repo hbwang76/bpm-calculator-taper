@@ -284,6 +284,28 @@
       "navLabel": "Ableton BPM",
       "lastModified": "2026-12-27",
       "canonical": "/ableton-auto-detect-bpm/"
+    },
+    {
+      "path": "/ableton-find-bpm-of-clip/",
+      "contentKey": "ableton-find-bpm-of-clip",
+      "role": "guide",
+      "title": "How to Find the BPM of a Clip in Ableton Live",
+      "description": "Find the BPM of any clip in Ableton Live step by step, read warp markers, fix half or double tempo detections, then verify the number with a tap tempo check.",
+      "index": true,
+      "navLabel": "Ableton Clip BPM",
+      "lastModified": "2026-12-28",
+      "canonical": "/ableton-find-bpm-of-clip/"
+    },
+    {
+      "path": "/120-bpm-metronome/",
+      "contentKey": "120-bpm-metronome",
+      "role": "guide",
+      "title": "120 BPM Metronome: What It Sounds Like and How to Use It",
+      "description": "Hear what 120 BPM sounds like, learn why 120 is the default tempo in most DAWs, and confirm any track's tempo by tapping with the tap calculator.",
+      "index": true,
+      "navLabel": "120 BPM Metronome",
+      "lastModified": "2026-12-29",
+      "canonical": "/120-bpm-metronome/"
     }
   ],
   "nav": [
@@ -311,8 +333,16 @@
   "navGroups": [],
   "navMore": [
     {
+      "label": "Ableton Clip BPM",
+      "href": "/ableton-find-bpm-of-clip/"
+    },
+    {
       "label": "Tempo Terms",
       "href": "/tempo-terms/"
+    },
+    {
+      "label": "120 BPM Metronome",
+      "href": "/120-bpm-metronome/"
     }
   ],
   "brandLogo": "/brand/logo.svg",
@@ -337,8 +367,16 @@
           "href": "/ableton-auto-detect-bpm/"
         },
         {
+          "label": "Ableton Clip BPM",
+          "href": "/ableton-find-bpm-of-clip/"
+        },
+        {
           "label": "Tempo Terms",
           "href": "/tempo-terms/"
+        },
+        {
+          "label": "120 BPM Metronome",
+          "href": "/120-bpm-metronome/"
         },
         {
           "label": "Pricing",

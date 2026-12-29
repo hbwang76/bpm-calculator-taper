@@ -140,6 +140,15 @@ export default function TempoTermsPage({ content, config, route }: Props) {
             />
           </Section>
         ) : null}
+        {/* The page-file's own related-guide link: the reader who now knows the
+            markings wants to hear one of the speeds it names. */}
+        <Section id="related">
+          <p>
+            Want to hear one of these markings at full speed? Read{" "}
+            <a href="/120-bpm-metronome/">what a 120 BPM metronome sounds like and how to use it</a>{" "}
+            — one tempo, played and explained, from the Moderato–Allegro border.
+          </p>
+        </Section>
         <Section id="closing" band className="ss-closing">
           <div className="ss-closing-action">
             <a className="ss-primary" href="/">

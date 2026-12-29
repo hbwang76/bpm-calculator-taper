@@ -6,8 +6,10 @@ import type { PageContent } from "../../lib/content";
 
 import AboutPage from "./AboutPage";
 import AbletonAutoDetectBpmPage from "./AbletonAutoDetectBpmPage";
+import AbletonFindBpmOfClipPage from "./AbletonFindBpmOfClipPage";
 import HeartRateTapPage from "./HeartRateTapPage";
 import HowToFindBpmPage from "./HowToFindBpmPage";
+import Metronome120Page from "./Metronome120Page";
 import TempoTermsPage from "./TempoTermsPage";
 import HomePage from "./HomePage";
 import ContactPage from "./ContactPage";
@@ -31,9 +33,11 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/": HomePage,
   "/about/": AboutPage,
   "/ableton-auto-detect-bpm/": AbletonAutoDetectBpmPage,
+  "/ableton-find-bpm-of-clip/": AbletonFindBpmOfClipPage,
   "/heart-rate-tap/": HeartRateTapPage,
   "/how-to-find-bpm-of-a-song/": HowToFindBpmPage,
   "/tempo-terms/": TempoTermsPage,
+  "/120-bpm-metronome/": Metronome120Page,
   "/contact/": ContactPage,
   "/cookies/": CookiesPage,
   "/pricing/": PricingPage,
