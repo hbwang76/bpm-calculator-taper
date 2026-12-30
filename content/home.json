@@ -199,7 +199,7 @@
         {
           "id": "song-bpm",
           "title": "Find a song's BPM",
-          "body": "Play the track, tap along with the beat you hear, and the tempo appears. Use it when you are building a playlist that flows, or checking the tempo a track sheet claims."
+          "body": "Play the track, tap along with the beat you hear, and the tempo appears. Use it when you are building a playlist that flows, or checking the tempo a track sheet claims. To hear what a claimed tempo should sound like — the 120 BPM that sheets quote most often — play the [120 bpm metronome](/120-bpm-metronome/) against the track."
         },
         {
           "id": "dj-set",

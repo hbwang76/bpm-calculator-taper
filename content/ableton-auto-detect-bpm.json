@@ -33,7 +33,7 @@
     {
       "id": "verify-the-reading",
       "title": "Verify the reading before trusting it",
-      "body": "A number, however it was produced, is not confirmed until you hear it against the song. The tool's verification playback plays a reference click at the measured tempo: run the song and the click together and listen. If the click locks onto the beat, the reading is right. If it drifts ahead or behind, the reading is off — go back and tap again.\n\nGive a detected tempo in Live the same confidence check: set a click or a loop to the tempo Live proposed and compare it against the track by ear. Listening is the one check both routes share, and neither reading deserves trust without it."
+      "body": "A number, however it was produced, is not confirmed until you hear it against the song. The tool's verification playback plays a reference click at the measured tempo: run the song and the click together and listen. If the click locks onto the beat, the reading is right. If it drifts ahead or behind, the reading is off — go back and tap again.\n\nGive a detected tempo in Live the same confidence check: set a click or a loop to the tempo Live proposed and compare it against the track by ear. Listening is the one check both routes share, and neither reading deserves trust without it. At 120 — the tempo Live opens with — the [120 bpm metronome](/120-bpm-metronome/) page hands you that click without any setup, so the comparison is one play away."
     },
     {
       "id": "which-route-fits",

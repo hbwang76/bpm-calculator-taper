@@ -102,7 +102,7 @@
     {
       "id": "hear-each-speed",
       "title": "Hear each speed in one click",
-      "body": "A range on paper is not a tempo in your ears, and the difference between larghetto and andante is obvious the moment you hear them back to back. That is why every BPM figure in the table above links straight into the homepage tool: click one, and the tool's steady reference beat starts playing at that exact speed with a moving animation, so one click takes you from a table row to the sound of the marking.\n\nThe same playback does a second job. After you measure a piece with the tap tool, play its reference beat against the recording — if the click locks onto the song's pulse, your reading is right; if it drifts or doubles, you tapped the wrong subdivision and should revisit the half-beat fix."
+      "body": "A range on paper is not a tempo in your ears, and the difference between larghetto and andante is obvious the moment you hear them back to back. That is why every BPM figure in the table above links straight into the homepage tool: click one, and the tool's steady reference beat starts playing at that exact speed with a moving animation, so one click takes you from a table row to the sound of the marking.\n\nThe same playback does a second job. After you measure a piece with the tap tool, play its reference beat against the recording — if the click locks onto the song's pulse, your reading is right; if it drifts or doubles, you tapped the wrong subdivision and should revisit the half-beat fix. For one exact speed — 120 BPM, the border where moderato hands over to allegro — the [120 bpm metronome](/120-bpm-metronome/) guide gets a click at that tempo playing and shows how to practise and verify against it."
     }
   ],
   "faq": [
